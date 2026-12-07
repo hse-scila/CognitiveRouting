@@ -28,6 +28,70 @@ In the folder [code](code/) you can find the main [jupyter notebook](code/Cognit
 
 To reproduce steering vectors, use inference and tune notebooks in the [code](code/) folder and [datasets](data/datasets).  
 
+Before running an inference notebook, install symbolic verification dependencies
+in the same Python environment as the notebook:
+
+```bash
+python -m pip install -r code/requirements-symbolic.txt
+python -m unittest discover -s code/tests
+```
+
+New inference results include the generated continuation, its token count
+(including EOS when produced), the stop reason, the boxed-answer status and the
+symbolic verification status. The verifier checks explicit solution families
+against the input equation on their common domain and checks that the family
+has enough independent arbitrary constants. Parse failures, timeouts and
+unsupported forms are recorded separately. Existing BLEU result columns are
+also available.
+
+## Inference protocol for the revised evaluation
+
+The fixed splits in [data/evaluation](data/evaluation/) contain 90 validation
+equations (30 per class) and 244 final-test equations (61 polynomial,
+64 separable, and 119 inhomogeneous). Both splits use new synthetic equations
+with symbolically verified references. Their generator excludes equations from
+the existing training and test workbooks and enforces disjoint splits.
+
+To run the entire evaluation unattended, run this from the project directory:
+
+```powershell
+.\.venv-inference\Scripts\python.exe .\code\run_evaluation.py
+```
+
+The runner uses `nbclient` to execute notebooks 01–03 for each of the four
+models, then 04 once. It uses a fresh kernel per notebook and stops on the first
+error. It saves executed notebook copies under `outputs/evaluation/notebooks/`.
+Use `--models qwen` for a single model or `--models-dir` for a different model
+directory. A subset produces a separate summary such as `final_summary_qwen.xlsx`.
+Restart the same command after an interruption to reuse completed results.
+
+To run the notebooks manually, start local Jupyter from the project directory with
+`.\.venv-inference\Scripts\jupyter-notebook.exe`. Open the notebooks in `code/`
+and select **Python (CognitiveRouting CUDA)**.
+Use **Run All** in this order for each `MODEL_TAG`. The two inference notebooks
+default to the sibling `models` directory and accept another `MODELS_DIR` in
+their settings cell.
+
+1. [Validation](code/01_Validation.ipynb) evaluates the unsteered baseline and
+   ten steering settings at 2,000 tokens with the existing tensors.
+2. [Configuration selection](code/02_SelectConfiguration.ipynb) uses the
+   validation macro-average of symbolic correctness. Ties prefer the baseline,
+   smaller absolute steering strength, the full bank, and positive steering,
+   in that order. The selected setting is saved as JSON.
+3. [Final test](code/03_FinalTest.ipynb) uses the saved setting and baseline at
+   2,000 tokens for the primary comparison and 500 for the budget comparison.
+   The notebook verifies the input fingerprints and saves each budget separately.
+4. [Final results](code/04_FinalResults.ipynb) reads the chosen models and budgets
+   and exports symbolic accuracy, BLEU, length, truncation and 95% paired
+   bootstrap confidence intervals for the change in accuracy. The intervals
+   measure variation across equations with fixed weights.
+
+Results go to `outputs/evaluation/`. Each inference uses deterministic greedy
+decoding. Validation and final test reuse complete result files after checking
+them. The selection and summary notebooks run on CPU.
+[CognitiveRouting.ipynb](code/CognitiveRouting.ipynb) remains available for
+manual exploratory settings.
+
 ## Models
 Following models were used in the project. To reproduce experiments, download this models from Hugging face website and put them inside [models/](models/) folder:
 - [OpenMath-Nemotron-1.5B](https://huggingface.co/nvidia/OpenMath-Nemotron-1.5B)

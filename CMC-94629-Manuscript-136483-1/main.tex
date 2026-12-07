@@ -1,0 +1,1355 @@
+% Computers, Materials & Continua submission version.
+% Based on the official Tech Science Press LaTeX template downloaded from:
+% https://www.techscience.com/files/template/TSP_template.zip
+% The scientific text is preserved from main.tex.
+\documentclass[cmc,article,submit,moreauthors,pdftex]{Definitions/tsp}
+\input{Definitions/package}
+\include{Definitions/unicode}
+
+\continuouspages{}
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{0}
+\issuenum{0}
+\elocationid{0}
+\articlenumber{0}
+\pubyear{2026}
+\doiyear{2026}
+\copyrightyear{2026}
+\datereceived{Day Month Year}
+\dateaccepted{Day Month Year}
+\dateonlinefirst{}
+\datepublished{Day Month Year}
+
+\Title{Cognitive Routing of Steering-Vector Experts for Mathematical Reasoning in Language Models}
+\Author{Sergei Koltcov\textsuperscript{1}, Vera Ignatenko\textsuperscript{1,*} and Nikita Osipov\textsuperscript{1}}
+\AuthorNames{Sergei Koltcov, Vera Ignatenko and Nikita Osipov}
+\address{\textsuperscript{1}Laboratory for Social and Cognitive Informatics, National Research University Higher School of Economics, 198095, 17 Promyshlennaya Ulitsa, St. Petersburg,  Russia}
+\corres{Corresponding Author: Vera Ignatenko. Email: vignatenko@hse.ru}
+
+
+\keyword{Activation steering; Large language models; Differential equations}
+
+\abstract{
+Large language models (LLMs) have achieved substantial progress in mathematical reasoning, yet generating reliable analytical solutions to differential equations remains challenging, particularly for compact publicly available models. Different classes of differential equations require distinct analytical procedures, motivating solution mechanisms tailored to the equation type. Previous work has shown that separate activation-steering experts can be learned for different classes of differential equations, but selecting an expert relied on a known equation-type label. In this study, we extend that approach with a cognitive router that identifies the equation class from the input and selects the corresponding expert within a shared frozen language model. We also investigate a different method for training the steering experts. Instead of optimizing them through reinforcement learning, we use an answer-supervised objective based on differential equations paired with their analytical solutions and teacher-generated reasoning traces. The traces serve as training-time conditioning context rather than prediction targets and are not required at inference. We evaluate the approach on polynomial, separable, and second-order linear nonhomogeneous differential equations using four compact publicly available language models. The router correctly classified all 244 equations in the test set. Generation quality was evaluated using the Bilingual Evaluation Understudy (BLEU) score. For every evaluated model–equation-class pair, at least one tested steering configuration achieved a higher BLEU score than the corresponding unsteered baseline, with the largest improvement reaching 0.575. Steering experts learned in the reduced regime from only 11–12 training examples per equation class also yielded improvements in several model–task configurations. Together, these findings demonstrate that equation-type-specific activation steering can be extended from label-guided expert selection to an automatically routed framework, with answer-supervised experts improving solution similarity across diverse compact language models, including in several data-limited settings.}
+
+\begin{document}
+
+
+\section{Introduction}\label{sec1}
+In recent years, large language models (LLMs) have demonstrated substantial progress in mathematical reasoning, symbolic computation, and automated mathematical problem solving. Modern LLMs can perform a broad range of mathematical tasks, including symbolic transformations, integration, and differential equation solving. Nevertheless, generating reliable analytical solutions remains challenging, particularly for compact publicly available models. Such models may select an inappropriate solution method, omit necessary transformations, or produce mathematically incorrect expressions. Their performance can also be sensitive to prompt formulation and generation settings.
+
+Methods for improving mathematical reasoning often rely on adapting model parameters or generating explicit intermediate steps. Supervised fine-tuning and parameter-efficient methods such as LoRA can improve task performance but require task-specific parameter optimization. Chain-of-thought prompting can support multi-step problem solving, although generating intermediate steps increases inference length. Activation steering offers another form of adaptation: it modifies a model's hidden representations while leaving its underlying parameters unchanged.
+
+For differential equation solving, a single intervention may be insufficient because different equation classes require different analytical procedures. Polynomial equations of the form $y'=p(x)$ can be solved by direct integration; separable equations require variable separation and integration; and second-order linear nonhomogeneous equations require both homogeneous and particular solutions. In our previous work, we showed that this variation in solution procedures can be addressed by learning separate layer-wise steering experts for different classes of differential equations \cite{Surkov:2026}. These experts were learned through GRPO-based reinforcement learning using rewards based on symbolic correctness, structural coincidence, or BLEU similarity. During evaluation, however, the appropriate expert was selected using the equation-type label supplied by the dataset, so automatic expert selection from the input equation was not considered.
+
+The present study departs from that framework in several important respects. First, expert selection is no longer assumed to be known: we introduce a cognitive router that classifies an input equation directly from its LaTeX representation and selects the corresponding steering expert before generation. Second, the steering experts themselves are learned using a fundamentally different optimization scheme. Rather than reinforcement-learning rewards, we use answer-supervised optimization against the reference analytical solution. For each training equation, a teacher model provides a reasoning trace describing a possible solution procedure, and the training objective combines an answer-prediction loss conditioned on this trace with an answer-prediction loss computed without it. In both cases, only the final analytical solution is used as the prediction target; the reasoning-trace tokens are excluded from the loss, and no teacher-generated trace is required at inference. Third, we evaluate the framework across four compact language models with different levels of mathematical specialization and training backgrounds, allowing us to assess whether the proposed routing-and-steering approach remains effective across different model backbones.
+
+The resulting architecture combines a shared frozen language model, a cognitive router, and a library of class-specific layer-wise steering tensors. Across the evaluated models and equation classes, we examine the effects of steering strength, generation budget, and two training regimes that differ in both the number of training examples and the number of optimization steps. We measure similarity between generated and reference solutions using BLEU and complement the quantitative evaluation with an exploratory analysis of layer-wise steering-vector norms, hidden-state trajectories, and next-token entropy.
+
+The main contributions of this work are as follows:
+\begin{itemize}
+    \item We extend equation-type-specific activation steering with automatic inference-time expert selection based on a lightweight classifier of input equations.
+
+    \item We introduce a different learning scheme for the steering experts, replacing GRPO-based reinforcement learning with a weighted answer-supervised objective that uses teacher-generated reasoning traces as conditioning context for one loss component. Both loss components target only the final analytical solution; the reasoning traces are not prediction targets and are not required at inference.
+
+    \item We evaluate the automatically routed framework across three equation classes and four compact language models, examining steering strength, generation budget, and reduced and full training regimes.
+
+    \item We provide an exploratory analysis of steering-vector norms, hidden-state trajectories, and next-token entropy to characterize changes associated with the learned interventions.
+\end{itemize}
+
+
+\section{Related Work}
+Activation steering, also referred to as representation steering, has emerged as a lightweight approach for modifying language-model behavior through interventions in internal representations while leaving the underlying model weights unchanged. Early work \cite{turner:2024} introduced Activation Addition (ActAdd), showing that appropriately constructed steering vectors can influence high-level generation properties such as style, toxicity, and response characteristics. This idea was further developed in \cite{rimsky:2024}, where steering directions were constructed from the average difference between activations associated with positive and negative examples of a target behavior. This formulation provides a simple and modular way to derive distinct steering directions for different model properties.
+
+Subsequent studies have extended activation steering toward more structured and adaptive forms of control. In instruction-following settings, steering vectors have been used to improve compliance with user instructions and output-format constraints \cite{stolfo:2025, kang:2026}. Work \cite{stolfo:2025} demonstrates that instruction-specific steering directions can exhibit both transferability and compositionality. At the same time, excessively strong interventions may degrade generation quality, motivating methods that dynamically regulate steering strength. The DIRECTER method \cite{kang:2026} modifies attention key vectors for instruction tokens and adjusts the strength of the intervention by varying the number of affected transformer layers. This approach improves instruction following while reducing degradation associated with oversteering.
+
+Beyond conventional single-vector interventions, recent work has explored richer geometric representations of steering directions. Conceptor-based steering \cite{postmus:2024} represents activation distributions as multidimensional ellipsoidal regions and projects hidden representations toward a subspace associated with the target behavior. A related approach \cite{raval:2026} argues that semantic structure in activation space may be inherently nonlinear and proposes a steering method based on polynomial kernel PCA. The method follows curved trajectories in the activation manifold rather than relying on a single global linear direction.
+
+Activation steering has also increasingly been investigated as a mechanism for influencing reasoning-related behavior. Work \cite{venhoff:2025} studies processes such as uncertainty estimation, backtracking, and example testing in large language models. Activation-space directions associated with these behaviors are identified using Difference-of-Means representations and attribution patching, and the resulting interventions are shown to modulate specific reasoning patterns during inference. In the context of mathematical reasoning, reinforcement-learning-induced steering vectors are investigated in \cite{sinii:2025}. The study shows that a relatively small number of steering parameters can reproduce a substantial fraction of the gains obtained through full fine-tuning. Its mechanistic analysis further suggests that interventions at different transformer layers affect different aspects of reasoning. However, the experiments focus primarily on mathematical Olympiad problems rather than analytical differential equation solving.
+
+Another related line of work concerns compositional steering. Rather than learning an independent steering direction for every task, the approach proposed in \cite{han:2026} dynamically combines existing steering vectors within a semantic prior subspace. Different tasks can therefore be addressed through different combinations of shared basis directions. Results on reasoning and safety tasks suggest that compositional steering can provide greater flexibility than isolated single-vector interventions.
+
+Recent work on latent reasoning provides an additional perspective on the relationship between explicit reasoning text and internal model computation. The survey \cite{chen:2025} reviews latent chain-of-thought approaches in which intermediate reasoning processes are represented through hidden states, latent vectors, or weighted embeddings rather than explicit textual chains of thought. Although the present work does not perform latent chain-of-thought reasoning, this literature motivates a broader distinction between using reasoning information during optimization and requiring explicit reasoning text during inference.
+
+A complementary research direction concerns Mixture-of-Experts (MoE) architectures, in which multiple parameterized expert subnetworks coexist within a shared model and a routing mechanism determines which experts process a particular input or token. Such architectures support specialization while activating only a subset of the available expert parameters for each computation. Related principles have recently been applied to modular post-training. For example, the BAR (Branch--Adapt--Route) framework \cite{morrison:2026} independently trains domain-specific experts and subsequently combines them through a lightweight router, enabling modular specialization and independent expert updates.
+
+The interaction between steering and routing has also begun to receive attention. Work \cite{lintelo:2026} extends activation steering to expert-routing decisions in MoE models by identifying behavior-relevant expert circuits from routing logits and modifying expert selection through steering masks. This method therefore steers the routing mechanism of an existing MoE architecture. Our setting differs structurally: the underlying language model remains a shared frozen backbone, while a separate cognitive router selects among independently learned layer-wise steering tensors that act as task-specific activation-space experts.
+
+Task specialization has also been studied from a parameter-space perspective. Work \cite{gan:2026} shows that different perturbations in the vicinity of pretrained model parameters can produce task-specific improvements in domains such as mathematics, programming, and text generation. These results suggest that multiple specialized solutions may coexist near the pretrained parameter configuration. While this approach operates in parameter rather than activation space, it provides complementary evidence that model specialization can be achieved through compact task-specific modifications rather than complete model retraining.
+
+Overall, existing studies demonstrate that language-model representations contain controllable directions associated with both general behavioral properties and specific aspects of reasoning. However, most activation-steering research has focused on instruction following, safety, stylistic control, or isolated reasoning behaviors. Comparatively less attention has been devoted to analytical mathematical reasoning, particularly to settings in which different classes of problems require qualitatively different solution procedures. Analytical differential equation solving provides such a setting because equation classes naturally correspond to distinct analytical methods.
+
+A further open question concerns how task-specific steering interventions should be learned. Existing approaches derive steering directions from contrastive activations, reinforcement-learning signals, geometric structure, or other forms of representation analysis. In the present work, we instead optimize class-specific layer-wise steering tensors directly against reference analytical solutions while using teacher-generated reasoning traces only as additional training-time conditioning context. The reasoning-trace tokens are excluded from the prediction loss and are not required at inference. Combined with automatic routing among equation-class-specific experts, this formulation provides a distinct approach to modular activation-space specialization for mathematical reasoning.
+
+The following section formalizes the proposed cognitive routing architecture and describes the mechanisms for learning, routing, and applying task-specific steering experts.
+
+\section{Methods}
+
+\subsection{Cognitive Routing Architecture}
+
+\subsubsection{Overall System Architecture}
+
+The proposed cognitive routing architecture consists of three core components:
+\begin{enumerate}
+    \item Shared frozen language model.
+    The foundation of the framework is a frozen language model, which may be
+    either a general-purpose model or a model specialized for mathematical
+    reasoning. Its parameters remain unchanged throughout steering-expert
+    training and inference. A single backbone can therefore be shared across
+    all supported equation classes, while task-specific specialization is
+    introduced exclusively through activation-space interventions.
+
+    \item Cognitive router.
+    The cognitive router is a classification module that determines the class
+    of an input differential equation from its textual (LaTeX) representation.
+    Given an input equation, the router predicts one of the supported equation
+    classes and selects the corresponding task-specific steering expert.
+
+    \item Steering-expert library.
+    The steering-expert library contains one independently learned expert for
+    each supported equation class. For class $t$, the expert is represented by
+    a layer-wise steering tensor
+    \[
+    S_t = [s_{t,1}, \ldots, s_{t,L}] \in \mathbb{R}^{L \times d},
+    \]
+    where $L$ is the number of transformer layers, $d$ is the hidden-state
+    dimensionality, and $s_{t,l} \in \mathbb{R}^{d}$ is the steering vector
+    applied at layer $l$. The complete tensor $S_t$ constitutes a single
+    task-specific steering expert.
+\end{enumerate}
+
+These components are integrated into a controlled inference pipeline. Given an input differential equation, the cognitive router first predicts its equation class. The corresponding steering expert is then retrieved from the expert library, and its layer-wise steering vectors are applied to the hidden representations of the shared language model during generation. The model subsequently produces the final analytical solution.
+
+\subsubsection{Cognitive Router}
+
+The cognitive router maps an input differential equation to one of the
+supported equation classes and selects the corresponding task-specific
+steering expert. Routing is performed before generation, so that a single
+expert is selected for the complete solution process.
+
+The term ``cognitive routing'' emphasizes that the routing decision is defined
+at the level of problem type and its associated analytical solution procedure.
+Different classes of differential equations require different methods, such as
+variable separation, direct integration, or construction of homogeneous and
+particular solutions. The router therefore determines which task-specific
+activation-space intervention should be applied to the shared language model.
+The term ``cognitive'' does not imply a model of human cognition or an explicit
+representation of internal reasoning processes; it refers specifically to
+routing between task-specific steering experts associated with different
+classes of mathematical problems.
+
+\paragraph{Equation type classification.}
+
+The router performs equation-type classification directly from the LaTeX
+representation of the input equation. In this work, three classes are
+considered: separable equations, equations of the form $y'=p(x)$ with
+polynomial $p(x)$, and second-order linear nonhomogeneous differential
+equations.
+
+
+The classifier can exploit structural patterns present in the equation representation, such as derivative order, the organization of the right-hand side, and the occurrence of polynomial, trigonometric, or exponential expressions.
+
+These characteristics are not supplied as
+hand-crafted classification rules but are represented implicitly in the
+input sequence and learned by the routing model.
+
+\paragraph{Steering expert selection.}
+
+Let $\mathcal{S} = \{S_1, S_2, \ldots, S_K\}$
+denote the steering-expert library, where $K$ is the number of supported
+equation classes and $S_t \in \mathbb{R}^{L \times d}$ is the expert
+associated with class $t$.
+
+Given an input equation, the router predicts its class $\hat{t}$ and
+retrieves the corresponding expert $S_{\hat{t}}$. In the current
+implementation, routing is discrete: each equation class is associated with
+exactly one independently learned steering expert, which is applied throughout generation. The reported experiments use automatic routing based on the classifier prediction. For diagnostic purposes, the predicted class can in principle be replaced by the ground-truth equation label, yielding oracle routing. Extensions based on soft routing, hierarchical routing, or combinations of multiple steering experts are left for future work.
+
+\subsubsection{Steering Experts as Layer-Wise Activation Interventions}
+\label{sec:steering_experts}
+
+For a task-specific expert $S_t$, the steering vector $s_{t,l}$ is applied
+at transformer layer $l$ to modify the corresponding hidden representation.
+The intervention is defined as
+
+\begin{equation}
+    \tilde h_l = h_l + \alpha s_{t,l},
+    \label{eq:steering_intervention}
+\end{equation}
+
+where $h_l$ and $\tilde h_l$ denote the original and modified hidden
+representations at layer $l$, respectively, $s_{t,l}$ is the layer-specific
+component of the steering expert $S_t$, and $\alpha$ is a scalar coefficient
+controlling the steering strength.
+
+The same task-specific expert is applied across all transformer layers during
+generation, with each layer receiving its corresponding vector $s_{t,l}$.
+Thus, specialization is implemented through a coordinated set of
+layer-specific activation interventions rather than through modification of
+the frozen model parameters.
+
+In all experiments, steering vectors are injected into the residual stream
+immediately after the MLP down\_proj operation. This intervention
+location was chosen in preliminary experiments and kept fixed across all
+reported runs.
+
+\subsubsection{Inference Pipeline}
+
+Let $e$ denote an input differential equation represented in LaTeX format.
+The inference procedure consists of routing, expert selection, steering, and
+generation.
+
+First, the cognitive router (R) predicts the equation class
+
+\begin{equation}
+    \hat t = R(e), \qquad \hat t \in \mathcal{T},
+\end{equation}
+
+where $\mathcal{T}$ denotes the set of supported equation classes. The
+corresponding steering expert $S_{\hat t}$ is then retrieved from the expert
+library $\mathcal{S}$.
+
+During generation, the layer-specific vectors of the selected expert are
+applied to the hidden representations according to
+Eq.~\eqref{eq:steering_intervention}. The language model then generates
+the analytical solution under the selected activation-space intervention.
+
+Denoting the resulting steering-conditioned output distribution by
+$p_{\theta}^{(S_{\hat t},\alpha)}$, the generated solution can be written as
+
+\begin{equation}
+    \hat y =
+    \operatorname{Decode}\!\left(
+    p_{\theta}^{(S_{\hat t},\alpha)}(\,\cdot \mid e)
+    \right),
+\end{equation}
+
+where $\theta$ denotes the frozen parameters of the underlying language model.
+In the reported experiments, decoding is deterministic and uses greedy token
+selection.
+
+The final output $\hat y$ is the model-generated analytical solution in
+LaTeX format.
+
+
+\subsubsection{Comparison with Mixture-of-Experts Architectures}
+
+The proposed Cognitive Routing Architecture shares the
+specialization-and-routing principle of Mixture-of-Experts (MoE) architectures
+but differs in how task-specific expertise is represented. Conventional MoE
+models introduce parameterized expert subnetworks and use a routing mechanism
+to determine which experts process a given input or token. In the proposed
+framework, by contrast, specialization is implemented in activation space:
+the language-model backbone remains frozen, and each task-specific expert is
+represented by a layer-wise steering tensor
+$S_t \in \mathbb{R}^{L \times d}$.
+
+The main architectural differences are summarized in
+Table~\ref{tab:moe_comparison}.
+
+\begin{table}[H]
+\centering
+\caption{Comparison between conventional Mixture-of-Experts architectures and the proposed Cognitive Routing Architecture.}
+\label{tab:moe_comparison}
+\begin{tabular}{p{2.6cm}p{4.8cm}p{5.0cm}}
+\toprule
+\textbf{Aspect} &
+\textbf{Mixture-of-Experts} &
+\textbf{Cognitive Routing Architecture} \\
+\midrule
+
+Expert representation &
+Parameterized expert subnetworks or modules &
+Task-specific layer-wise steering tensors
+$S_t \in \mathbb{R}^{L \times d}$ \\
+\addlinespace
+
+Specialization space &
+Parameter-space specialization &
+Activation-space specialization \\
+\addlinespace
+
+Routing target &
+Parameterized experts within the model &
+Task-specific steering experts applied to a shared frozen backbone \\
+\addlinespace
+
+Adaptation mechanism &
+Computation through expert-specific parameterized transformations &
+Additive modification of hidden representations using layer-specific steering
+vectors \\
+\addlinespace
+
+Backbone &
+Shared model components coexist with parameterized expert modules &
+A single shared language-model backbone remains frozen across all task classes \\
+\addlinespace
+
+Reported expert combination &
+May involve weighted or sparse combinations of multiple experts &
+One steering expert is selected per input; expert combinations are not used in
+the reported experiments \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $K$ supported equation classes, the steering-expert library contains
+$K\times  L \times d$ task-specific trainable parameters, excluding the parameters of the routing classifier. Thus, adding a new equation class requires learning only an additional tensor of size $L \times d$.
+
+For example, for a model with $L=28$ transformer layers and hidden-state
+dimensionality $d=1536$, a single steering expert contains $43{,}008$
+parameters. With the three equation classes considered in this work, the
+complete steering-expert library contains $129{,}024$ parameters. Relative to a 1.5-billion-parameter backbone, this corresponds to approximately $0.0086\%$ of the backbone parameter count.
+
+This comparison quantifies the parameter overhead of the steering-expert
+library relative to the shared backbone; it should not be interpreted as a
+direct parameter-count comparison with a particular MoE architecture, since
+the number and dimensionality of parameterized experts vary substantially
+across MoE designs. The proposed framework should therefore be viewed as an
+alternative realization of the specialization-and-routing principle, in which task-specific expertise is represented by compact activation-space
+interventions rather than parameterized expert subnetworks.
+
+
+\subsection{Learning Task-Specific Steering Experts}
+
+Task-specific steering experts are learned from a dataset of analytical
+differential-equation solving problems. Each dataset entry contains the
+following fields:
+\begin{itemize}
+    \item equation: a differential equation represented in LaTeX format;
+    \item type\_eq: the equation class;
+    \item answer: the reference analytical solution;
+    \item reasoning: a teacher-generated sequence of intermediate
+    analytical steps describing a possible solution procedure.
+\end{itemize}
+
+Training is performed independently for each equation class. For a class
+$t$, only examples labeled with that class are used to optimize the
+corresponding steering expert $S_t$. Thus, each expert is learned from
+class-specific examples while the underlying language-model parameters remain
+fixed.
+
+For training, examples are formatted using a consistent prompt structure containing the equation type, the input equation, and an instruction to produce the final analytical answer in LaTeX format. For each training example, the objective is computed using two conditioning contexts: one augmented with the teacher-generated reasoning trace and one without it. In both cases, the prediction target is the same final analytical solution. The reasoning trace therefore serves as training-time conditioning information rather than as a prediction target: its tokens are masked from the loss, and the steering expert is not trained to reproduce the teacher-generated reasoning sequence.
+
+
+\subsection{Loss Function and Optimization}
+
+During steering-expert training, the parameters $\theta$ of the underlying
+language model remain frozen, and optimization is restricted to the
+task-specific steering tensor $S_t$ associated with equation class $t$.
+
+For each training example, two loss components are computed. The first uses a
+prompt containing the input equation $e$, its class $t$, and the corresponding
+teacher-generated reasoning trace $r$. The second uses the same prompt
+structure without the reasoning trace. The overall training objective is
+
+\begin{equation}
+    \mathcal{L}
+    =
+    \lambda \mathcal{L}_{\mathrm{reasoning}}
+    +
+    (1-\lambda)\mathcal{L}_{\mathrm{standard}},
+\end{equation}
+
+where $\lambda=0.7$.
+
+The reasoning-conditioned component is defined as the mean negative
+log-likelihood over the target tokens,
+
+\begin{equation}
+    \mathcal{L}_{\mathrm{reasoning}}
+    =
+    -\frac{1}{N}
+    \sum_{j=1}^{N}
+    \log
+    p_{\theta,S_t}
+    \left(
+        y_j \mid e,t,r,y_{<j}
+    \right),
+\end{equation}
+
+where $y=(y_1,\ldots,y_N)$ denotes the tokenized reference analytical solution,
+including the end-of-sequence token. The corresponding component without the
+reasoning context is
+
+\begin{equation}
+    \mathcal{L}_{\mathrm{standard}}
+    =
+    -\frac{1}{N}
+    \sum_{j=1}^{N}
+    \log
+    p_{\theta,S_t}
+    \left(
+        y_j \mid e,t,y_{<j}
+    \right).
+\end{equation}
+
+
+Both components are computed using teacher forcing and masked cross-entropy.
+All prompt tokens, including the instruction, equation, equation type, and,
+when present, the reasoning trace, are excluded from the loss computation.
+Thus, optimization is performed only with respect to the tokens of the final analytical solution and the end-of-sequence token. Importantly, although the reasoning trace $r$ conditions $\mathcal{L}_{\mathrm{reasoning}}$, it is not part of the prediction target. No cross-entropy term is computed over the reasoning-trace tokens, and the training objective contains no auxiliary loss for reconstructing, matching, or imitating the teacher-generated reasoning trace.
+
+The steering tensors are optimized using AdamW with a learning rate of
+$2\times10^{-4}$. After backpropagation, the gradient norm is clipped according
+to
+
+\begin{equation}
+    \left\|\nabla_{S_t}\mathcal{L}\right\|_2 \leq c,
+\end{equation}
+
+where $c=1.0$. Gradient clipping is used to limit excessively large updates
+during steering-expert optimization.
+
+The KL divergence between the base and steered output distributions is
+computed only as a diagnostic quantity for the first answer token and is not
+included in the training objective. No explicit KL regularization term or
+additional steering-vector norm penalty is used. AdamW is instantiated without an explicitly specified weight-decay coefficient and therefore uses the optimizer's default weight-decay setting.
+
+\subsection{Reduced and Full Training Regimes}
+To compare steering-expert learning under different data and optimization budgets, we consider two training regimes: reduced and full.
+The reduced regime uses a small class-specific subset of training examples, whereas the full regime uses a substantially larger collection of equations from the same class. Moreover, steering experts were optimized for 10,000 and 1,000 update steps in the full and reduced training regimes, respectively. Thus, the steering architecture and per-step optimization settings were kept the same across the two regimes, while the training-set composition, size, and total number of optimization steps differed.
+
+
+\subsubsection{Reduced Regime}
+
+In the reduced regime, each steering expert is trained on a small subset of
+examples from the corresponding equation class. The purpose of this setting is
+to evaluate how much task-specific steering can be learned when only limited
+class-specific supervision is available.
+Because the steering-expert dimensionality is fixed by the model architecture, the reduced and full regimes differ in training data and optimization duration, while the number of trainable steering parameters remains unchanged.
+
+
+
+\subsubsection{Full Regime}
+In the full regime, each steering expert is trained on a substantially larger and more diverse set of equations from the corresponding class. The larger training set provides broader coverage of within-class variation in equation structure and functional form.
+
+Comparing the full and reduced regimes therefore allows us to assess performance under two distinct training configurations while keeping the steering architecture unchanged.
+
+
+
+\subsection{Experimental Setup}
+\subsubsection{Models}
+The experimental evaluation was conducted using four publicly available compact transformer-based language models:
+
+\begin{enumerate}
+\item Qwen2.5-Math-1.5B \citep{hf_qwen25math, yang:2024};
+\item Open-Reasoner-Zero-1.5B \citep{hf_OpenReasonerZero, hu:2025};
+\item Gemma 3 1B \citep{hf_gemma3, gemmateam:2025};
+\item OpenMath-Nemotron-1.5B \citep{hf_nemotron, moshkov:2025}.
+\end{enumerate}
+
+These models were selected to represent different levels of mathematical specialization and reasoning-oriented training.
+
+Qwen2.5-Math-1.5B is a mathematical language model trained on mathematical corpora and optimized for mathematical problem solving. Open-Reasoner-Zero-1.5B is a reasoning-oriented model developed using reinforcement-learning-based training procedures aimed at improving reasoning capabilities. Gemma 3 1B is a general-purpose language model that was not specifically designed for mathematical reasoning tasks. OpenMath-Nemotron-1.5B is a compact model adapted for mathematical reasoning and formal mathematical generation.
+
+The diversity of these models makes it possible to evaluate the proposed steering framework across different levels of mathematical specialization and baseline reasoning capability, and to assess whether task-specific steering experts remain effective across different model backbones.
+
+
+\subsubsection{Datasets}
+The training dataset consists of differential equations, their analytical solutions represented in LaTeX format, and reasoning traces generated by a large language model (GPT-5.4 \cite{GPT54}) for each equation. The differential equations and their corresponding analytical solutions were generated using the AGDES framework; the generation procedure is described in detail in \cite{Zakharov:2025}.
+To obtain the reasoning traces, the teacher model was prompted with a simple instruction requesting an analytical solution with a detailed derivation and a final answer enclosed in \verb|\boxed{}|. The resulting traces describe intermediate analytical transformations leading to the final solution and are used only during steering-expert training.
+
+Two training configurations were considered. The full training dataset contains 270 polynomial differential equations, 271 separable equations, and 177 second-order linear nonhomogeneous equations.
+In addition, a reduced training dataset was constructed for the reduced training regime to evaluate steering-expert learning under a limited data and optimization budget.
+This dataset contains 11 polynomial equations, 12 separable equations, and 12 second-order linear nonhomogeneous equations.
+
+For evaluation, a separate test dataset was used: it contains 61 polynomial equations, 64 separable equations, and 119 second-order linear nonhomogeneous equations. The training and test sets are disjoint, ensuring that no equation appearing during training is reused for evaluation. 
+
+
+The selected equation classes differ both in their analytical solution procedures and in problem complexity. Polynomial equations are typically solved by direct integration, separable equations by variable separation and integration, whereas second-order linear nonhomogeneous equations require construction of both homogeneous and particular components of the solution and may involve more extensive symbolic manipulations. This diversity provides a controlled setting for evaluating task-specific steering across qualitatively different analytical procedures.
+
+
+\paragraph{Data preprocessing.} For steering-expert training, no conventional feature preprocessing was required because the experiments operate directly on textual representations of differential equations and their analytical solutions. Each equation, its associated equation-class label, and, where applicable, the teacher-generated reasoning trace were formatted into the corresponding model prompt and tokenized using the native tokenizer of each language model. Teacher-generated reasoning traces were truncated to at most 900 tokens, and the complete prompt–target sequence was limited to 4096 tokens. No additional data augmentation was applied.
+
+\subsubsection{Equation Type Classifier}
+Automatic routing is formulated as an equation-type classification problem.
+Given an input differential equation represented in LaTeX, the router predicts
+one of the supported equation classes. During inference, the predicted class is
+used to select the corresponding steering expert from the steering-expert
+library.
+
+The classifier was trained to distinguish three equation classes: polynomial,
+separable, and second-order linear nonhomogeneous differential equations. Before
+classification, each equation was normalized by removing LaTeX formatting
+commands and converting several common constructions to a unified textual form.
+The normalized expression was then tokenized into mathematical symbols and
+operators and mapped to the classifier vocabulary.
+
+In selecting the routing architecture, we considered rule-based classification,
+linear models based on TF-IDF features, and transformer-based classifiers.
+Rule-based routing was considered less suitable because of the variability of
+LaTeX representations and the need for manually specified patterns. Linear
+TF--IDF-based models provide a simpler alternative, but they do not explicitly
+preserve local token order and compositional patterns in mathematical
+expressions. Transformer-based classifiers, in contrast, would introduce
+substantially greater computational overhead that appeared unnecessary for the
+considered three-class problem. A one-dimensional CNN was therefore selected
+as a lightweight model capable of learning local structural patterns directly
+from tokenized mathematical expressions. These alternatives were considered
+at the design stage but were not systematically compared in the present study,
+since the purpose of the router was to provide reliable expert selection rather
+than to establish the superiority of a particular classification architecture.
+
+The selected CNN operates over token sequences. Each token is mapped to an embedding vector of dimension
+96. The embedded sequence is processed by three parallel one-dimensional
+convolutional layers with kernel sizes 3, 5, and 7, each containing 128 filters.
+The resulting feature maps are passed through ReLU activations and max-pooled
+over the sequence dimension. The pooled features are concatenated, followed by
+dropout with probability 0.25 and a linear classification layer.
+
+The available classifier data were split into 80\% for training and 20\% for validation.
+The classifier was trained using weighted cross-entropy loss to
+account for class imbalance and optimized with AdamW using a learning rate of $10^{-3}$ and weight decay of $10^{-4}$. Training was performed for up to 25 epochs with early stopping based on validation macro-F1 and a patience of 5 epochs. Gradient clipping with a maximum norm of 3.0 was applied during
+training.
+
+The checkpoint with the highest validation macro-F1 was used as the cognitive
+router in the subsequent steering experiments.
+
+The classifier was evaluated on the test dataset used for the subsequent
+steering evaluation. It correctly classified all 61 polynomial equations, 64 separable equations,
+and 119 second-order linear nonhomogeneous equations,
+resulting in an overall accuracy of 1.0. Table~\ref{tab:classifier_results}
+summarizes these results. Because all test equations were classified correctly, the appropriate steering expert was selected for every evaluated example. Therefore, in the reported evaluation setting, the steering results are not affected by routing errors.
+
+
+\begin{table}[H]
+\centering
+\caption{Equation-type classification results on the evaluation dataset.}
+\label{tab:classifier_results}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{True class} &
+\textbf{Predicted class} &
+\textbf{Correct} &
+\textbf{N} \\
+\midrule
+Polynomial &
+Polynomial &
+Yes &
+61 \\
+Separable &
+Separable &
+Yes &
+64 \\
+Nonhomogeneous &
+Nonhomogeneous &
+Yes &
+119 \\
+\midrule
+\multicolumn{3}{l}{\textbf{Overall accuracy}} &
+\textbf{1.0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsubsection{Evaluation Protocol}
+
+The proposed steering approach was evaluated through controlled comparisons
+between steered and corresponding unsteered language-model configurations on held-out test sets. Four compact language models were evaluated independently on three differential-equation classes. For each model and equation class, the same language-model backbone and test set were used in both conditions. Experiments were conducted under both the full and reduced training regimes.
+
+During evaluation, the cognitive router predicted the class of each test
+equation and selected the corresponding steering expert, which was applied
+throughout generation. Steering strength was varied over
+$\alpha \in \{-1.0,-0.5,0.0,0.5,1.0,1.5\}$.
+The setting $\alpha=0$ corresponds to the unsteered baseline, whereas nonzero values apply the selected steering expert with the corresponding magnitude and direction.
+
+
+The models were prompted with class-specific instructions corresponding to the equation type predicted by the cognitive router, together with the input equation and the required final-answer format.
+Prompt wording was adapted to the corresponding equation class while preserving the same general task structure: the model was asked to solve the equation analytically and return the final solution in LaTeX format.
+
+Generation was performed autoregressively using deterministic greedy decoding (do\_sample=False). Two maximum generation budgets were evaluated: 500 and 2000 new tokens. For each model, equation class, and generation budget, the prompts and all other decoding settings were identical between the unsteered and steered conditions.
+
+
+\paragraph{Answer Normalization.}\label{sec:normalization}
+Before evaluation, generated and reference solutions were normalized using
+class-specific preprocessing rules. For all equation classes, an outer
+\verb|\boxed{...}| construction was removed when present, together with
+formatting commands such as \verb|\left| and \verb|\right|.
+
+For polynomial and separable equations, a leading expression of the form
+\verb|y=| was removed and whitespace was eliminated. For second-order linear nonhomogeneous equations, if an equality sign was present, only the
+right-hand side was retained. In addition, common LaTeX constructions were
+converted to a unified textual representation: fractions of the form
+\verb|\frac{a}{b}| were converted to \verb|(a)/(b)|, square roots
+\verb|\sqrt{a}| to \verb|sqrt(a)|, and exponential expressions
+\verb|e^{a}| to \verb|exp(a)|. Whitespace was then removed.
+
+These normalization steps reduce the influence of superficial formatting
+differences before computing the evaluation metric.
+
+
+\paragraph{Evaluation Metric.} Generation quality was evaluated using the Bilingual Evaluation Understudy (BLEU) score \citep{Papineni:2002} computed on normalized mathematical expressions. Specifically, we used sentence-level BLEU-2 with equal weights assigned to unigram and bigram matches, $(0.5,0.5)$, together with smoothing for short expressions.
+
+Prior to BLEU computation, the normalized expressions were tokenized into
+mathematical tokens using class-specific tokenization rules. The resulting
+tokens include alphabetic sequences, numerical values, arithmetic operators, and, where applicable, additional mathematical symbols such as powers, braces, and the integration constant $C$. BLEU was therefore computed on tokenized mathematical expressions rather than directly on the original LaTeX strings.
+
+In this setting, BLEU measures lexical and local structural similarity between the generated and reference analytical solutions. It does not establish mathematical equivalence between expressions and is used here as a consistent quantitative measure for comparing generation quality across models, equation classes, and steering configurations.
+
+For each value of $\alpha$, BLEU scores were computed for all test equations, and mean scores were calculated separately for each equation class. This class-wise aggregation enables comparison of the effect of steering across the three evaluated problem types.
+
+All experiments were conducted on the cHARISMa high-performance computing cluster at HSE University under Rocky Linux 9 using the Slurm workload manager. The jobs were executed on nodes equipped with NVIDIA Tesla V100 GPUs with 32 GB of memory per GPU and Intel Xeon Gold 6152 processors.
+
+
+\section{Results}\label{sec2}
+\subsection{Qwen2.5-Math-1.5B}
+Table~\ref{tab:qwen_alpha_results} reports the results obtained for Qwen2.5-Math-1.5B using steering experts trained under the full and reduced training regimes.
+Results are reported separately  for polynomial, separable, and second-order linear nonhomogeneous differential  equations. Each table entry reports the BLEU score; for nonzero values of  $\alpha$, the value in parentheses denotes $\Delta$BLEU relative to the corresponding unsteered baseline ($\alpha=0$) for the same equation class, training regime, and generation-length setting. The best result within each combination of training regime, equation class, and generation length is highlighted in bold.
+
+\begin{table}[H]
+\centering
+\caption{BLEU scores for Qwen2.5-Math-1.5B under different steering strengths,
+training regimes, and generation limits. Values in parentheses indicate
+$\Delta$BLEU relative to the corresponding baseline ($\alpha=0$). BLEU scores are rounded to three decimal places; $\Delta$BLEU values are computed from the corresponding unrounded scores.}
+\label{tab:qwen_alpha_results}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Regime} & \textbf{$\alpha$} &
+\textbf{Polynomial} &
+\textbf{Separable} &
+\shortstack{\textbf{Nonhom.}} \\
+\midrule
+
+\multicolumn{5}{c}{\textbf{Maximum generation length: 500 tokens}} \\
+\midrule
+
+\multirow{6}{*}{Full}
+& $-1.0$ & 0.261 (-0.257) & 0.007 (-0.014) & 0.000 (-0.339) \\
+& $-0.5$ & 0.303 (-0.215) & 0.012 (-0.010) & 0.020 (-0.318) \\
+& $0$    & 0.518 & 0.022 & 0.339 \\
+& $0.5$  & 0.948 (+0.429) & 0.053 (+0.031) & 0.365 (+0.027) \\
+& $1.0$  & \textbf{0.995 (+0.476)}
+           & \textbf{0.399 (+0.378)}
+           & \textbf{0.629 (+0.290)} \\
+& $1.5$  & 0.959 (+0.441) & 0.315 (+0.294) & 0.476 (+0.137) \\
+\midrule
+
+\multirow{6}{*}{Reduced}
+& $-1.0$ & 0.211 (-0.307) & 0.020 (-0.001) & 0.021 (-0.318) \\
+& $-0.5$ & 0.478 (-0.040) & 0.024 (+0.002) & 0.104 (-0.235) \\
+& $0$    & 0.518 & 0.022 & 0.339 \\
+& $0.5$  & 0.878 (+0.360) & 0.034 (+0.013) & 0.367 (+0.029) \\
+& $1.0$  & \textbf{0.899 (+0.380)}
+           & 0.212 (+0.191)
+           & 0.429 (+0.091) \\
+& $1.5$  & 0.893 (+0.374)
+           & \textbf{0.232 (+0.210)}
+           & \textbf{0.441 (+0.103)} \\
+\midrule
+
+\multicolumn{5}{c}{\textbf{Maximum generation length: 2000 tokens}} \\
+\midrule
+
+\multirow{6}{*}{Full}
+& $-1.0$ & 0.544 (-0.427) & 0.107 (-0.126)
+           & \textbf{0.663 (+0.092)} \\
+& $-0.5$ & 0.476 (-0.496) & 0.165 (-0.068) & 0.187 (-0.385) \\
+& $0$    & 0.971 & 0.233 & 0.571 \\
+& $0.5$  & 0.948 (-0.024) & 0.288 (+0.055) & 0.507 (-0.064) \\
+& $1.0$  & \textbf{0.995 (+0.023)}
+           & \textbf{0.493 (+0.260)}
+           & 0.629 (+0.058) \\
+& $1.5$  & 0.959 (-0.012) & 0.314 (+0.081) & 0.476 (-0.095) \\
+\midrule
+
+\multirow{6}{*}{Reduced}
+& $-1.0$ & 0.880 (-0.091) & 0.147 (-0.086) & 0.366 (-0.205) \\
+& $-0.5$ & 0.775 (-0.196) & 0.195 (-0.038) & 0.350 (-0.221) \\
+& $0$    & \textbf{0.971} & 0.233 & \textbf{0.571} \\
+& $0.5$  & 0.878 (-0.093) & \textbf{0.257 (+0.024)} & 0.537 (-0.034) \\
+& $1.0$  & 0.899 (-0.073) & 0.217 (-0.015) & 0.477 (-0.094) \\
+& $1.5$  & 0.893 (-0.079) & 0.247 (+0.014) & 0.451 (-0.121) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+For the 500-token generation limit, steering experts trained under the full training regime
+substantially improve the BLEU score over the unsteered baseline for all three 
+equation classes. The best results are consistently obtained at $\alpha=1$. 
+For polynomial equations, BLEU increases from 0.518 to 0.995 
+($\Delta$BLEU $=+0.476$), while for separable equations it increases from 
+0.022 to 0.399 ($\Delta$BLEU $=+0.378$). A substantial improvement is also 
+observed for second-order linear nonhomogeneous equations, where BLEU increases 
+from 0.339 to 0.629 ($\Delta$BLEU $=+0.290$). Increasing the steering strength 
+further to $\alpha=1.5$ reduces the score relative to $\alpha=1$ for all three 
+classes, although performance remains above the baseline.
+
+Steering experts trained under the reduced regime also improve performance under 
+the 500-token generation limit. For polynomial equations, the highest BLEU score 
+is obtained at $\alpha=1$, increasing from 0.518 to 0.899 
+($\Delta$BLEU $=+0.380$). For separable and nonhomogeneous equations, the best 
+results are obtained at $\alpha=1.5$, reaching 0.232 
+($\Delta$BLEU $=+0.210$) and 0.441 ($\Delta$BLEU $=+0.103$), respectively. 
+Thus, even steering experts trained under  the reduced regime can provide substantial 
+improvements over the unsteered model in this generation setting. However, their 
+best improvements are smaller than those obtained with steering
+experts trained under the full  regime for all three equation classes.
+
+The results change considerably when the maximum generation length is increased to 2000 tokens. In particular, the unsteered baseline becomes substantially stronger, increasing from 0.518 to 0.971 for polynomial equations, from 0.022 to 0.233 for separable equations, and from 0.339 to 0.571 for nonhomogeneous equations. As a result, the additional improvement associated with steering is generally smaller than in the 500-token setting.
+
+Nevertheless, steering experts trained under the full regime continue to improve  performance for several configurations. For polynomial equations, $\alpha=1$ increases BLEU from 0.971 to 0.995 ($\Delta$BLEU $=+0.023$). A considerably larger improvement is observed for separable equations, where the same steering strength increases BLEU from 0.233 to 0.493 
+($\Delta$BLEU $=+0.260$). For second-order linear nonhomogeneous equations, the dependence on steering strength differs from that observed for the other two classes. The highest BLEU score, 0.663 ($\Delta$BLEU $=+0.092$), is obtained at $\alpha=-1$, while positive steering with $\alpha=1$ also improves the baseline, reaching 0.629 ($\Delta$BLEU $=+0.058$). In contrast, the remaining tested steering strengths decrease performance relative to the baseline.
+
+Steering experts trained under the reduced regime are less effective with the 2000-token generation limit. For polynomial and nonhomogeneous equations, none of the tested nonzero values of $\alpha$ improves upon the corresponding unsteered baseline. For separable equations, small improvements are observed at $\alpha=0.5$ and $\alpha=1.5$, with the best result at $\alpha=0.5$, where BLEU increases from 0.233 to 0.257 ($\Delta$BLEU $=+0.024$). This contrasts with the 500-token setting, where reduced-regime steering improves performance for all three equation classes.
+
+The results also show a pronounced dependence on the sign and magnitude of the steering coefficient. Negative steering generally reduces performance, although this pattern is not universal: for full-regime nonhomogeneous equations with a 2000-token generation limit, $\alpha=-1$ produces the highest BLEU score among all tested settings. Thus, the optimal steering strength is task- and configuration-dependent.
+
+Overall, the Qwen2.5-Math-1.5B results demonstrate that steering effectiveness depends jointly on training regime, equation class, steering strength, and generation budget. Full-regime experts provide more consistent improvements than reduced-regime experts, with $\alpha=1$ frequently yielding the strongest gains, particularly under the 500-token limit. With a larger generation budget, the unsteered baseline becomes substantially stronger and the marginal benefit of steering decreases or becomes more configuration-dependent.
+
+\subsection{Open-Reasoner-Zero-1.5B}
+
+Table~\ref{tab:reasoner_alpha_results} reports the BLEU scores obtained for
+Open-Reasoner-Zero-1.5B with steering experts learned under the full and
+reduced training regimes, across both generation limits and all tested
+steering strengths.
+
+\begin{table}[H]
+\centering
+\caption{BLEU scores for Open-Reasoner-Zero-1.5B under different steering strengths, training regimes, and generation limits. Values in parentheses indicate $\Delta$BLEU relative to the corresponding baseline ($\alpha=0$). BLEU scores are rounded to three decimal places; $\Delta$BLEU values are computed from the corresponding unrounded scores.}
+\label{tab:reasoner_alpha_results}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Regime} & \textbf{$\alpha$} &
+\textbf{Polynomial} &
+\textbf{Separable} &
+\shortstack{\textbf{Nonhom.}} \\
+\midrule
+
+\multicolumn{5}{c}{\textbf{Maximum generation length: 500 tokens}} \\
+\midrule
+
+\multirow{6}{*}{Full}
+& $-1.0$ & 0.140 (-0.374) & 0.074 (-0.044) & 0.000 (-0.392) \\
+& $-0.5$ & 0.390 (-0.124) & 0.171 (+0.054) & 0.221 (-0.171) \\
+& $0$    & 0.514 & 0.118 & 0.392 \\
+& $0.5$  & 0.831 (+0.317) & 0.197 (+0.079) & 0.467 (+0.074) \\
+& $1.0$  & \textbf{0.988 (+0.475)}
+           & \textbf{0.408 (+0.290)}
+           & \textbf{0.653 (+0.261)} \\
+& $1.5$  & 0.783 (+0.269) & 0.000 (-0.118) & 0.036 (-0.357) \\
+\midrule
+
+\multirow{6}{*}{Reduced}
+& $-1.0$ & 0.329 (-0.184) & 0.101 (-0.017) & 0.015 (-0.377) \\
+& $-0.5$ & 0.369 (-0.144) & \textbf{0.208 (+0.090)} & 0.206 (-0.186) \\
+& $0$    & 0.514 & 0.118 & 0.392 \\
+& $0.5$  & 0.657 (+0.143) & 0.171 (+0.053) & \textbf{0.448 (+0.056)} \\
+& $1.0$  & \textbf{0.783 (+0.270)} & 0.104 (-0.014) & 0.436 (+0.043) \\
+& $1.5$  & 0.728 (+0.214) & 0.023 (-0.095) & 0.187 (-0.205) \\
+\midrule
+
+\multicolumn{5}{c}{\textbf{Maximum generation length: 2000 tokens}} \\
+\midrule
+
+\multirow{6}{*}{Full}
+& $-1.0$ & 0.458 (-0.235) & 0.119 (-0.137) & 0.155 (-0.237) \\
+& $-0.5$ & 0.417 (-0.276) & 0.176 (-0.081) & 0.439 (+0.047) \\
+& $0$    & 0.693 & 0.256 & 0.392 \\
+& $0.5$  & 0.831 (+0.138) & 0.321 (+0.065) & 0.467 (+0.074) \\
+& $1.0$  & \textbf{0.988 (+0.296)}
+           & \textbf{0.415 (+0.159)}
+           & \textbf{0.653 (+0.261)} \\
+& $1.5$  & 0.783 (+0.090) & 0.000 (-0.256) & 0.037 (-0.355) \\
+\midrule
+
+\multirow{6}{*}{Reduced}
+& $-1.0$ & 0.584 (-0.109) & 0.209 (-0.047) & 0.325 (-0.067) \\
+& $-0.5$ & 0.491 (-0.202) & 0.246 (-0.010) & 0.370 (-0.023) \\
+& $0$    & 0.693 & 0.256 & 0.392 \\
+& $0.5$  & 0.657 (-0.036) & \textbf{0.263 (+0.007)} & \textbf{0.448 (+0.056)} \\
+& $1.0$  & \textbf{0.783 (+0.091)} & 0.239 (-0.017) & 0.436 (+0.043) \\
+& $1.5$  & 0.728 (+0.035) & 0.023 (-0.233) & 0.187 (-0.205) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under the 500-token generation limit, full-regime steering experts improve
+performance for all three equation classes, with the strongest results
+consistently obtained at $\alpha=1$. For polynomial equations, BLEU increases
+from 0.514 for the unsteered model to 0.988
+($\Delta$BLEU $=+0.475$). For separable equations, the score increases from
+0.118 to 0.408 ($\Delta$BLEU $=+0.290$), while for second-order linear
+nonhomogeneous equations it increases from 0.392 to 0.653
+($\Delta$BLEU $=+0.261$).
+
+Increasing the steering strength to $\alpha=1.5$ sharply reduces performance
+for separable and nonhomogeneous equations, with BLEU falling to 0.000 and
+0.036, respectively. This indicates that increasing steering strength beyond
+the best-performing setting can substantially degrade generation quality.
+
+Reduced-regime steering experts also improve performance in several
+configurations under the 500-token limit, although the optimal steering
+strength varies across equation classes. For polynomial equations, the highest BLEU score is obtained at $\alpha=1$, increasing from 0.514 to 0.783 ($\Delta$BLEU $=+0.270$). For separable equations, the best result is obtained at $\alpha=-0.5$, with BLEU increasing from 0.118 to 0.208
+($\Delta$BLEU $=+0.090$). For nonhomogeneous equations, the highest score is 0.448 at $\alpha=0.5$ ($\Delta$BLEU $=+0.056$). The resulting improvements are smaller than those obtained in the full regime, and the preferred steering strength is less consistent across tasks.
+
+When the maximum generation length is increased to 2000 tokens, the unsteered baseline improves for polynomial and separable equations, reaching BLEU scores of 0.693 and 0.256, respectively, while the nonhomogeneous baseline remains at 0.392. Despite the stronger baseline for the first two classes, full-regime steering remains effective at $\alpha=1$. Polynomial BLEU increases from
+0.693 to 0.988 ($\Delta$BLEU $=+0.296$), separable BLEU from 0.256 to 0.415
+($\Delta$BLEU $=+0.159$), and nonhomogeneous BLEU from 0.392 to 0.653
+($\Delta$BLEU $=+0.261$).
+
+Reduced-regime steering experts show a less uniform pattern under the
+2000-token generation limit. For polynomial equations, the highest BLEU score is again obtained at $\alpha=1$, reaching 0.783
+($\Delta$BLEU $=+0.091$). For nonhomogeneous equations, $\alpha=0.5$ and
+$\alpha=1$ provide similar improvements, with BLEU scores of 0.448 and 0.436, respectively, compared with the baseline of 0.392. For separable equations, only $\alpha=0.5$ slightly improves the baseline, increasing BLEU from 0.256 to 0.263 ($\Delta$BLEU $=+0.007$).
+
+A notable pattern for Open-Reasoner-Zero-1.5B is the stability of $\alpha=1$ in the full regime: it yields the highest BLEU score for every equation class under both generation limits. Negative steering is generally less effective, although isolated improvements occur, including $\alpha=-0.5$ for separable equations in the reduced 500-token regime and for nonhomogeneous equations in the full 2000-token regime. Thus, the optimal steering strength remains configuration-dependent despite the particularly stable behavior of $\alpha=1$ in the full regime.
+
+Overall, full-regime steering experts provide larger and more consistent
+improvements than reduced-regime experts for Open-Reasoner-Zero-1.5B. Unlike the pattern observed for Qwen2.5-Math-1.5B, substantial gains from full-regime steering are retained under both the 500- and 2000-token generation limits, suggesting a weaker dependence on generation budget for this model in the evaluated settings.
+
+\subsection{Gemma 3 1B}
+
+Table~\ref{tab:gemma_alpha_results} reports the BLEU scores obtained for
+Gemma 3 1B with steering experts learned under the full and reduced training
+regimes, across both generation limits and all tested steering strengths.
+
+\begin{table}[H]
+\centering
+\caption{BLEU scores for Gemma 3 1B under different steering strengths, training regimes, and generation limits. Values in parentheses indicate $\Delta$BLEU relative to the corresponding baseline ($\alpha=0$). BLEU scores are rounded to three decimal places; $\Delta$BLEU values are computed from the corresponding unrounded scores.}
+\label{tab:gemma_alpha_results}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Regime} & \textbf{$\alpha$} & \textbf{Polynomial} & \textbf{Separable} & \shortstack{\textbf{Nonhom.}} \\
+\midrule
+\multicolumn{5}{c}{\textbf{Maximum generation length: 500 tokens}} \\
+\midrule
+\multirow{6}{*}{Full}
+& $-1.0$ & 0.004 (0.000) & 0.000 (-0.017) & 0.000 (-0.061) \\
+& $-0.5$ & 0.004 (0.000) & 0.001 (-0.016) & 0.000 (-0.061) \\
+& $0$ & 0.004 & 0.017 & 0.061 \\
+& $0.5$ & 0.025 (+0.021) & \textbf{0.182 (+0.165)} & \textbf{0.212 (+0.151)} \\
+& $1.0$ & \textbf{0.072 (+0.069)} & 0.029 (+0.012) & 0.206 (+0.145) \\
+& $1.5$ & 0.004 (0.000) & 0.000 (-0.017) & 0.009 (-0.052) \\
+\midrule
+\multirow{6}{*}{Reduced}
+& $-1.0$ & 0.004 (0.000) & 0.001 (-0.016) & 0.000 (-0.061) \\
+& $-0.5$ & 0.004 (0.000) & 0.014 (-0.003) & 0.000 (-0.061) \\
+& $0$ & 0.004 & 0.017 & 0.061 \\
+& $0.5$ & 0.359 (+0.356) & 0.044 (+0.027) & 0.037 (-0.024) \\
+& $1.0$ & 0.375 (+0.371) & 0.035 (+0.018) & \textbf{0.101 (+0.040)} \\
+& $1.5$ & \textbf{0.380 (+0.376)} & \textbf{0.229 (+0.212)} & 0.095 (+0.034) \\
+\midrule
+\multicolumn{5}{c}{\textbf{Maximum generation length: 2000 tokens}} \\
+\midrule
+\multirow{6}{*}{Full}
+& $-1.0$ & 0.004 (0.000) & 0.000 (-0.024) & 0.000 (-0.063) \\
+& $-0.5$ & 0.004 (0.000) & 0.001 (-0.023) & 0.000 (-0.063) \\
+& $0$ & 0.004 & 0.024 & 0.063 \\
+& $0.5$ & 0.025 (+0.021) & \textbf{0.268 (+0.243)} & \textbf{0.289 (+0.226)} \\
+& $1.0$ & \textbf{0.072 (+0.069)} & 0.030 (+0.006) & 0.211 (+0.148) \\
+& $1.5$ & 0.004 (0.000) & 0.000 (-0.024) & 0.009 (-0.054) \\
+\midrule
+\multirow{6}{*}{Reduced}
+& $-1.0$ & 0.004 (0.000) & 0.000 (-0.024) & 0.000 (-0.063) \\
+& $-0.5$ & 0.004 (0.000) & 0.014 (-0.010) & 0.000 (-0.063) \\
+& $0$ & 0.004 & 0.024 & 0.063 \\
+& $0.5$ & 0.359 (+0.356) & 0.044 (+0.020) & 0.037 (-0.026) \\
+& $1.0$ & 0.375 (+0.371) & 0.035 (+0.011) & \textbf{0.123 (+0.060)} \\
+& $1.5$ & \textbf{0.380 (+0.376)} & \textbf{0.229 (+0.205)} & 0.095 (+0.032) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Gemma 3 1B exhibits very low unsteered BLEU scores across all three equation
+classes. Under the 500-token generation limit, the baseline scores are 0.004
+for polynomial equations, 0.017 for separable equations, and 0.061 for
+second-order linear nonhomogeneous equations. Despite these low baselines,
+steering produces substantial improvements in several configurations.
+
+In the full regime with a 500-token limit, the best steering strength depends
+on the equation class. Polynomial BLEU increases from 0.004 to 0.072 at
+$\alpha=1$ ($\Delta$BLEU $=+0.069$), separable BLEU from 0.017 to 0.182 at
+$\alpha=0.5$ ($\Delta$BLEU $=+0.165$), and nonhomogeneous BLEU from 0.061 to
+0.212 at $\alpha=0.5$ ($\Delta$BLEU $=+0.151$).
+
+A distinct pattern emerges in the reduced regime. For polynomial equations,
+BLEU reaches 0.380 at $\alpha=1.5$ ($\Delta$BLEU $=+0.376$), substantially
+exceeding the best result obtained in the full regime. For separable equations,
+the best score is 0.229 at $\alpha=1.5$ ($\Delta$BLEU $=+0.212$), which also
+exceeds the corresponding full-regime maximum. In contrast, for nonhomogeneous
+equations the best reduced-regime score is only 0.101 at $\alpha=1$
+($\Delta$BLEU $=+0.040$), compared with 0.212 in the full regime. Thus, unlike
+Qwen2.5-Math-1.5B and Open-Reasoner-Zero-1.5B, the full training regime does not uniformly outperform the reduced regime for Gemma 3 1B.
+
+Increasing the maximum generation length to 2000 tokens has little effect on
+the unsteered Gemma baseline: polynomial BLEU remains 0.004, while separable
+and nonhomogeneous BLEU increase only slightly to 0.024 and 0.063,
+respectively. This contrasts with Qwen2.5-Math-1.5B and
+Open-Reasoner-Zero-1.5B, for which the larger generation budget improves the
+baseline more substantially for at least some equation classes.
+
+
+With the 2000-token limit, full-regime steering again improves all three
+classes. The best polynomial score remains 0.072 at $\alpha=1$
+($\Delta$BLEU $=+0.069$). For separable equations, BLEU reaches 0.268 at
+$\alpha=0.5$ ($\Delta$BLEU $=+0.243$), representing the largest
+full-regime improvement in this setting. For nonhomogeneous equations,
+$\alpha=0.5$ increases BLEU from 0.063 to 0.289
+($\Delta$BLEU $=+0.226$).
+
+In the reduced regime, polynomial performance again peaks at 0.380 with
+$\alpha=1.5$ ($\Delta$BLEU $=+0.376$). For separable equations, the best score
+is 0.229 at $\alpha=1.5$ ($\Delta$BLEU $=+0.205$), which is now lower than
+the best full-regime result of 0.268. For nonhomogeneous equations, the best
+reduced-regime score is 0.123 at $\alpha=1$ ($\Delta$BLEU $=+0.060$), still
+substantially below the full-regime maximum of 0.289.
+
+The effective steering strength varies considerably across Gemma
+configurations. Negative values of $\alpha$ do not improve the baseline in
+the reported experiments, while the best positive value depends on the
+equation class, training regime, and generation budget.
+
+
+Overall, Gemma 3 1B exhibits a different dependence on the steering-expert training regime than the preceding models.
+The reduced regime consistently produces the strongest polynomial results, whereas the full regime is substantially more
+effective for nonhomogeneous equations. For separable equations, the preferred
+training regime depends on the generation budget: the reduced regime performs
+better with 500 tokens, while the full regime performs better with 2000
+tokens. The unsteered Gemma model benefits little from a larger generation
+budget, whereas some steered configurations, particularly for separable and
+nonhomogeneous equations in the full regime, improve substantially.
+
+
+\subsection{OpenMath-Nemotron-1.5B}
+Table~\ref{tab:nemotron_alpha_results} reports the BLEU scores obtained for
+OpenMath-Nemotron-1.5B with steering experts learned under the full and
+reduced training regimes, across both generation limits and all tested
+steering strengths.
+
+\begin{table}[H]
+\centering
+\caption{BLEU scores for OpenMath-Nemotron-1.5B under different steering strengths,
+training regimes, and generation limits. Values in parentheses indicate
+$\Delta$BLEU relative to the corresponding baseline ($\alpha=0$). BLEU scores are rounded to three decimal places; $\Delta$BLEU values are computed from the corresponding unrounded scores.}
+\label{tab:nemotron_alpha_results}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Regime} & \textbf{$\alpha$} &
+\textbf{Polynomial} &
+\textbf{Separable} &
+\shortstack{\textbf{Nonhom.}} \\
+\midrule
+
+\multicolumn{5}{c}{\textbf{Maximum generation length: 500 tokens}} \\
+\midrule
+
+\multirow{6}{*}{Full}
+& $-1.0$ & 0.004 (-0.396) & 0.000 (-0.026) & 0.001 (-0.164) \\
+& $-0.5$ & 0.056 (-0.343) & 0.000 (-0.026) & 0.000 (-0.165) \\
+& $0$    & 0.400 & 0.026 & 0.165 \\
+& $0.5$  & 0.521 (+0.122) & 0.269 (+0.243) & 0.406 (+0.242) \\
+& $1.0$  & \textbf{0.906 (+0.506)}
+           & \textbf{0.400 (+0.374)}
+           & \textbf{0.514 (+0.350)} \\
+& $1.5$  & 0.585 (+0.186) & 0.126 (+0.099) & 0.034 (-0.131) \\
+\midrule
+
+\multirow{6}{*}{Reduced}
+& $-1.0$ & 0.017 (-0.382) & 0.020 (-0.006) & 0.000 (-0.165) \\
+& $-0.5$ & 0.100 (-0.300) & 0.022 (-0.004) & 0.004 (-0.160) \\
+& $0$    & 0.400 & 0.026 & 0.165 \\
+& $0.5$  & 0.459 (+0.059) & 0.104 (+0.078) & 0.322 (+0.157) \\
+& $1.0$  & \textbf{0.765 (+0.365)} & \textbf{0.204 (+0.177)}
+                         & \textbf{0.434 (+0.270)} \\
+& $1.5$  & 0.761 (+0.362)
+           & 0.195 (+0.169)
+           & 0.214 (+0.049) \\
+\midrule
+
+\multicolumn{5}{c}{\textbf{Maximum generation length: 2000 tokens}} \\
+\midrule
+
+\multirow{6}{*}{Full}
+& $-1.0$ & 0.040 (-0.352) & 0.000 (-0.027) & 0.040 (-0.294) \\
+& $-0.5$ & 0.167 (-0.224) & 0.000 (-0.027) & 0.125 (-0.209) \\
+& $0$    & 0.391 & 0.027 & 0.334 \\
+& $0.5$  & 0.627 (+0.235) & 0.282 (+0.255) & 0.411 (+0.077) \\
+& $1.0$  & \textbf{0.967 (+0.575)}
+           & \textbf{0.428 (+0.401)}
+           & \textbf{0.526 (+0.193)} \\
+& $1.5$  & 0.687 (+0.295) & 0.136 (+0.109) & 0.042 (-0.292) \\
+\midrule
+
+\multirow{6}{*}{Reduced}
+& $-1.0$ & 0.061 (-0.330) & 0.024 (-0.003) & 0.073 (-0.261) \\
+& $-0.5$ & 0.259 (-0.132) & 0.022 (-0.005) & 0.179 (-0.154) \\
+& $0$    & 0.391 & 0.027 & 0.334 \\
+& $0.5$  & 0.473 (+0.081) & 0.147 (+0.121) & 0.325 (-0.009) \\
+& $1.0$  & \textbf{0.765 (+0.373)} & \textbf{0.232 (+0.205)}
+                         & \textbf{0.465 (+0.131)} \\
+& $1.5$  & 0.753 (+0.361)
+           & 0.197 (+0.170)
+           & 0.214 (-0.120) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Under the 500-token generation limit, full-regime steering experts improve
+performance for all three equation classes, with the best results consistently
+obtained at $\alpha=1$. Polynomial BLEU increases from 0.400 to 0.906
+($\Delta$BLEU $=+0.506$), separable BLEU from 0.026 to 0.400
+($\Delta$BLEU $=+0.374$), and nonhomogeneous BLEU from 0.165 to 0.514
+($\Delta$BLEU $=+0.350$). Increasing the steering strength to $\alpha=1.5$
+reduces performance in all three classes and, for nonhomogeneous equations, lowers BLEU below the unsteered baseline.
+
+Reduced-regime steering also improves the best observed performance for all
+three classes, but the gains are consistently smaller than in the full regime.
+The best scores are 0.765 for polynomial equations at $\alpha=1$
+($\Delta$BLEU $=+0.365$), 0.204 for separable equations at $\alpha=1$
+($\Delta$BLEU $=+0.177$), and 0.434 for nonhomogeneous equations at
+$\alpha=1$ ($\Delta$BLEU $=+0.270$).
+
+Increasing the generation limit to 2000 tokens has little effect on the
+unsteered polynomial and separable baselines, which change from 0.400 to
+0.391 and from 0.026 to 0.027, respectively. In contrast, the
+nonhomogeneous baseline increases substantially from 0.165 to 0.334.
+
+Full-regime steering remains effective under the longer generation limit,
+with $\alpha=1$ again producing the highest BLEU score for every equation
+class. Polynomial BLEU increases from 0.391 to 0.967
+($\Delta$BLEU $=+0.575$), which is the largest improvement observed for
+OpenMath-Nemotron-1.5B. Separable BLEU increases from 0.027 to 0.428
+($\Delta$BLEU $=+0.401$), while nonhomogeneous BLEU increases from 0.334
+to 0.526 ($\Delta$BLEU $=+0.193$).
+
+Reduced-regime steering also remains beneficial under the 2000-token limit.
+The best polynomial result is 0.765 at $\alpha=1$
+($\Delta$BLEU $=+0.373$), while separable and nonhomogeneous equations
+reach 0.232 ($\Delta$BLEU $=+0.205$) and 0.465
+($\Delta$BLEU $=+0.131$), respectively, also at $\alpha=1$. As in the
+500-token setting, these maxima remain below the corresponding full-regime
+results.
+
+A notable feature of OpenMath-Nemotron-1.5B is the consistency of the full
+regime: $\alpha=1$ yields the best result for every equation class under both generation limits. The reduced regime shows the same preference, with $\alpha=1$ producing the best result for every equation class under both generation budgets.
+
+Overall, OpenMath-Nemotron-1.5B shows strong and consistent benefits from
+full-regime steering across all three equation classes. The largest gain,
+$\Delta$BLEU $=+0.575$, is obtained for polynomial equations with
+$\alpha=1$ and a 2000-token generation limit. The effect of increasing the
+generation budget is class-dependent: it substantially strengthens the
+unsteered nonhomogeneous baseline, but has little effect on the polynomial
+and separable baselines.
+
+
+
+\section{Exploratory Analysis of Steering Experts}
+
+To complement the quantitative evaluation, we performed an exploratory analysis
+of the learned steering experts and their effect on the generation dynamics of
+Qwen2.5-Math-1.5B. The analysis examines whether independently learned
+task-specific experts exhibit distinct layer-wise profiles and whether
+activating a selected expert is associated with observable changes in the
+model's internal generation dynamics.
+
+Figure~\ref{fig:steering_norms} shows the layer-wise $L_2$ norms of the
+steering experts learned for polynomial, separable, and second-order linear
+nonhomogeneous equations. Each curve characterizes the magnitude of the
+layer-specific vectors that constitute the corresponding task-specific expert.
+The separable expert has the largest mean layer-wise norm ($3.162$), followed
+by the polynomial ($2.450$) and nonhomogeneous ($1.620$) experts. The separable
+expert maintains relatively large norms throughout the network and increases
+toward the later layers, reaching a maximum of $4.748$ at layer 26. The
+polynomial expert remains comparatively stable across the earlier and middle
+layers but increases sharply near the end of the network, reaching the largest
+individual layer-wise norm among the three experts ($6.142$) at the final
+layer. The nonhomogeneous expert has smaller layer-wise norms throughout the
+network, although its magnitude also increases in the later layers.
+
+Notably, the largest layer-wise norms occur in the final transformer layers for
+all three equation classes. This indicates that the largest-magnitude
+activation interventions occur in the later stages of representation
+processing. However, vector norm measures intervention magnitude and should not
+be interpreted as a direct measure of the causal importance of a particular
+layer.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{qwen_layerwise_steering_norms.png}
+    \caption{Layer-wise $L_2$-norm profiles of the steering experts learned for
+    polynomial, separable, and second-order linear nonhomogeneous equations in
+    Qwen2.5-Math-1.5B. Each curve shows the norms of the layer-specific steering
+    vectors that constitute one task-specific expert.}
+    \label{fig:steering_norms}
+\end{figure}
+
+We next examined how activation steering affects the internal generation
+trajectory for a representative separable-equation example. We selected an
+example for which steering produced a substantial improvement in solution
+quality. For the unsteered model, the BLEU score was $0.258$, whereas
+activating the separable steering expert at $\alpha=1$ increased BLEU to
+$0.699$, corresponding to $\Delta$BLEU $=+0.440$. The steered model generated
+an analytically correct solution, while the unsteered model returned an
+incorrect final expression.
+
+For this example, the steered generation terminated naturally after 36
+generated tokens, whereas the unsteered generation continued substantially
+longer. To avoid comparing trajectories over strongly different generation
+lengths, we restricted the exploratory trajectory analysis to at most the first
+40 autoregressive generation steps. Thus, 40 steps were analyzed for the
+unsteered trajectory, while the complete 36-step trajectory up to the
+end-of-sequence token was used for the steered generation.
+
+At each generation step, we extracted the final-layer hidden state
+corresponding to the current generation position. The hidden states obtained
+under the unsteered and steered conditions were combined and jointly projected
+onto two dimensions using principal component analysis (PCA). The resulting
+trajectories are shown in Figure~\ref{fig:hidden_pca}.
+
+The projected trajectories occupy clearly distinct regions of the
+two-dimensional PCA space. The unsteered trajectory is predominantly located
+on the negative side of the first principal component, whereas the steered
+trajectory is located primarily on the positive side. The first two principal
+components jointly explain approximately $30.6\%$ of the variance ($17.3\%$
+and $13.3\%$, respectively). Although this two-dimensional projection captures
+only part of the variation in the original hidden-state space, the observed
+separation provides a qualitative illustration that the steering condition is
+associated with a substantially different generation trajectory. Because the
+steered and unsteered runs produce different token sequences, however, the
+separation cannot be attributed solely to the direct effect of the steering
+intervention.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{qwen_hidden_state_trajectory_40_steps.png}
+    \caption{PCA projection of final-layer hidden-state trajectories for the
+    unsteered Qwen2.5-Math-1.5B model and the same model with the separable
+    steering expert activated at $\alpha=1$. The analysis includes at most the
+    first 40 autoregressive generation steps; the steered sequence terminates
+    naturally after 36 steps. The first two principal components jointly explain
+    $30.6\%$ of the variance.}
+    \label{fig:hidden_pca}
+\end{figure}
+
+To further characterize the effect of steering on generation dynamics, we
+analyzed the entropy of the next-token probability distribution over the same
+generation window. Figure~\ref{fig:entropy} shows a pronounced difference
+between the unsteered and steered trajectories. The unsteered model exhibits
+several peaks of high next-token entropy during early generation, with values
+exceeding $3.0$. In contrast, the steered trajectory is characterized by
+substantially lower entropy over most of the generation process, although
+several localized increases remain.
+
+For the selected example, the mean next-token entropy decreases from $0.577$
+in the unsteered condition to $0.145$ under steering, while the median
+decreases from $0.139$ to $0.009$. The maximum observed entropy is $3.059$ for
+the unsteered trajectory and $1.220$ for the steered trajectory. Thus, for
+this example, activating the task-specific steering expert is associated with a
+more concentrated next-token probability distribution. This behavior
+coincides with both the higher BLEU score and the shorter successful generation
+observed under steering.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{qwen_entropy_trajectory_40_steps.png}
+    \caption{Next-token entropy during early generation for the unsteered
+    Qwen2.5-Math-1.5B model and the model with the separable steering expert activated at $\alpha=1$. The analysis is restricted to at most 40 generation steps; the steered sequence terminates naturally after 36
+    generated tokens.}
+    \label{fig:entropy}
+\end{figure}
+
+
+Taken together, these analyses show that independently learned steering experts differ in the magnitude of their layer-specific steering vectors across transformer layers and that, in the selected successful example, activating a task-specific expert is associated with substantial changes in both hidden-state trajectories and next-token distributions. 
+
+These observations provide initial evidence that steering-expert activation is associated with task-dependent changes in the internal generation dynamics
+of a shared frozen language model, supporting their interpretation as compact activation-space experts. At the same time, the trajectory and entropy analyses are based on a single representative example, and the steered and unsteered runs generate different token sequences. The observed effects should therefore be interpreted as qualitative evidence rather than as a complete mechanistic explanation of steering. 
+
+\section{Discussion}
+
+The experimental results demonstrate that task-specific activation steering can
+improve analytical solution generation across language models with substantially
+different baseline mathematical capabilities. To provide a compact cross-model
+comparison, Table~\ref{tab:best_results} summarizes the highest BLEU score
+obtained for each model and equation class across the tested steering strengths,
+training regimes, and generation limits. The corresponding $\Delta$BLEU values are calculated relative to the unsteered baseline ($\alpha=0$) under the same generation setting. When the same maximum BLEU score is obtained under multiple generation limits, the configuration with the largest $\Delta$BLEU is reported; if both BLEU and $\Delta$BLEU are identical, both generation limits are indicated.
+
+\begin{table}[H]
+\centering
+\caption{Best BLEU scores obtained for each model and equation class across the
+tested steering configurations. Values in parentheses indicate $\Delta$BLEU
+relative to the corresponding unsteered baseline. The steering strength
+$\alpha$, steering-expert training regime, and maximum generation length
+associated with each result are also reported. BLEU scores are rounded to three decimal places; $\Delta$BLEU values are computed from the corresponding unrounded scores.}
+\label{tab:best_results}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Model} &
+\textbf{Equation type} &
+\textbf{BLEU ($\Delta$)} &
+\textbf{$\alpha$} &
+\textbf{Regime} &
+\textbf{Tokens} \\
+\midrule
+
+\multirow{3}{*}{Qwen2.5-Math-1.5B}
+& Polynomial
+& 0.995 (+0.476) & 1.0 & full & 500 \\
+& Separable
+& 0.493 (+0.260) & 1.0 & full & 2000 \\
+& Nonhomogeneous
+& 0.663 (+0.092) & -1.0 & full & 2000 \\
+\midrule
+
+\multirow{3}{*}{Open-Reasoner-Zero-1.5B}
+& Polynomial
+& 0.988 (+0.475) & 1.0 & full & 500 \\
+& Separable
+& 0.415 (+0.159) & 1.0 & full & 2000 \\
+& Nonhomogeneous
+& 0.653 (+0.261) & 1.0 & full & 500/2000 \\
+\midrule
+
+\multirow{3}{*}{Gemma 3 1B}
+& Polynomial
+& 0.380 (+0.376) & 1.5 & reduced & 500/2000 \\
+& Separable
+& 0.268 (+0.243) & 0.5 & full & 2000 \\
+& Nonhomogeneous
+& 0.289 (+0.226) & 0.5 & full & 2000 \\
+\midrule
+
+\multirow{3}{*}{OpenMath-Nemotron-1.5B}
+& Polynomial
+& 0.967 (+0.575) & 1.0 & full & 2000 \\
+& Separable
+& 0.428 (+0.401) & 1.0 & full & 2000 \\
+& Nonhomogeneous
+& 0.526 (+0.193) & 1.0 & full & 2000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:best_results}, every model exhibits a positive
+$\Delta$BLEU for all three equation classes in at least one steering
+configuration. The magnitude of the improvement, however, varies substantially
+across models and tasks.
+The largest gain is observed for OpenMath-Nemotron-1.5B on polynomial
+equations ($\Delta$BLEU $=+0.575$). For the same equation class, the
+largest improvements for Qwen2.5-Math-1.5B, Open-Reasoner-Zero-1.5B,
+and Gemma 3 1B are +0.476, +0.475, and +0.376, respectively.
+
+
+These results indicate
+that beneficial steering is not restricted to a single model family or level
+of baseline mathematical capability.
+
+A relatively consistent pattern emerges for steering strength. In the full
+regime, $\alpha=1$ produces the best result for all three equation classes for
+Open-Reasoner-Zero-1.5B and OpenMath-Nemotron-1.5B, and for polynomial and
+separable equations for Qwen2.5-Math-1.5B. 
+
+
+
+Beyond steering strength, performance also varies across the full and reduced training regimes. For Qwen2.5-Math-1.5B, Open-Reasoner-Zero-1.5B, and OpenMath-Nemotron-1.5B, all best-performing configurations in Table~\ref{tab:best_results} use full-regime experts. Because the full regime combines broader training-set coverage with a larger optimization budget, the observed differences reflect the overall effect of a more extensive steering-expert training configuration. Gemma 3 1B shows a different pattern: its best polynomial result is obtained in the reduced regime, whereas its best separable and nonhomogeneous results use full-regime experts.
+
+
+Importantly, however, the reduced regime contains only 11--12 training examples per equation class, each accompanied by a teacher-generated reasoning trace, yet steering experts trained under this reduced regime still produce substantial improvements in several model–task configurations, with gains reaching $\Delta$BLEU = +0.380. 
+This result suggests that useful task-specific steering can be learned from very limited supervision in a training setup that incorporates teacher-generated reasoning guidance.
+
+
+The Gemma 3 1B results are also informative from the perspective of backbone
+capability. Its substantially weaker unsteered performance provides a useful
+contrast to the stronger mathematical and reasoning-oriented models. Steering
+produces large relative gains, but the resulting absolute BLEU scores remain
+below those achieved by the other evaluated models. This supports viewing
+steering as a mechanism for modifying the generation behavior of an existing
+model rather than as a substitute for capabilities absent from the underlying
+backbone.
+
+
+Performance also differs systematically across equation classes. Polynomial
+equations generally achieve the highest absolute BLEU scores after steering,
+whereas separable and second-order linear nonhomogeneous equations remain lower
+across the evaluated models. The latter classes generally require more extensive analytical procedures than direct polynomial integration.
+Steering improves the best observed BLEU for every class and model, but does not eliminate these task-dependent performance differences.
+
+Generation budget also interacts with steering in a model- and task-dependent
+manner. A 2000-token limit produces several of the best configurations,
+particularly for separable and nonhomogeneous equations, but a larger budget
+does not systematically improve performance. For Qwen2.5-Math-1.5B, the
+longer limit substantially strengthens some unsteered baselines and therefore
+reduces the marginal gain from steering. Gemma 3 1B shows little baseline
+improvement, although some steered configurations benefit from the larger
+budget. For OpenMath-Nemotron-1.5B, the effect is particularly pronounced for
+nonhomogeneous equations, whose unsteered baseline improves substantially under
+the longer generation limit. These results indicate that steering effectiveness
+should be evaluated jointly with the generation budget.
+
+Taken together, the experiments support the central architectural motivation
+of cognitive routing: task specialization can be implemented through multiple
+compact steering experts operating on a shared frozen language-model backbone.
+The substantial variation across models, equation classes, steering strengths, training regimes, and generation budgets suggests that the learned experts should not be interpreted as universal reasoning directions. Instead, they are more appropriately viewed as task-specific activation-space interventions whose effectiveness depends on the target problem class and the underlying model.
+
+The exploratory analysis provides complementary qualitative support for this
+interpretation. The learned experts differ in the magnitudes of their
+layer-specific steering vectors across transformer layers, while the
+representative separable-equation example shows that activating an expert is associated with changes in both hidden-state trajectories and next-token
+distributions. 
+
+
+\section{Conclusion}
+
+In this work, we introduced a cognitive routing architecture for task-specific activation steering in analytical differential equation solving. The framework combines a shared frozen language model with a library of independently learned steering experts and a cognitive router that selects the expert associated with the predicted equation class. Each expert is represented by a layer-wise
+steering tensor and modifies the hidden representations of the shared backbone
+during generation. Teacher-generated reasoning traces are used as training-time conditioning context during expert training, while the final analytical solution remains the prediction target and the corresponding textual reasoning is not required at inference.
+
+The framework was evaluated on polynomial, separable, and second-order linear nonhomogeneous differential equations using four compact publicly available
+language models: Qwen2.5-Math-1.5B, Open-Reasoner-Zero-1.5B, Gemma 3 1B, and
+OpenMath-Nemotron-1.5B. For every combination of evaluated model and equation class, at least one steering configuration improves BLEU relative to the corresponding unsteered baseline. The largest observed improvement is $\Delta$BLEU $=+0.575$ for OpenMath-Nemotron-1.5B on polynomial equations.
+Across the experiments, full-regime experts generally provide the largest and
+most consistent gains, although Gemma 3 1B demonstrates that reduced-regime
+training can be more effective in some settings.  
+Importantly, steering experts trained under the reduced regime, using only 11–12 training examples per equation class together with teacher-generated reasoning traces, still provide substantial improvements in several model–task configurations.
+This suggests that useful task-specific steering can be learned from very limited supervision in a training setup that incorporates teacher-generated reasoning guidance.
+
+
+
+
+These findings support the central architectural motivation of the proposed framework. In conventional Mixture-of-Experts architectures, task specialization is represented by the parameters of expert subnetworks, and routing determines which of these subnetworks participate in computation. Our framework instead keeps the language-model parameters shared and frozen, while task specialization is represented by independently learned layer-wise steering tensors that modify the model's activations. Thus, both approaches rely on specialization and routing, but they differ in where the task-specific expertise is represented: in model parameters for conventional MoE and in activation-space interventions in our framework.
+As a result, task-specific specialization requires only $L \times d$ parameters per steering expert; for example, for a 1.5B-parameter backbone with $L=28$ and $d=1536$, the complete three-expert library contains 129,024 parameters, corresponding to approximately 0.0086\% of the backbone parameter count.
+This makes steering-vector experts a compact alternative to parameterized expert modules for routing-based task specialization.
+
+The exploratory analysis of Qwen2.5-Math-1.5B provides complementary qualitative support for this activation-space view of task specialization. The learned experts differ in the magnitudes of their layer-specific steering vectors across transformer layers, and, for a representative separable-equation example, activating the corresponding expert is associated with changes in both hidden-state trajectories and next-token distributions. These observations are consistent with task-dependent changes in generation dynamics, but they do not establish a general mechanistic explanation of steering.
+
+The study has several limitations. The experiments are restricted to three
+predefined differential-equation classes and rely on synthetic equations and reference solutions generated with AGDES. The routing setting is closed-set and uses hard selection of a single expert, so the present experiments do not address unseen equation classes, problems requiring multiple solution strategies, or combinations of several experts. In addition, evaluation is based primarily on BLEU computed over normalized mathematical expressions. Although normalization reduces sensitivity to superficial formatting differences, BLEU does not establish mathematical equivalence and may assign different scores to symbolically equivalent solutions. Future evaluations should therefore incorporate symbolic equivalence checking and broader mathematical datasets.
+
+Finally, reasoning traces should not be interpreted as evidence that the
+learned steering tensors explicitly encode complete reasoning procedures.
+They influence steering-expert optimization as additional teacher context, but the experiments do not identify the internal mechanism through which the resulting interventions affect generation. Future work should therefore extend the expert library to broader mathematical tasks, investigate soft, hierarchical, compositional, and open-set routing, and develop adaptive mechanisms that jointly select the appropriate steering expert and steering strength. A broader mechanistic analysis across models, tasks, layers, and larger sets of examples will also be important for understanding when and why activation-space specialization is effective.
+
+\acknowledgement{This research was supported in part through computational resources of HPC facilities at HSE University.
+
+During the preparation of this manuscript, the authors used ChatGPT (https://chatgpt.com/; GPT-5.6 Sol) to improve the grammar, style, and clarity of the manuscript. All AI-assisted revisions were reviewed and approved by the authors.}
+
+
+ \funding{The study was implemented in the framework of the Basic Research Program at HSE University (HSE-BR-2025-68).}
+\authorcontributions{The authors confirm contribution to the paper as follows: Conceptualization, Sergei Koltcov; methodology, Sergei Koltcov and Nikita Osipov; software, Nikita Osipov and Sergei Koltcov; validation, Vera Ignatenko and Nikita Osipov; formal analysis, Vera Ignatenko and Sergei Koltcov; investigation, Sergei Koltcov and Vera Ignatenko; resources, Sergei Koltcov; data curation, Nikita Osipov; writing---original draft preparation, Sergei Koltcov and Vera Ignatenko; writing---review and editing, Vera Ignatenko and Nikita Osipov; visualization, Vera Ignatenko and Sergei Koltcov; supervision, Sergei Koltcov; project administration, Vera Ignatenko; funding acquisition, Sergei Koltcov. All authors reviewed and approved the final version of the manuscript.}
+\availabilityofdataandmaterials{The data, source codes, and results that support the findings of this study are openly available in Zenodo at \url{https://doi.org/10.5281/zenodo.23209641}}
+ \ethicsapproval{Not applicable}
+ \conflictsofinterest{The authors declare no conflicts of interest. The funders had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript; or in the decision to publish the results.}
+
+\reftitle{References}
+\bibliography{mybibli}
+
+\end{document}

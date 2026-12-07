@@ -723,7 +723,7 @@ y^{\prime}=4121-232x-7281x^{2}-19644x^{3},polynomial,,,polynomial,polynomial_tra
 y^{\prime}=-4054+4520x-10440x^{2}+2396x^{3},polynomial,,,polynomial,polynomial_train.xlsx,y=-4054x+2260x^{2}-3480x^{3}+599x^{4}+C,"We are given the first-order ODE $y'(x)=f(x)$. Here, $f(x)=-4054+4520x-10440x^{2}+2396x^{3}$. Integrate both sides with respect to $x$: $y(x)=\int f(x)\,dx=\int\left(-4054+4520x-10440x^{2}+2396x^{3}\right)dx$. Integrate term-by-term using $\int x^n\,dx=\frac{x^{n+1}}{n+1}$ and $\int a\,dx=ax$. Hence $y(x)=y=-4054x+2260x^{2}-3480x^{3}+599x^{4}+C$. Therefore, $\boxed{y=-4054x+2260x^{2}-3480x^{3}+599x^{4}+C}$.",,y^{\prime}=-4054+4520x-10440x^{2}+2396x^{3},y ^ { prime } = - 4054 + 4520 x - 10440 x ^ { 2 } + 2396 x ^ { 3 },25,0,train
 y^{\prime}=-2682+1056x+11718x^{2}+10036x^{3}-13455x^{4},polynomial,,,polynomial,polynomial_train.xlsx,y=-2682x+528x^{2}+3906x^{3}+2509x^{4}-2691x^{5}+C,"We are given the first-order ODE $y'(x)=f(x)$. Here, $f(x)=-2682+1056x+11718x^{2}+10036x^{3}-13455x^{4}$. Integrate both sides with respect to $x$: $y(x)=\int f(x)\,dx=\int\left(-2682+1056x+11718x^{2}+10036x^{3}-13455x^{4}\right)dx$. Integrate term-by-term using $\int x^n\,dx=\frac{x^{n+1}}{n+1}$ and $\int a\,dx=ax$. Hence $y(x)=y=-2682x+528x^{2}+3906x^{3}+2509x^{4}-2691x^{5}+C$. Therefore, $\boxed{y=-2682x+528x^{2}+3906x^{3}+2509x^{4}-2691x^{5}+C}$.",,y^{\prime}=-2682+1056x+11718x^{2}+10036x^{3}-13455x^{4},y ^ { prime } = - 2682 + 1056 x + 11718 x ^ { 2 } + 10036 x ^ { 3 } - 13455 x ^ { 4 },32,0,train
 y^{\prime}=-3469+176x-9036x^{2}+17624x^{3}-18565x^{4},polynomial,,,polynomial,polynomial_train.xlsx,y=-3469x+88x^{2}-3012x^{3}+4406x^{4}-3713x^{5}+C,"We are given the first-order ODE $y'(x)=f(x)$. Here, $f(x)=-3469+176x-9036x^{2}+17624x^{3}-18565x^{4}$. Integrate both sides with respect to $x$: $y(x)=\int f(x)\,dx=\int\left(-3469+176x-9036x^{2}+17624x^{3}-18565x^{4}\right)dx$. Integrate term-by-term using $\int x^n\,dx=\frac{x^{n+1}}{n+1}$ and $\int a\,dx=ax$. Hence $y(x)=y=-3469x+88x^{2}-3012x^{3}+4406x^{4}-3713x^{5}+C$. Therefore, $\boxed{y=-3469x+88x^{2}-3012x^{3}+4406x^{4}-3713x^{5}+C}$.",,y^{\prime}=-3469+176x-9036x^{2}+17624x^{3}-18565x^{4},y ^ { prime } = - 3469 + 176 x - 9036 x ^ { 2 } + 17624 x ^ { 3 } - 18565 x ^ { 4 },32,0,train
-^{\prime}=-3743+3410x-14928x^{2}-4256x^{3}+15445x^{4},polynomial,,,polynomial,polynomial_train.xlsx,y=-3743x+1705x^{2}-4976x^{3}-1064x^{4}+3089x^{5}+C,"We are given the first-order ODE $y'(x)=f(x)$. Here, $f(x)=-3743+3410x-14928x^{2}-4256x^{3}+15445x^{4}$. Integrate both sides with respect to $x$: $y(x)=\int f(x)\,dx=\int\left(-3743+3410x-14928x^{2}-4256x^{3}+15445x^{4}\right)dx$. Integrate term-by-term using $\int x^n\,dx=\frac{x^{n+1}}{n+1}$ and $\int a\,dx=ax$. Hence $y(x)=y=-3743x+1705x^{2}-4976x^{3}-1064x^{4}+3089x^{5}+C$. Therefore, $\boxed{y=-3743x+1705x^{2}-4976x^{3}-1064x^{4}+3089x^{5}+C}$.",,^{\prime}=-3743+3410x-14928x^{2}-4256x^{3}+15445x^{4},^ { prime } = - 3743 + 3410 x - 14928 x ^ { 2 } - 4256 x ^ { 3 } + 15445 x ^ { 4 },31,0,train
+y^{\prime}=-3743+3410x-14928x^{2}-4256x^{3}+15445x^{4},polynomial,,,polynomial,polynomial_train.xlsx,y=-3743x+1705x^{2}-4976x^{3}-1064x^{4}+3089x^{5}+C,"We are given the first-order ODE $y'(x)=f(x)$. Here, $f(x)=-3743+3410x-14928x^{2}-4256x^{3}+15445x^{4}$. Integrate both sides with respect to $x$: $y(x)=\int f(x)\,dx=\int\left(-3743+3410x-14928x^{2}-4256x^{3}+15445x^{4}\right)dx$. Integrate term-by-term using $\int x^n\,dx=\frac{x^{n+1}}{n+1}$ and $\int a\,dx=ax$. Hence $y(x)=y=-3743x+1705x^{2}-4976x^{3}-1064x^{4}+3089x^{5}+C$. Therefore, $\boxed{y=-3743x+1705x^{2}-4976x^{3}-1064x^{4}+3089x^{5}+C}$.",,y^{\prime}=-3743+3410x-14928x^{2}-4256x^{3}+15445x^{4},y ^ { prime } = - 3743 + 3410 x - 14928 x ^ { 2 } - 4256 x ^ { 3 } + 15445 x ^ { 4 },32,0,train
 y^{\prime}=2301+3234x-3756x^{2}-11884x^{3}+1750x^{4}+10380x^{5},polynomial,,,polynomial,polynomial_train.xlsx,y=2301x+1617x^{2}-1252x^{3}-2971x^{4}+350x^{5}+1730x^{6}+C,"We are given the first-order ODE $y'(x)=f(x)$. Here, $f(x)=2301+3234x-3756x^{2}-11884x^{3}+1750x^{4}+10380x^{5}$. Integrate both sides with respect to $x$: $y(x)=\int f(x)\,dx=\int\left(2301+3234x-3756x^{2}-11884x^{3}+1750x^{4}+10380x^{5}\right)dx$. Integrate term-by-term using $\int x^n\,dx=\frac{x^{n+1}}{n+1}$ and $\int a\,dx=ax$. Hence $y(x)=y=2301x+1617x^{2}-1252x^{3}-2971x^{4}+350x^{5}+1730x^{6}+C$. Therefore, $\boxed{y=2301x+1617x^{2}-1252x^{3}-2971x^{4}+350x^{5}+1730x^{6}+C}$.",,y^{\prime}=2301+3234x-3756x^{2}-11884x^{3}+1750x^{4}+10380x^{5},y ^ { prime } = 2301 + 3234 x - 3756 x ^ { 2 } - 11884 x ^ { 3 } + 1750 x ^ { 4 } + 10380 x ^ { 5 },38,0,train
 y^{\prime}=4323+9314x+12744x^{2},polynomial,,,polynomial,polynomial_train.xlsx,y=4323x+4657x^{2}+4248x^{3}+C,"We are given the first-order ODE $y'(x)=f(x)$. Here, $f(x)=4323+9314x+12744x^{2}$. Integrate both sides with respect to $x$: $y(x)=\int f(x)\,dx=\int\left(4323+9314x+12744x^{2}\right)dx$. Integrate term-by-term using $\int x^n\,dx=\frac{x^{n+1}}{n+1}$ and $\int a\,dx=ax$. Hence $y(x)=y=4323x+4657x^{2}+4248x^{3}+C$. Therefore, $\boxed{y=4323x+4657x^{2}+4248x^{3}+C}$.",,y^{\prime}=4323+9314x+12744x^{2},y ^ { prime } = 4323 + 9314 x + 12744 x ^ { 2 },17,0,train
 y^{\prime}=-1410+9072x+750x^{2}+17268x^{3}-15235x^{4}-23820x^{5},polynomial,,,polynomial,polynomial_train.xlsx,y=-1410x+4536x^{2}+250x^{3}+4317x^{4}-3047x^{5}-3970x^{6}+C,"We are given the first-order ODE $y'(x)=f(x)$. Here, $f(x)=-1410+9072x+750x^{2}+17268x^{3}-15235x^{4}-23820x^{5}$. Integrate both sides with respect to $x$: $y(x)=\int f(x)\,dx=\int\left(-1410+9072x+750x^{2}+17268x^{3}-15235x^{4}-23820x^{5}\right)dx$. Integrate term-by-term using $\int x^n\,dx=\frac{x^{n+1}}{n+1}$ and $\int a\,dx=ax$. Hence $y(x)=y=-1410x+4536x^{2}+250x^{3}+4317x^{4}-3047x^{5}-3970x^{6}+C$. Therefore, $\boxed{y=-1410x+4536x^{2}+250x^{3}+4317x^{4}-3047x^{5}-3970x^{6}+C}$.",,y^{\prime}=-1410+9072x+750x^{2}+17268x^{3}-15235x^{4}-23820x^{5},y ^ { prime } = - 1410 + 9072 x + 750 x ^ { 2 } + 17268 x ^ { 3 } - 15235 x ^ { 4 } - 23820 x ^ { 5 },39,0,train
@@ -1362,7 +1362,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\dfrac{\arctan (2x)}",y^{\prime}=\frac{2}{(4x^{2}+1)\operatorname{acos}{(x)}}+\frac{2}{(4x^{2}+1)\log{(2x)}}+\frac{\operatorname{atan}{(2x)}}{\sqrt{1-x^{2}}\operatorname{acos}^{2}{(x)}}+\frac{\operatorname{acot}{(2x)}}{x\log{(2x)}^{2}},y ^ { prime } = frac { 2 } { ( 4 x ^ { 2 } + 1 ) operatorname { acos } { ( x ) } } + frac { 2 } { ( 4 x ^ { 2 } + 1 ) log { ( 2 x ) } } + frac { operatorname { atan } { ( 2 x ) } } { sqrt { 1 - x ^ { 2 } } operatorname { acos } ^ { 2 } { ( x ) } } + frac { operatorname { acot } { ( 2 x ) } } { x log { ( 2 x ) } ^ { 2 } },122,1,train
-y^{\prime}=- \frac{1}{\sqrt{1 - x^{2}} \operatorname{acos}{\left(2 x \right)}} + \frac{2 \operatorname{acos}{\left(x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{acos}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arccos(x) \cdot \frac{1}{\arccos(2 \cdot x)}-\arcsin(x) \cdot e^{x}+C,,"[REASONING]
+y^{\prime}=- \frac{1}{\sqrt{1 - x^{2}} \operatorname{acos}{\left(2 x \right)}} + \frac{2 \operatorname{acos}{\left(x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{acos}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acos}{\left(x \right)}}{\operatorname{acos}{\left(2 x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 Let  
@@ -1424,7 +1424,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y = \frac{\arccos x}",y^{\prime}=-\frac{1}{\sqrt{1-x^{2}}\operatorname{acos}{(2x)}}+\frac{2\operatorname{acos}{(x)}}{\sqrt{1-4x^{2}}\operatorname{acos}^{2}{(2x)}},y ^ { prime } = - frac { 1 } { sqrt { 1 - x ^ { 2 } } operatorname { acos } { ( 2 x ) } } + frac { 2 operatorname { acos } { ( x ) } } { sqrt { 1 - 4 x ^ { 2 } } operatorname { acos } ^ { 2 } { ( 2 x ) } },74,1,train
-y^{\prime}=- \frac{2 \operatorname{acot}{\left(x \right)}}{\left(4 x^{2} + 1\right) \operatorname{atan}^{2}{\left(2 x \right)}} - \frac{1}{\left(x^{2} + 1\right) \operatorname{atan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcctg(x) \cdot \frac{1}{\arctg(2 \cdot x)}+\arctg(2 \cdot x) \cdot \arcctg(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=- \frac{2 \operatorname{acot}{\left(x \right)}}{\left(4 x^{2} + 1\right) \operatorname{atan}^{2}{\left(2 x \right)}} - \frac{1}{\left(x^{2} + 1\right) \operatorname{atan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acot}{\left(x \right)}}{\operatorname{atan}{\left(2 x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 \[
@@ -1657,7 +1657,7 @@ Thus
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=-\frac{2\sin{(2x)}\operatorname{atan}{(x)}}{\cos^{2}{(2x)}}-\frac{2\operatorname{acot}{(x)}.\frac{d}{d\xi_{1}}\operatorname{ctan}{(\xi_{1})}|_{\substack{\xi_{1}=2x}}}{\operatorname{ctan}^{2}{(2x)}}-\frac{1}{(x^{2}+1)\cos{(2x)}}-\frac{1}{(x^{2}+1)\operatorname{ctan}{(2x)}},y ^ { prime } = - frac { 2 sin { ( 2 x ) } operatorname { atan } { ( x ) } } { cos ^ { 2 } { ( 2 x ) } } - frac { 2 operatorname { acot } { ( x ) } frac { d } { d xi _ { 1 } } operatorname { ctan } { ( xi _ { 1 } ) } _ { substack { xi _ { 1 } = 2 x } } } { operatorname { ctan } ^ { 2 } { ( 2 x ) } } - frac { 1 } { ( x ^ { 2 } + 1 ) cos { ( 2 x ) } } - frac { 1 } { ( x ^ { 2 } + 1 ) operatorname { ctan } { ( 2 x ) } },158,1,train
-y^{\prime}=\frac{2 \cos{\left(2 x \right)}}{\log{\left(2 x \right)}} - \frac{\sin{\left(2 x \right)}}{x \log{\left(2 x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\sin(2 \cdot x) \cdot \frac{1}{\ln(2 \cdot x)}-e^{2 \cdot x} \cdot \arccos(x)+C,,"[REASONING]
+y^{\prime}=\frac{2 \cos{\left(2 x \right)}}{\log{\left(2 x \right)}} - \frac{\sin{\left(2 x \right)}}{x \log{\left(2 x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\frac{\sin{\left(2 x \right)}}{\log{\left(2 x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 The differential equation is  
@@ -2031,7 +2031,7 @@ where \(C\) is the constant of integration.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\sin (x)\,\operatorname{acos}",y^{\prime}=-exp(x)\log{(e)}\operatorname{acot}{(x)}+\frac{exp(x)}{x^{2}+1}+\cos{(x)}\operatorname{acos}{(x)}-\frac{\sin{(x)}}{\sqrt{1-x^{2}}},y ^ { prime } = - exp ( x ) log { ( e ) } operatorname { acot } { ( x ) } + frac { exp ( x ) } { x ^ { 2 } + 1 } + cos { ( x ) } operatorname { acos } { ( x ) } - frac { sin { ( x ) } } { sqrt { 1 - x ^ { 2 } } },81,1,train
-y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{\operatorname{asin}{\left(2 x \right)}} - \frac{2 e^{2 x}}{\sqrt{1 - 4 x^{2}} \operatorname{asin}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=e^{2 \cdot x} \cdot \frac{1}{\arcsin(2 \cdot x)}+\ctg(x) \cdot \arctg(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{\operatorname{asin}{\left(2 x \right)}} - \frac{2 e^{2 x}}{\sqrt{1 - 4 x^{2}} \operatorname{asin}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{e^{2 x}}{\operatorname{asin}{\left(2 x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The given differential equation is  
@@ -2203,7 +2203,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y = \sin x\,\operatorname{acot}",y^{\prime}=\cos{(x)}\operatorname{acot}{(x)}-\frac{\sin{(x)}}{x^{2}+1}-\frac{\log{(2x)}}{\sqrt{1-x^{2}}}+\frac{\operatorname{acos}{(x)}}{x},y ^ { prime } = cos { ( x ) } operatorname { acot } { ( x ) } - frac { sin { ( x ) } } { x ^ { 2 } + 1 } - frac { log { ( 2 x ) } } { sqrt { 1 - x ^ { 2 } } } + frac { operatorname { acos } { ( x ) } } { x },79,1,train
-y^{\prime}=- e^{- x} \log{\left(e \right)} \operatorname{atan}{\left(x \right)} + \frac{e^{- x}}{x^{2} + 1},separable variables,,,separable,separable_train.xlsx,y=\arctg(x) \cdot \frac{1}{e^{x}}+\arctg(x) \cdot \arctg(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=- e^{- x} \log{\left(e \right)} \operatorname{atan}{\left(x \right)} + \frac{e^{- x}}{x^{2} + 1},separable variables,,,separable,separable_train.xlsx,y=e^{- x} \operatorname{atan}{\left(x \right)}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -2249,7 +2249,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=e^{-x}",y^{\prime}=-exp(-x)\log{(e)}\operatorname{atan}{(x)}+\frac{exp(-x)}{x^{2}+1},y ^ { prime } = - exp ( - x ) log { ( e ) } operatorname { atan } { ( x ) } + frac { exp ( - x ) } { x ^ { 2 } + 1 },45,1,train
-y^{\prime}=- \frac{2 \sin{\left(2 x \right)}}{\operatorname{acos}{\left(2 x \right)}} + \frac{2 \cos{\left(2 x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{acos}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\cos(2 \cdot x) \cdot \frac{1}{\arccos(2 \cdot x)}+\arccos(2 \cdot x) \cdot x^{3}+C,,"[REASONING]
+y^{\prime}=- \frac{2 \sin{\left(2 x \right)}}{\operatorname{acos}{\left(2 x \right)}} + \frac{2 \cos{\left(2 x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{acos}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\cos{\left(2 x \right)}}{\operatorname{acos}{\left(2 x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 The differential equation is  
@@ -2653,7 +2653,7 @@ Hence the general solution of the given differential equation is
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\frac{\sin (2x)}",y^{\prime}=\frac{1}{\sqrt{1-x^{2}}\operatorname{acos}{(2x)}}-\frac{2\operatorname{acos}{(x)}}{\sqrt{1-4x^{2}}\operatorname{acos}^{2}{(2x)}}+\frac{2\cos{(2x)}}{x^{3}}-\frac{3\sin{(2x)}}{x^{4}},y ^ { prime } = frac { 1 } { sqrt { 1 - x ^ { 2 } } operatorname { acos } { ( 2 x ) } } - frac { 2 operatorname { acos } { ( x ) } } { sqrt { 1 - 4 x ^ { 2 } } operatorname { acos } ^ { 2 } { ( 2 x ) } } + frac { 2 cos { ( 2 x ) } } { x ^ { 3 } } - frac { 3 sin { ( 2 x ) } } { x ^ { 4 } },111,1,train
-y^{\prime}=\frac{e^{x} \log{\left(e \right)}}{\log{\left(2 x \right)}} - \frac{e^{x}}{x \log{\left(2 x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=e^{x} \cdot \frac{1}{\ln(2 \cdot x)}-\arcctg(x) \cdot e^{x}+C,,"[REASONING]
+y^{\prime}=\frac{e^{x} \log{\left(e \right)}}{\log{\left(2 x \right)}} - \frac{e^{x}}{x \log{\left(2 x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\frac{e^{x}}{\log{\left(2 x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 The differential equation is  
@@ -3156,7 +3156,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=x^{2}",y^{\prime}=-\frac{2x^{2}}{\sqrt{1-4x^{2}}}+2x\operatorname{acos}{(2x)}+(2\tan^{2}{(2x)}+2)\operatorname{ctan}{(x)}+\tan{(2x)}(d)/(dx)\operatorname{ctan}{(x)},y ^ { prime } = - frac { 2 x ^ { 2 } } { sqrt { 1 - 4 x ^ { 2 } } } + 2 x operatorname { acos } { ( 2 x ) } + ( 2 tan ^ { 2 } { ( 2 x ) } + 2 ) operatorname { ctan } { ( x ) } + tan { ( 2 x ) } ( d ) / ( dx ) operatorname { ctan } { ( x ) },92,1,train
-y^{\prime}=- \frac{\log{\left(2 x \right)} \frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{ctan}^{2}{\left(x \right)}} + \frac{1}{x \operatorname{ctan}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\ln(2 \cdot x) \cdot \frac{1}{\ctg(x)}-e^{2 \cdot x} \cdot \ctg(x)+C,,"[REASONING]
+y^{\prime}=- \frac{\log{\left(2 x \right)} \frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{ctan}^{2}{\left(x \right)}} + \frac{1}{x \operatorname{ctan}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\log{\left(2 x \right)}}{\cot{\left(x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 The given differential equation is  
@@ -3357,7 +3357,7 @@ y' = e^{x}\log(e)\log(2x)+\frac{e^{x}}{x}+x\bigl(\tan^{2}x+1\bigr)+\tan x .
 
 [FINAL ANSWER]
 \boxed{\,y = e^{x}",y^{\prime}=exp(x)\log{(e)}\log{(2x)}+\frac{exp(x)}{x}+x(\tan^{2}{(x)}+1)+\tan{(x)},y ^ { prime } = exp ( x ) log { ( e ) } log { ( 2 x ) } + frac { exp ( x ) } { x } + x ( tan ^ { 2 } { ( x ) } + 1 ) + tan { ( x ) },57,1,train
-y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{\cos{\left(2 x \right)}} + \frac{2 e^{2 x} \sin{\left(2 x \right)}}{\cos^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=e^{2 \cdot x} \cdot \frac{1}{\cos(2 \cdot x)}+\arcsin(x) \cdot \cos(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{\cos{\left(2 x \right)}} + \frac{2 e^{2 x} \sin{\left(2 x \right)}}{\cos^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{e^{2 x}}{\cos{\left(2 x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The given differential equation is  
@@ -3573,7 +3573,7 @@ y' = 3x^{2}-\bigl(\tan^{2}x+1\bigr)\,\arctan x-\frac{\tan x}{x^{2}+1}.
 
 [FINAL ANSWER]
 \boxed{\,y = x^{3}",y^{\prime}=3x^{2}-(\tan^{2}{(x)}+1)\operatorname{atan}{(x)}-\frac{\tan{(x)}}{x^{2}+1},y ^ { prime } = 3 x ^ { 2 } - ( tan ^ { 2 } { ( x ) } + 1 ) operatorname { atan } { ( x ) } - frac { tan { ( x ) } } { x ^ { 2 } + 1 },55,1,train
-y^{\prime}=\frac{\operatorname{ctan}{\left(x \right)} \sin{\left(x \right)}}{\cos^{2}{\left(x \right)}} + \frac{\frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\cos{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\ctg(x) \cdot \frac{1}{\cos(x)}+\sin(x) \cdot \arcctg(x)+C,,"[REASONING]
+y^{\prime}=\frac{\operatorname{ctan}{\left(x \right)} \sin{\left(x \right)}}{\cos^{2}{\left(x \right)}} + \frac{\frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\cos{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\cot{\left(x \right)}}{\cos{\left(x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 The differential equation is  
@@ -3876,7 +3876,7 @@ where \(C\) is an arbitrary constant of integration.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\tan x\,\arcsin x + x^{3}",y^{\prime}=(\tan^{2}{(x)}+1)\operatorname{asin}{(x)}+\frac{\tan{(x)}}{\sqrt{1-x^{2}}}-2exp(-2x)x^{3}\log{(e)}+3exp(-2x)x^{2},y ^ { prime } = ( tan ^ { 2 } { ( x ) } + 1 ) operatorname { asin } { ( x ) } + frac { tan { ( x ) } } { sqrt { 1 - x ^ { 2 } } } - 2 exp ( - 2 x ) x ^ { 3 } log { ( e ) } + 3 exp ( - 2 x ) x ^ { 2 },83,1,train
-y^{\prime}=\frac{\cos{\left(x \right)}}{\log{\left(x \right)}} - \frac{\sin{\left(x \right)}}{x \log{\left(x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\sin(x) \cdot \frac{1}{\ln(x)}+\sin(x) \cdot \tg(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=\frac{\cos{\left(x \right)}}{\log{\left(x \right)}} - \frac{\sin{\left(x \right)}}{x \log{\left(x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\frac{\sin{\left(x \right)}}{\log{\left(x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -4168,7 +4168,7 @@ The antiderivative of \(\dfrac{\sin(2x)}{x}\) is the sine‑integral function:
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=-exp(x)\log{(e)}\cos{(x)}+exp(x)\sin{(x)}+2\log{(x)}\cos{(2x)}+\frac{\sin{(2x)}}{x},y ^ { prime } = - exp ( x ) log { ( e ) } cos { ( x ) } + exp ( x ) sin { ( x ) } + 2 log { ( x ) } cos { ( 2 x ) } + frac { sin { ( 2 x ) } } { x },63,1,train
-y^{\prime}=- \frac{\cos{\left(x \right)} \operatorname{acot}{\left(2 x \right)}}{\sin^{2}{\left(x \right)}} - \frac{2}{\left(4 x^{2} + 1\right) \sin{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcctg(2 \cdot x) \cdot \frac{1}{\sin(x)}-\arccos(2 \cdot x) \cdot \arcctg(x)+C,,"[REASONING]
+y^{\prime}=- \frac{\cos{\left(x \right)} \operatorname{acot}{\left(2 x \right)}}{\sin^{2}{\left(x \right)}} - \frac{2}{\left(4 x^{2} + 1\right) \sin{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acot}{\left(2 x \right)}}{\sin{\left(x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -4511,7 +4511,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\log x\,\arctan x\;-\;e^{-2x}",y^{\prime}=\frac{\log{(x)}}{x^{2}+1}+\frac{\operatorname{atan}{(x)}}{x}-exp(-2x)(\tan^{2}{(x)}+1)+2exp(-2x)\log{(e)}\tan{(x)},y ^ { prime } = frac { log { ( x ) } } { x ^ { 2 } + 1 } + frac { operatorname { atan } { ( x ) } } { x } - exp ( - 2 x ) ( tan ^ { 2 } { ( x ) } + 1 ) + 2 exp ( - 2 x ) log { ( e ) } tan { ( x ) },81,1,train
-y^{\prime}=\frac{\tan^{2}{\left(x \right)} + 1}{\cos{\left(2 x \right)}} + \frac{2 \sin{\left(2 x \right)} \tan{\left(x \right)}}{\cos^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\tg(x) \cdot \frac{1}{\cos(2 \cdot x)}-e^{x} \cdot \ctg(x)+C,,"[REASONING]
+y^{\prime}=\frac{\tan^{2}{\left(x \right)} + 1}{\cos{\left(2 x \right)}} + \frac{2 \sin{\left(2 x \right)} \tan{\left(x \right)}}{\cos^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\tan{\left(x \right)}}{\cos{\left(2 x \right)}}+C,,"[REASONING]
 **Solution**
 
 \[
@@ -4668,7 +4668,7 @@ y = \frac{\log x}{\arcsin x}-x^{2}\tan x + C,
 
 [FINAL ANSWER]
 \boxed{\,y=\frac{\log x}",y^{\prime}=\frac{x^{2}(d)/(dx)\operatorname{ctan}{(x)}}{\operatorname{ctan}^{2}{(x)}}-\frac{2x}{\operatorname{ctan}{(x)}}-\frac{\log{(x)}}{\sqrt{1-x^{2}}\operatorname{asin}^{2}{(x)}}+\frac{1}{x\operatorname{asin}{(x)}},y ^ { prime } = frac { x ^ { 2 } ( d ) / ( dx ) operatorname { ctan } { ( x ) } } { operatorname { ctan } ^ { 2 } { ( x ) } } - frac { 2 x } { operatorname { ctan } { ( x ) } } - frac { log { ( x ) } } { sqrt { 1 - x ^ { 2 } } operatorname { asin } ^ { 2 } { ( x ) } } + frac { 1 } { x operatorname { asin } { ( x ) } },114,1,train
-y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{x^{3}} - \frac{3 e^{2 x}}{x^{4}},separable variables,,,separable,separable_train.xlsx,y=e^{2 \cdot x} \cdot \frac{1}{x^{3}}-\sin(2 \cdot x) \cdot x^{2}+C,,"[REASONING]
+y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{x^{3}} - \frac{3 e^{2 x}}{x^{4}},separable variables,,,separable,separable_train.xlsx,y=\frac{e^{2 x}}{x^{3}}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -4725,7 +4725,7 @@ Thus the general solution of the differential equation is
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\frac{e^{2x}",y^{\prime}=\frac{2exp(2x)\log{(e)}}{x^{3}}-\frac{3exp(2x)}{x^{4}},y ^ { prime } = frac { 2 exp ( 2 x ) log { ( e ) } } { x ^ { 3 } } - frac { 3 exp ( 2 x ) } { x ^ { 4 } },45,1,train
-y^{\prime}=- \frac{2 \operatorname{acot}{\left(x \right)} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}} - \frac{1}{\left(x^{2} + 1\right) \operatorname{ctan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcctg(x) \cdot \frac{1}{\ctg(2 \cdot x)}+\tg(2 \cdot x) \cdot e^{2 \cdot x}+C,,"[REASONING]
+y^{\prime}=- \frac{2 \operatorname{acot}{\left(x \right)} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}} - \frac{1}{\left(x^{2} + 1\right) \operatorname{ctan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acot}{\left(x \right)}}{\cot{\left(2 x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The given differential equation is  
@@ -4987,7 +4987,7 @@ Adding this to the result of step 2 gives a cancellation:
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=exp(x)\log{(e)}\cos{(2x)}+exp(x)\log{(e)}\operatorname{acot}{(x)}-2exp(x)\sin{(2x)}-\frac{exp(x)}{x^{2}+1},y ^ { prime } = exp ( x ) log { ( e ) } cos { ( 2 x ) } + exp ( x ) log { ( e ) } operatorname { acot } { ( x ) } - 2 exp ( x ) sin { ( 2 x ) } - frac { exp ( x ) } { x ^ { 2 } + 1 },73,1,train
-y^{\prime}=- \frac{1}{\left(x^{2} + 1\right) \operatorname{asin}{\left(2 x \right)}} - \frac{2 \operatorname{acot}{\left(x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{asin}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcctg(x) \cdot \frac{1}{\arcsin(2 \cdot x)}+e^{2 \cdot x} \cdot \arcctg(x)+C,,"[REASONING]
+y^{\prime}=- \frac{1}{\left(x^{2} + 1\right) \operatorname{asin}{\left(2 x \right)}} - \frac{2 \operatorname{acot}{\left(x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{asin}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acot}{\left(x \right)}}{\operatorname{asin}{\left(2 x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 The differential equation is  
@@ -6467,7 +6467,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\frac{\cos x}",y^{\prime}=-\frac{\sin{(x)}}{\operatorname{acos}{(2x)}}+\frac{2\cos{(x)}}{\sqrt{1-4x^{2}}\operatorname{acos}^{2}{(2x)}}-exp(-x)\log{(e)}\operatorname{atan}{(2x)}+\frac{2exp(-x)}{4x^{2}+1},y ^ { prime } = - frac { sin { ( x ) } } { operatorname { acos } { ( 2 x ) } } + frac { 2 cos { ( x ) } } { sqrt { 1 - 4 x ^ { 2 } } operatorname { acos } ^ { 2 } { ( 2 x ) } } - exp ( - x ) log { ( e ) } operatorname { atan } { ( 2 x ) } + frac { 2 exp ( - x ) } { 4 x ^ { 2 } + 1 },108,1,train
-y^{\prime}=- \frac{\operatorname{ctan}{\left(2 x \right)} \cos{\left(x \right)}}{\sin^{2}{\left(x \right)}} + \frac{2 \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\sin{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\ctg(2 \cdot x) \cdot \frac{1}{\sin(x)}-\tg(x) \cdot \arccos(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=- \frac{\operatorname{ctan}{\left(2 x \right)} \cos{\left(x \right)}}{\sin^{2}{\left(x \right)}} + \frac{2 \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\sin{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\cot{\left(2 x \right)}}{\sin{\left(x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The given differential equation is  
@@ -6696,7 +6696,7 @@ y' = 2e^{2x}\log (2x)+\frac{e^{2x}}{x}+\frac{2\operatorname{acot}(x)}{4x^{2}+1}
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=2exp(2x)\log{(e)}\log{(2x)}+\frac{exp(2x)}{x}+\frac{2\operatorname{acot}{(x)}}{4x^{2}+1}+\frac{\operatorname{acot}{(2x)}}{x^{2}+1},y ^ { prime } = 2 exp ( 2 x ) log { ( e ) } log { ( 2 x ) } + frac { exp ( 2 x ) } { x } + frac { 2 operatorname { acot } { ( x ) } } { 4 x ^ { 2 } + 1 } + frac { operatorname { acot } { ( 2 x ) } } { x ^ { 2 } + 1 },84,1,train
-y^{\prime}=\frac{2}{\sqrt{1 - 4 x^{2}} \log{\left(2 x \right)}} - \frac{\operatorname{asin}{\left(2 x \right)}}{x \log{\left(2 x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\arcsin(2 \cdot x) \cdot \frac{1}{\ln(2 \cdot x)}-\ctg(2 \cdot x) \cdot \tg(x)+C,,"[REASONING]
+y^{\prime}=\frac{2}{\sqrt{1 - 4 x^{2}} \log{\left(2 x \right)}} - \frac{\operatorname{asin}{\left(2 x \right)}}{x \log{\left(2 x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{asin}{\left(2 x \right)}}{\log{\left(2 x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -7271,7 +7271,7 @@ where \(C\) is an arbitrary constant of integration.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\frac{\sin x}",y^{\prime}=\frac{\cos{(x)}}{\operatorname{atan}{(2x)}}-\frac{2\sin{(x)}}{(4x^{2}+1)\operatorname{atan}^{2}{(2x)}}-exp(-x)\log{(e)}\operatorname{asin}{(2x)}+\frac{2exp(-x)}{\sqrt{1-4x^{2}}},y ^ { prime } = frac { cos { ( x ) } } { operatorname { atan } { ( 2 x ) } } - frac { 2 sin { ( x ) } } { ( 4 x ^ { 2 } + 1 ) operatorname { atan } ^ { 2 } { ( 2 x ) } } - exp ( - x ) log { ( e ) } operatorname { asin } { ( 2 x ) } + frac { 2 exp ( - x ) } { sqrt { 1 - 4 x ^ { 2 } } },109,1,train
-y^{\prime}=\frac{2 \operatorname{acos}{\left(x \right)}}{\left(4 x^{2} + 1\right) \operatorname{acot}^{2}{\left(2 x \right)}} - \frac{1}{\sqrt{1 - x^{2}} \operatorname{acot}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arccos(x) \cdot \frac{1}{\arcctg(2 \cdot x)}+\cos(2 \cdot x) \cdot x+C,,"[REASONING]
+y^{\prime}=\frac{2 \operatorname{acos}{\left(x \right)}}{\left(4 x^{2} + 1\right) \operatorname{acot}^{2}{\left(2 x \right)}} - \frac{1}{\sqrt{1 - x^{2}} \operatorname{acot}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acos}{\left(x \right)}}{\operatorname{acot}{\left(2 x \right)}}+C,,"[REASONING]
 **Reasoning**
 
 Let  
@@ -7600,7 +7600,7 @@ where \(C\) is an arbitrary constant of integration.
 
 [FINAL ANSWER]
 \boxed{\,y = \operatorname{atan}",y^{\prime}=-2\cos{(2x)}\operatorname{acos}{(x)}+\frac{2\operatorname{atan}{(x)}}{4x^{2}+1}+\frac{\operatorname{atan}{(2x)}}{x^{2}+1}+\frac{\sin{(2x)}}{\sqrt{1-x^{2}}},y ^ { prime } = - 2 cos { ( 2 x ) } operatorname { acos } { ( x ) } + frac { 2 operatorname { atan } { ( x ) } } { 4 x ^ { 2 } + 1 } + frac { operatorname { atan } { ( 2 x ) } } { x ^ { 2 } + 1 } + frac { sin { ( 2 x ) } } { sqrt { 1 - x ^ { 2 } } },94,1,train
-y^{\prime}=\frac{1}{\sqrt{1 - x^{2}} \operatorname{asin}{\left(2 x \right)}} - \frac{2 \operatorname{asin}{\left(x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{asin}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcsin(x) \cdot \frac{1}{\arcsin(2 \cdot x)}+e^{2 \cdot x} \cdot \ln(x)+C,,"[REASONING]
+y^{\prime}=\frac{1}{\sqrt{1 - x^{2}} \operatorname{asin}{\left(2 x \right)}} - \frac{2 \operatorname{asin}{\left(x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{asin}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{asin}{\left(x \right)}}{\operatorname{asin}{\left(2 x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 The differential equation is  
@@ -7716,7 +7716,7 @@ Write
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=\frac{x}{\sqrt{1-x^{2}}\operatorname{acos}^{2}{(x)}}+\cos{(x)}\operatorname{acot}{(x)}+\frac{1}{\operatorname{acos}{(x)}}-\frac{\sin{(x)}}{x^{2}+1},y ^ { prime } = frac { x } { sqrt { 1 - x ^ { 2 } } operatorname { acos } ^ { 2 } { ( x ) } } + cos { ( x ) } operatorname { acot } { ( x ) } + frac { 1 } { operatorname { acos } { ( x ) } } - frac { sin { ( x ) } } { x ^ { 2 } + 1 },86,1,train
-y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{\operatorname{asin}{\left(x \right)}} - \frac{e^{2 x}}{\sqrt{1 - x^{2}} \operatorname{asin}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=e^{2 \cdot x} \cdot \frac{1}{\arcsin(x)}-\tg(x) \cdot \cos(x)+C,,"[REASONING]
+y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{\operatorname{asin}{\left(x \right)}} - \frac{e^{2 x}}{\sqrt{1 - x^{2}} \operatorname{asin}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{e^{2 x}}{\operatorname{asin}{\left(x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 1. **Simplify the given differential equation**
@@ -7785,7 +7785,7 @@ y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{\operatorname{asin}{\left(x \r
 
 [FINAL ANSWER]
 \boxed{\,y = \frac{e^{2x}",y^{\prime}=\frac{2exp(2x)\log{(e)}}{\operatorname{asin}{(x)}}-\frac{exp(2x)}{\sqrt{1-x^{2}}\operatorname{asin}^{2}{(x)}},y ^ { prime } = frac { 2 exp ( 2 x ) log { ( e ) } } { operatorname { asin } { ( x ) } } - frac { exp ( 2 x ) } { sqrt { 1 - x ^ { 2 } } operatorname { asin } ^ { 2 } { ( x ) } },66,1,valid
-y^{\prime}=- \frac{2 \operatorname{acos}{\left(x \right)} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}} - \frac{1}{\sqrt{1 - x^{2}} \operatorname{ctan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arccos(x) \cdot \frac{1}{\ctg(2 \cdot x)}+\arctg(2 \cdot x) \cdot \sin(x)+C,,"[REASONING]
+y^{\prime}=- \frac{2 \operatorname{acos}{\left(x \right)} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}} - \frac{1}{\sqrt{1 - x^{2}} \operatorname{ctan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acos}{\left(x \right)}}{\cot{\left(2 x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The given differential equation is  
@@ -8720,7 +8720,7 @@ where \(C\) is an arbitrary constant of integration.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=x^{3}",y^{\prime}=-exp(2x)(2\tan^{2}{(2x)}+2)-2exp(2x)\log{(e)}\tan{(2x)}-\frac{x^{3}}{x^{2}+1}+3x^{2}\operatorname{acot}{(x)},y ^ { prime } = - exp ( 2 x ) ( 2 tan ^ { 2 } { ( 2 x ) } + 2 ) - 2 exp ( 2 x ) log { ( e ) } tan { ( 2 x ) } - frac { x ^ { 3 } } { x ^ { 2 } + 1 } + 3 x ^ { 2 } operatorname { acot } { ( x ) },82,1,train
-y^{\prime}=- \frac{2 \cos{\left(2 x \right)} \operatorname{asin}{\left(2 x \right)}}{\sin^{2}{\left(2 x \right)}} + \frac{2}{\sqrt{1 - 4 x^{2}} \sin{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcsin(2 \cdot x) \cdot \frac{1}{\sin(2 \cdot x)}+\arcsin(x) \cdot x^{2}+C,,"[REASONING]
+y^{\prime}=- \frac{2 \cos{\left(2 x \right)} \operatorname{asin}{\left(2 x \right)}}{\sin^{2}{\left(2 x \right)}} + \frac{2}{\sqrt{1 - 4 x^{2}} \sin{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{asin}{\left(2 x \right)}}{\sin{\left(2 x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -8916,7 +8916,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y = e^{2x}",y^{\prime}=2exp(2x)\log{(e)}\operatorname{acot}{(2x)}-\frac{2exp(2x)}{4x^{2}+1}-\frac{2x^{3}}{\sqrt{1-4x^{2}}}-3x^{2}\operatorname{asin}{(2x)},y ^ { prime } = 2 exp ( 2 x ) log { ( e ) } operatorname { acot } { ( 2 x ) } - frac { 2 exp ( 2 x ) } { 4 x ^ { 2 } + 1 } - frac { 2 x ^ { 3 } } { sqrt { 1 - 4 x ^ { 2 } } } - 3 x ^ { 2 } operatorname { asin } { ( 2 x ) },88,1,train
-y^{\prime}=- \frac{2 \operatorname{asin}{\left(2 x \right)}}{\left(4 x^{2} + 1\right) \operatorname{atan}^{2}{\left(2 x \right)}} + \frac{2}{\sqrt{1 - 4 x^{2}} \operatorname{atan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcsin(2 \cdot x) \cdot \frac{1}{\arctg(2 \cdot x)}+\arccos(2 \cdot x) \cdot \tg(x)+C,,"[REASONING]
+y^{\prime}=- \frac{2 \operatorname{asin}{\left(2 x \right)}}{\left(4 x^{2} + 1\right) \operatorname{atan}^{2}{\left(2 x \right)}} + \frac{2}{\sqrt{1 - 4 x^{2}} \operatorname{atan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{asin}{\left(2 x \right)}}{\operatorname{atan}{\left(2 x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 The differential equation is  
@@ -8993,7 +8993,7 @@ where \(C\) is an arbitrary constant of integration.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\frac{\displaystyle\arcsin (2x)}",y^{\prime}=-\frac{2\operatorname{asin}{(2x)}}{(4x^{2}+1)\operatorname{atan}^{2}{(2x)}}+\frac{2}{\sqrt{1-4x^{2}}\operatorname{atan}{(2x)}},y ^ { prime } = - frac { 2 operatorname { asin } { ( 2 x ) } } { ( 4 x ^ { 2 } + 1 ) operatorname { atan } ^ { 2 } { ( 2 x ) } } + frac { 2 } { sqrt { 1 - 4 x ^ { 2 } } operatorname { atan } { ( 2 x ) } },75,1,train
-y^{\prime}=- e^{- x} \log{\left(e \right)} \operatorname{atan}{\left(2 x \right)} + \frac{2 e^{- x}}{4 x^{2} + 1},separable variables,,,separable,separable_train.xlsx,y=\arctg(2 \cdot x) \cdot \frac{1}{e^{x}}-e^{2 \cdot x} \cdot \sin(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=- e^{- x} \log{\left(e \right)} \operatorname{atan}{\left(2 x \right)} + \frac{2 e^{- x}}{4 x^{2} + 1},separable variables,,,separable,separable_train.xlsx,y=e^{- x} \operatorname{atan}{\left(2 x \right)}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -9091,7 +9091,7 @@ which matches the given right‑hand side.
 
 [FINAL ANSWER]
 \boxed{\,y = e^{-x}",y^{\prime}=-exp(-x)\log{(e)}\operatorname{atan}{(2x)}+\frac{2exp(-x)}{4x^{2}+1},y ^ { prime } = - exp ( - x ) log { ( e ) } operatorname { atan } { ( 2 x ) } + frac { 2 exp ( - x ) } { 4 x ^ { 2 } + 1 },48,1,train
-y^{\prime}=- \frac{2 \sin{\left(2 x \right)}}{\log{\left(x \right)}} - \frac{\cos{\left(2 x \right)}}{x \log{\left(x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\cos(2 \cdot x) \cdot \frac{1}{\ln(x)}-\tg(x) \cdot \arccos(x)+C,,"[REASONING]
+y^{\prime}=- \frac{2 \sin{\left(2 x \right)}}{\log{\left(x \right)}} - \frac{\cos{\left(2 x \right)}}{x \log{\left(x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\frac{\cos{\left(2 x \right)}}{\log{\left(x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 The differential equation is  
@@ -9901,7 +9901,7 @@ Thus
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=-\frac{x^{2}}{\sqrt{1-x^{2}}\operatorname{acos}^{2}{(x)}}-\frac{2x}{\operatorname{acos}{(x)}}+\frac{\tan^{2}{(x)}+1}{\sin{(x)}}-\frac{\cos{(x)}\tan{(x)}}{\sin^{2}{(x)}},y ^ { prime } = - frac { x ^ { 2 } } { sqrt { 1 - x ^ { 2 } } operatorname { acos } ^ { 2 } { ( x ) } } - frac { 2 x } { operatorname { acos } { ( x ) } } + frac { tan ^ { 2 } { ( x ) } + 1 } { sin { ( x ) } } - frac { cos { ( x ) } tan { ( x ) } } { sin ^ { 2 } { ( x ) } },109,1,train
-y^{\prime}=- \frac{2 \operatorname{ctan}{\left(x \right)} \cos{\left(2 x \right)}}{\sin^{2}{\left(2 x \right)}} + \frac{\frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\sin{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\ctg(x) \cdot \frac{1}{\sin(2 \cdot x)}+\sin(2 \cdot x) \cdot x+C,,"[REASONING]
+y^{\prime}=- \frac{2 \operatorname{ctan}{\left(x \right)} \cos{\left(2 x \right)}}{\sin^{2}{\left(2 x \right)}} + \frac{\frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\sin{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\cot{\left(x \right)}}{\sin{\left(2 x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The given differential equation is  
@@ -11211,7 +11211,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y = \arctan(x)\,\cot(x) - \dfrac{\sin x}",y^{\prime}=\operatorname{atan}{(x)}(d)/(dx)\operatorname{ctan}{(x)}+\frac{\operatorname{ctan}{(x)}}{x^{2}+1}-\frac{\cos{(x)}}{x^{2}}+\frac{2\sin{(x)}}{x^{3}},y ^ { prime } = operatorname { atan } { ( x ) } ( d ) / ( dx ) operatorname { ctan } { ( x ) } + frac { operatorname { ctan } { ( x ) } } { x ^ { 2 } + 1 } - frac { cos { ( x ) } } { x ^ { 2 } } + frac { 2 sin { ( x ) } } { x ^ { 3 } },88,1,train
-y^{\prime}=- \frac{\sin{\left(x \right)}}{x^{2}} - \frac{2 \cos{\left(x \right)}}{x^{3}},separable variables,,,separable,separable_train.xlsx,y=\cos(x) \cdot \frac{1}{x^{2}}+\tg(x) \cdot \arcsin(x)+C,,"[REASONING]
+y^{\prime}=- \frac{\sin{\left(x \right)}}{x^{2}} - \frac{2 \cos{\left(x \right)}}{x^{3}},separable variables,,,separable,separable_train.xlsx,y=\frac{\cos{\left(x \right)}}{x^{2}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 The differential equation is  
@@ -11366,7 +11366,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=e^{x}",y^{\prime}=exp(x)\log{(e)}\log{(2x)}+\frac{exp(x)}{x}+x^{3}(2\tan^{2}{(2x)}+2)+3x^{2}\tan{(2x)},y ^ { prime } = exp ( x ) log { ( e ) } log { ( 2 x ) } + frac { exp ( x ) } { x } + x ^ { 3 } ( 2 tan ^ { 2 } { ( 2 x ) } + 2 ) + 3 x ^ { 2 } tan { ( 2 x ) },70,1,train
-y^{\prime}=\frac{\left(- 2 \tan^{2}{\left(2 x \right)} - 2\right) \operatorname{acos}{\left(2 x \right)}}{\tan^{2}{\left(2 x \right)}} - \frac{2}{\sqrt{1 - 4 x^{2}} \tan{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arccos(2 \cdot x) \cdot \frac{1}{\tg(2 \cdot x)}-\cos(2 \cdot x) \cdot \ctg(x)+C,,"[REASONING]
+y^{\prime}=\frac{\left(- 2 \tan^{2}{\left(2 x \right)} - 2\right) \operatorname{acos}{\left(2 x \right)}}{\tan^{2}{\left(2 x \right)}} - \frac{2}{\sqrt{1 - 4 x^{2}} \tan{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acos}{\left(2 x \right)}}{\tan{\left(2 x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 \[
@@ -11742,7 +11742,7 @@ y' &= \frac{d}{dx}\bigl[\arccot(x)\cot x\bigr]
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=-2\operatorname{acos}{(2x)}.\frac{d}{d\xi_{1}}\operatorname{ctan}{(\xi_{1})}|_{\substack{\xi_{1}=2x}}+\operatorname{acot}{(x)}(d)/(dx)\operatorname{ctan}{(x)}-\frac{\operatorname{ctan}{(x)}}{x^{2}+1}+\frac{2\operatorname{ctan}{(2x)}}{\sqrt{1-4x^{2}}},y ^ { prime } = - 2 operatorname { acos } { ( 2 x ) } frac { d } { d xi _ { 1 } } operatorname { ctan } { ( xi _ { 1 } ) } _ { substack { xi _ { 1 } = 2 x } } + operatorname { acot } { ( x ) } ( d ) / ( dx ) operatorname { ctan } { ( x ) } - frac { operatorname { ctan } { ( x ) } } { x ^ { 2 } + 1 } + frac { 2 operatorname { ctan } { ( 2 x ) } } { sqrt { 1 - 4 x ^ { 2 } } },133,1,train
-y^{\prime}=- 2 e^{- 2 x} \log{\left(e \right)} \operatorname{acos}{\left(x \right)} - \frac{e^{- 2 x}}{\sqrt{1 - x^{2}}},separable variables,,,separable,separable_train.xlsx,y=\arccos(x) \cdot \frac{1}{e^{2 \cdot x}}-\tg(x) \cdot \cos(x)+C,,"[REASONING]
+y^{\prime}=- 2 e^{- 2 x} \log{\left(e \right)} \operatorname{acos}{\left(x \right)} - \frac{e^{- 2 x}}{\sqrt{1 - x^{2}}},separable variables,,,separable,separable_train.xlsx,y=e^{- 2 x} \operatorname{acos}{\left(x \right)}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -11803,7 +11803,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y = e^{-2x}",y^{\prime}=-2exp(-2x)\log{(e)}\operatorname{acos}{(x)}-\frac{exp(-2x)}{\sqrt{1-x^{2}}},y ^ { prime } = - 2 exp ( - 2 x ) log { ( e ) } operatorname { acos } { ( x ) } - frac { exp ( - 2 x ) } { sqrt { 1 - x ^ { 2 } } },51,1,train
-y^{\prime}=\frac{\sin{\left(x \right)} \sin{\left(2 x \right)}}{\cos^{2}{\left(x \right)}} + \frac{2 \cos{\left(2 x \right)}}{\cos{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\sin(2 \cdot x) \cdot \frac{1}{\cos(x)}-\cos(x) \cdot e^{x}+C,,"[REASONING]
+y^{\prime}=\frac{\sin{\left(x \right)} \sin{\left(2 x \right)}}{\cos^{2}{\left(x \right)}} + \frac{2 \cos{\left(2 x \right)}}{\cos{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\sin{\left(2 x \right)}}{\cos{\left(x \right)}}+C,,"[REASONING]
 **[REASONING]**  
 
 The differential equation is  
@@ -12126,7 +12126,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\dfrac{\cos x}",y^{\prime}=-\frac{\sin{(x)}}{\operatorname{acot}{(x)}}+\frac{\cos{(x)}}{(x^{2}+1)\operatorname{acot}^{2}{(x)}}-2exp(-2x)x^{3}\log{(e)}+3exp(-2x)x^{2},y ^ { prime } = - frac { sin { ( x ) } } { operatorname { acot } { ( x ) } } + frac { cos { ( x ) } } { ( x ^ { 2 } + 1 ) operatorname { acot } ^ { 2 } { ( x ) } } - 2 exp ( - 2 x ) x ^ { 3 } log { ( e ) } + 3 exp ( - 2 x ) x ^ { 2 },93,1,train
-y^{\prime}=\frac{\cos{\left(x \right)}}{\operatorname{acos}{\left(2 x \right)}} + \frac{2 \sin{\left(x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{acos}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\sin(x) \cdot \frac{1}{\arccos(2 \cdot x)}-\tg(2 \cdot x) \cdot x^{3}+C,,"[REASONING]
+y^{\prime}=\frac{\cos{\left(x \right)}}{\operatorname{acos}{\left(2 x \right)}} + \frac{2 \sin{\left(x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{acos}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\sin{\left(x \right)}}{\operatorname{acos}{\left(2 x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 The differential equation is  
@@ -12476,7 +12476,7 @@ A quick differentiation confirms that this \(y\) satisfies the original equation
 
 [FINAL ANSWER]
 \boxed{\,y = x\sin x + e^{-2x}",y^{\prime}=x\cos{(x)}+\sin{(x)}-2exp(-2x)\log{(e)}\cos{(x)}-exp(-2x)\sin{(x)},y ^ { prime } = x cos { ( x ) } + sin { ( x ) } - 2 exp ( - 2 x ) log { ( e ) } cos { ( x ) } - exp ( - 2 x ) sin { ( x ) },53,1,train
-y^{\prime}=\frac{2 \cos{\left(2 x \right)}}{\log{\left(x \right)}} - \frac{\sin{\left(2 x \right)}}{x \log{\left(x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\sin(2 \cdot x) \cdot \frac{1}{\ln(x)}+\tg(2 \cdot x) \cdot \tg(x)+C,,"[REASONING]
+y^{\prime}=\frac{2 \cos{\left(2 x \right)}}{\log{\left(x \right)}} - \frac{\sin{\left(2 x \right)}}{x \log{\left(x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\frac{\sin{\left(2 x \right)}}{\log{\left(x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -12538,7 +12538,7 @@ y(x)=\frac{\sin (2x)}{\log x}+C .
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\frac{\sin (2x)}",y^{\prime}=\frac{2\cos{(2x)}}{\log{(x)}}-\frac{\sin{(2x)}}{x\log{(x)}^{2}},y ^ { prime } = frac { 2 cos { ( 2 x ) } } { log { ( x ) } } - frac { sin { ( 2 x ) } } { x log { ( x ) } ^ { 2 } },49,1,train
-y^{\prime}=- \frac{2}{\left(4 x^{2} + 1\right) \log{\left(2 x \right)}} - \frac{\operatorname{acot}{\left(2 x \right)}}{x \log{\left(2 x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\arcctg(2 \cdot x) \cdot \frac{1}{\ln(2 \cdot x)}+\tg(x) \cdot \cos(x)+C,,"[REASONING]
+y^{\prime}=- \frac{2}{\left(4 x^{2} + 1\right) \log{\left(2 x \right)}} - \frac{\operatorname{acot}{\left(2 x \right)}}{x \log{\left(2 x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acot}{\left(2 x \right)}}{\log{\left(2 x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 The differential equation is  
@@ -12735,7 +12735,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=x^{3}",y^{\prime}=3x^{2}+2\operatorname{ctan}{(x)}.\frac{d}{d\xi_{1}}\operatorname{ctan}{(\xi_{1})}|_{\substack{\xi_{1}=2x}}+\operatorname{ctan}{(2x)}(d)/(dx)\operatorname{ctan}{(x)},y ^ { prime } = 3 x ^ { 2 } + 2 operatorname { ctan } { ( x ) } frac { d } { d xi _ { 1 } } operatorname { ctan } { ( xi _ { 1 } ) } _ { substack { xi _ { 1 } = 2 x } } + operatorname { ctan } { ( 2 x ) } ( d ) / ( dx ) operatorname { ctan } { ( x ) },89,1,train
-y^{\prime}=- \frac{1}{x^{3} \sqrt{1 - x^{2}}} - \frac{3 \operatorname{acos}{\left(x \right)}}{x^{4}},separable variables,,,separable,separable_train.xlsx,y=\arccos(x) \cdot \frac{1}{x^{3}}-x^{2} \cdot \tg(x)+C,,"[REASONING]
+y^{\prime}=- \frac{1}{x^{3} \sqrt{1 - x^{2}}} - \frac{3 \operatorname{acos}{\left(x \right)}}{x^{4}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acos}{\left(x \right)}}{x^{3}}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -12792,7 +12792,7 @@ y = \frac{\arccos (x)}{x^{3}} + C .
 
 [FINAL ANSWER]
 \boxed{\,y = \frac{\arccos (x)}",y^{\prime}=-\frac{1}{x^{3}\sqrt{1-x^{2}}}-\frac{3\operatorname{acos}{(x)}}{x^{4}},y ^ { prime } = - frac { 1 } { x ^ { 3 } sqrt { 1 - x ^ { 2 } } } - frac { 3 operatorname { acos } { ( x ) } } { x ^ { 4 } },49,1,train
-y^{\prime}=- \frac{\sin{\left(x \right)}}{\cos{\left(2 x \right)}} + \frac{2 \sin{\left(2 x \right)} \cos{\left(x \right)}}{\cos^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\cos(x) \cdot \frac{1}{\cos(2 \cdot x)}+\arcsin(x) \cdot x^{2}+C,,"[REASONING]
+y^{\prime}=- \frac{\sin{\left(x \right)}}{\cos{\left(2 x \right)}} + \frac{2 \sin{\left(2 x \right)} \cos{\left(x \right)}}{\cos^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\cos{\left(x \right)}}{\cos{\left(2 x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The given differential equation is  
@@ -13677,7 +13677,7 @@ Observe
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=-exp(x)\log{(e)}\sin{(x)}-exp(x)\cos{(x)}+2\operatorname{ctan}{(x)}.\frac{d}{d\xi_{1}}\operatorname{ctan}{(\xi_{1})}|_{\substack{\xi_{1}=2x}}+\operatorname{ctan}{(2x)}(d)/(dx)\operatorname{ctan}{(x)},y ^ { prime } = - exp ( x ) log { ( e ) } sin { ( x ) } - exp ( x ) cos { ( x ) } + 2 operatorname { ctan } { ( x ) } frac { d } { d xi _ { 1 } } operatorname { ctan } { ( xi _ { 1 } ) } _ { substack { xi _ { 1 } = 2 x } } + operatorname { ctan } { ( 2 x ) } ( d ) / ( dx ) operatorname { ctan } { ( x ) },111,1,train
-y^{\prime}=- \frac{\operatorname{asin}{\left(2 x \right)} \frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{ctan}^{2}{\left(x \right)}} + \frac{2}{\sqrt{1 - 4 x^{2}} \operatorname{ctan}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcsin(2 \cdot x) \cdot \frac{1}{\ctg(x)}+x \cdot x^{2}+C,,"[REASONING]
+y^{\prime}=- \frac{\operatorname{asin}{\left(2 x \right)} \frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{ctan}^{2}{\left(x \right)}} + \frac{2}{\sqrt{1 - 4 x^{2}} \operatorname{ctan}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{asin}{\left(2 x \right)}}{\cot{\left(x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 The given differential equation is  
@@ -14276,7 +14276,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\operatorname{acot}",y^{\prime}=-\frac{2\operatorname{acot}{(x)}.\frac{d}{d\xi_{1}}\operatorname{ctan}{(\xi_{1})}|_{\substack{\xi_{1}=2x}}}{\operatorname{ctan}^{2}{(2x)}}-\frac{\operatorname{acos}{(x)}(d)/(dx)\operatorname{ctan}{(x)}}{\operatorname{ctan}^{2}{(x)}}-\frac{1}{(x^{2}+1)\operatorname{ctan}{(2x)}}-\frac{1}{\sqrt{1-x^{2}}\operatorname{ctan}{(x)}},y ^ { prime } = - frac { 2 operatorname { acot } { ( x ) } frac { d } { d xi _ { 1 } } operatorname { ctan } { ( xi _ { 1 } ) } _ { substack { xi _ { 1 } = 2 x } } } { operatorname { ctan } ^ { 2 } { ( 2 x ) } } - frac { operatorname { acos } { ( x ) } ( d ) / ( dx ) operatorname { ctan } { ( x ) } } { operatorname { ctan } ^ { 2 } { ( x ) } } - frac { 1 } { ( x ^ { 2 } + 1 ) operatorname { ctan } { ( 2 x ) } } - frac { 1 } { sqrt { 1 - x ^ { 2 } } operatorname { ctan } { ( x ) } },171,1,train
-y^{\prime}=\frac{1}{\left(x^{2} + 1\right) \operatorname{acos}{\left(2 x \right)}} + \frac{2 \operatorname{atan}{\left(x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{acos}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arctg(x) \cdot \frac{1}{\arccos(2 \cdot x)}-\arctg(x) \cdot \ln(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=\frac{1}{\left(x^{2} + 1\right) \operatorname{acos}{\left(2 x \right)}} + \frac{2 \operatorname{atan}{\left(x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{acos}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{atan}{\left(x \right)}}{\operatorname{acos}{\left(2 x \right)}}+C,,"[REASONING]
 **Reasoning**
 
 We are asked to solve  
@@ -14507,7 +14507,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y = \bigl(\tan (2x)-\arcsin x\bigr)\cot x + C\,}",y^{\prime}=(2\tan^{2}{(2x)}+2)\operatorname{ctan}{(x)}+\tan{(2x)}(d)/(dx)\operatorname{ctan}{(x)}-\operatorname{asin}{(x)}(d)/(dx)\operatorname{ctan}{(x)}-\frac{\operatorname{ctan}{(x)}}{\sqrt{1-x^{2}}},y ^ { prime } = ( 2 tan ^ { 2 } { ( 2 x ) } + 2 ) operatorname { ctan } { ( x ) } + tan { ( 2 x ) } ( d ) / ( dx ) operatorname { ctan } { ( x ) } - operatorname { asin } { ( x ) } ( d ) / ( dx ) operatorname { ctan } { ( x ) } - frac { operatorname { ctan } { ( x ) } } { sqrt { 1 - x ^ { 2 } } },106,1,train
-y^{\prime}=- \frac{2 \sin{\left(2 x \right)}}{\operatorname{asin}{\left(2 x \right)}} - \frac{2 \cos{\left(2 x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{asin}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\cos(2 \cdot x) \cdot \frac{1}{\arcsin(2 \cdot x)}-\arcsin(x) \cdot x^{2}+C,,"[REASONING]
+y^{\prime}=- \frac{2 \sin{\left(2 x \right)}}{\operatorname{asin}{\left(2 x \right)}} - \frac{2 \cos{\left(2 x \right)}}{\sqrt{1 - 4 x^{2}} \operatorname{asin}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\cos{\left(2 x \right)}}{\operatorname{asin}{\left(2 x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 The differential equation is  
@@ -14629,7 +14629,7 @@ I_{2}&= -\Big
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=-\sin{(x)}\operatorname{acos}{(2x)}-\frac{2\operatorname{atan}{(x)}}{4x^{2}+1}-\frac{\operatorname{atan}{(2x)}}{x^{2}+1}-\frac{2\cos{(x)}}{\sqrt{1-4x^{2}}},y ^ { prime } = - sin { ( x ) } operatorname { acos } { ( 2 x ) } - frac { 2 operatorname { atan } { ( x ) } } { 4 x ^ { 2 } + 1 } - frac { operatorname { atan } { ( 2 x ) } } { x ^ { 2 } + 1 } - frac { 2 cos { ( x ) } } { sqrt { 1 - 4 x ^ { 2 } } },94,1,valid
-y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{\operatorname{ctan}{\left(2 x \right)}} - \frac{2 e^{2 x} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=e^{2 \cdot x} \cdot \frac{1}{\ctg(2 \cdot x)}+\ctg(x) \cdot \arctg(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=\frac{2 e^{2 x} \log{\left(e \right)}}{\operatorname{ctan}{\left(2 x \right)}} - \frac{2 e^{2 x} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{e^{2 x}}{\cot{\left(2 x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 1. **Simplify the right‑hand side**
@@ -15077,7 +15077,7 @@ Therefore
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=\cos{(x)}\operatorname{acot}{(x)}-\frac{(d)/(dx)\operatorname{ctan}{(x)}}{\operatorname{atan}{(x)}}+\frac{\operatorname{ctan}{(x)}}{(x^{2}+1)\operatorname{atan}^{2}{(x)}}-\frac{\sin{(x)}}{x^{2}+1},y ^ { prime } = cos { ( x ) } operatorname { acot } { ( x ) } - frac { ( d ) / ( dx ) operatorname { ctan } { ( x ) } } { operatorname { atan } { ( x ) } } + frac { operatorname { ctan } { ( x ) } } { ( x ^ { 2 } + 1 ) operatorname { atan } ^ { 2 } { ( x ) } } - frac { sin { ( x ) } } { x ^ { 2 } + 1 },108,1,valid
-y^{\prime}=\frac{\frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{acos}{\left(x \right)}} + \frac{\operatorname{ctan}{\left(x \right)}}{\sqrt{1 - x^{2}} \operatorname{acos}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\ctg(x) \cdot \frac{1}{\arccos(x)}-\tg(2 \cdot x) \cdot \arccos(x)+C,,"[REASONING]
+y^{\prime}=\frac{\frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{acos}{\left(x \right)}} + \frac{\operatorname{ctan}{\left(x \right)}}{\sqrt{1 - x^{2}} \operatorname{acos}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\cot{\left(x \right)}}{\operatorname{acos}{\left(x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -16068,7 +16068,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y=\frac{x^{2}",y^{\prime}=-\frac{2x^{2}\cos{(2x)}}{\sin^{2}{(2x)}}+\frac{2x}{\sin{(2x)}}+\frac{(-2\tan^{2}{(2x)}-2)\operatorname{acos}{(2x)}}{\tan^{2}{(2x)}}-\frac{2}{\sqrt{1-4x^{2}}\tan{(2x)}},y ^ { prime } = - frac { 2 x ^ { 2 } cos { ( 2 x ) } } { sin ^ { 2 } { ( 2 x ) } } + frac { 2 x } { sin { ( 2 x ) } } + frac { ( - 2 tan ^ { 2 } { ( 2 x ) } - 2 ) operatorname { acos } { ( 2 x ) } } { tan ^ { 2 } { ( 2 x ) } } - frac { 2 } { sqrt { 1 - 4 x ^ { 2 } } tan { ( 2 x ) } },120,1,train
-y^{\prime}=\frac{2}{\left(4 x^{2} + 1\right) \operatorname{acos}{\left(x \right)}} + \frac{\operatorname{atan}{\left(2 x \right)}}{\sqrt{1 - x^{2}} \operatorname{acos}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arctg(2 \cdot x) \cdot \frac{1}{\arccos(x)}+\arcctg(2 \cdot x) \cdot \arcsin(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=\frac{2}{\left(4 x^{2} + 1\right) \operatorname{acos}{\left(x \right)}} + \frac{\operatorname{atan}{\left(2 x \right)}}{\sqrt{1 - x^{2}} \operatorname{acos}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{atan}{\left(2 x \right)}}{\operatorname{acos}{\left(x \right)}}+C,,"[REASONING]
 **Solution**
 
 \[
@@ -16903,7 +16903,7 @@ These are precisely the last two terms of \(y
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=-\frac{\operatorname{ctan}{(2x)}\cos{(x)}}{\sin^{2}{(x)}}+\frac{2.\frac{d}{d\xi_{1}}\operatorname{ctan}{(\xi_{1})}|_{\substack{\xi_{1}=2x}}}{\sin{(x)}}+\frac{(d)/(dx)\operatorname{ctan}{(x)}}{\log{(2x)}}-\frac{\operatorname{ctan}{(x)}}{x\log{(2x)}^{2}},y ^ { prime } = - frac { operatorname { ctan } { ( 2 x ) } cos { ( x ) } } { sin ^ { 2 } { ( x ) } } + frac { 2 frac { d } { d xi _ { 1 } } operatorname { ctan } { ( xi _ { 1 } ) } _ { substack { xi _ { 1 } = 2 x } } } { sin { ( x ) } } + frac { ( d ) / ( dx ) operatorname { ctan } { ( x ) } } { log { ( 2 x ) } } - frac { operatorname { ctan } { ( x ) } } { x log { ( 2 x ) } ^ { 2 } },146,1,train
-y^{\prime}=\frac{\tan^{2}{\left(x \right)} + 1}{\operatorname{acot}{\left(x \right)}} + \frac{\tan{\left(x \right)}}{\left(x^{2} + 1\right) \operatorname{acot}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\tg(x) \cdot \frac{1}{\arcctg(x)}-\arctg(2 \cdot x) \cdot \tg(x)+C,,"[REASONING]
+y^{\prime}=\frac{\tan^{2}{\left(x \right)} + 1}{\operatorname{acot}{\left(x \right)}} + \frac{\tan{\left(x \right)}}{\left(x^{2} + 1\right) \operatorname{acot}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\tan{\left(x \right)}}{\operatorname{acot}{\left(x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 The given differential equation is  
@@ -17137,7 +17137,7 @@ f'(x)&=\frac{d}{dx}\bigl[\arctan
 
 [FINAL ANSWER]
 \boxed{\,2\arcsin (2x)\sec ^2(2x)\,}",y^{\prime}=-\frac{2\operatorname{asin}{(2x)}.\frac{d}{d\xi_{1}}\operatorname{ctan}{(\xi_{1})}|_{\substack{\xi_{1}=2x}}}{\operatorname{ctan}^{2}{(2x)}}-\frac{2}{(4x^{2}+1)\log{(x)}}+\frac{2}{\sqrt{1-4x^{2}}\operatorname{ctan}{(2x)}}+\frac{\operatorname{atan}{(2x)}}{x\log{(x)}^{2}},y ^ { prime } = - frac { 2 operatorname { asin } { ( 2 x ) } frac { d } { d xi _ { 1 } } operatorname { ctan } { ( xi _ { 1 } ) } _ { substack { xi _ { 1 } = 2 x } } } { operatorname { ctan } ^ { 2 } { ( 2 x ) } } - frac { 2 } { ( 4 x ^ { 2 } + 1 ) log { ( x ) } } + frac { 2 } { sqrt { 1 - 4 x ^ { 2 } } operatorname { ctan } { ( 2 x ) } } + frac { operatorname { atan } { ( 2 x ) } } { x log { ( x ) } ^ { 2 } },154,1,train
-y^{\prime}=- \frac{x \frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{ctan}^{2}{\left(x \right)}} + \frac{1}{\operatorname{ctan}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=x \cdot \frac{1}{\ctg(x)}+e^{x} \cdot \arcsin(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=- \frac{x \frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{ctan}^{2}{\left(x \right)}} + \frac{1}{\operatorname{ctan}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{x}{\cot{\left(x \right)}}+C,,"[REASONING]
 **[REASONING]**
 
 The given differential equation is  
@@ -17291,7 +17291,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\frac{\displaystyle\arctan x}",y^{\prime}=\frac{1}{(x^{2}+1)\operatorname{acos}{(2x)}}+\frac{2\operatorname{atan}{(x)}}{\sqrt{1-4x^{2}}\operatorname{acos}^{2}{(2x)}}-\frac{1}{x\sqrt{1-x^{2}}}-\frac{\operatorname{acos}{(x)}}{x^{2}},y ^ { prime } = frac { 1 } { ( x ^ { 2 } + 1 ) operatorname { acos } { ( 2 x ) } } + frac { 2 operatorname { atan } { ( x ) } } { sqrt { 1 - 4 x ^ { 2 } } operatorname { acos } ^ { 2 } { ( 2 x ) } } - frac { 1 } { x sqrt { 1 - x ^ { 2 } } } - frac { operatorname { acos } { ( x ) } } { x ^ { 2 } },110,1,train
-y^{\prime}=\frac{\frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{atan}{\left(x \right)}} - \frac{\operatorname{ctan}{\left(x \right)}}{\left(x^{2} + 1\right) \operatorname{atan}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\ctg(x) \cdot \frac{1}{\arctg(x)}-\cos(x) \cdot x^{3}+C,,"[REASONING]
+y^{\prime}=\frac{\frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{atan}{\left(x \right)}} - \frac{\operatorname{ctan}{\left(x \right)}}{\left(x^{2} + 1\right) \operatorname{atan}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\cot{\left(x \right)}}{\operatorname{atan}{\left(x \right)}}+C,,"[REASONING]
 **Reasoning**
 
 The differential equation is  
@@ -17873,7 +17873,7 @@ Recall the standard formulas (with \(a=-2,\;b=1\)):
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=\frac{x}{\sqrt{1-x^{2}}}+\operatorname{asin}{(x)}-2exp(-2x)\log{(e)}\sin{(x)}+exp(-2x)\cos{(x)},y ^ { prime } = frac { x } { sqrt { 1 - x ^ { 2 } } } + operatorname { asin } { ( x ) } - 2 exp ( - 2 x ) log { ( e ) } sin { ( x ) } + exp ( - 2 x ) cos { ( x ) },65,1,train
-y^{\prime}=- \frac{2 \cos{\left(2 x \right)} \operatorname{acot}{\left(x \right)}}{\sin^{2}{\left(2 x \right)}} - \frac{1}{\left(x^{2} + 1\right) \sin{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcctg(x) \cdot \frac{1}{\sin(2 \cdot x)}+\tg(2 \cdot x) \cdot x^{3}+C,,"[REASONING]
+y^{\prime}=- \frac{2 \cos{\left(2 x \right)} \operatorname{acot}{\left(x \right)}}{\sin^{2}{\left(2 x \right)}} - \frac{1}{\left(x^{2} + 1\right) \sin{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acot}{\left(x \right)}}{\sin{\left(2 x \right)}}+C,,"[REASONING]
 **Solution**
 
 The differential equation is  
@@ -18131,7 +18131,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=e^{x}",y^{\prime}=exp(x)\log{(e)}\operatorname{acos}{(x)}-\frac{exp(x)}{\sqrt{1-x^{2}}}-\frac{2\operatorname{acos}{(2x)}.\frac{d}{d\xi_{1}}\operatorname{ctan}{(\xi_{1})}|_{\substack{\xi_{1}=2x}}}{\operatorname{ctan}^{2}{(2x)}}-\frac{2}{\sqrt{1-4x^{2}}\operatorname{ctan}{(2x)}},y ^ { prime } = exp ( x ) log { ( e ) } operatorname { acos } { ( x ) } - frac { exp ( x ) } { sqrt { 1 - x ^ { 2 } } } - frac { 2 operatorname { acos } { ( 2 x ) } frac { d } { d xi _ { 1 } } operatorname { ctan } { ( xi _ { 1 } ) } _ { substack { xi _ { 1 } = 2 x } } } { operatorname { ctan } ^ { 2 } { ( 2 x ) } } - frac { 2 } { sqrt { 1 - 4 x ^ { 2 } } operatorname { ctan } { ( 2 x ) } },143,1,train
-y^{\prime}=\frac{\cos{\left(x \right)}}{\operatorname{ctan}{\left(2 x \right)}} - \frac{2 \sin{\left(x \right)} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\sin(x) \cdot \frac{1}{\ctg(2 \cdot x)}+x^{2} \cdot \cos(x)+C,,"[REASONING]
+y^{\prime}=\frac{\cos{\left(x \right)}}{\operatorname{ctan}{\left(2 x \right)}} - \frac{2 \sin{\left(x \right)} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\sin{\left(x \right)}}{\cot{\left(2 x \right)}}+C,,"[REASONING]
 ERROR: Empty response
 
 [FINAL ANSWER]
@@ -19209,7 +19209,7 @@ y' = 2x^{2}\left.\frac{d}{d\xi_{1}}\cot(\xi_{1})\right|_{\xi_{1}=2x}
 
 [FINAL ANSWER]
 \boxed{NOT_FOUND}",y^{\prime}=2x^{2}.\frac{d}{d\xi_{1}}\operatorname{ctan}{(\xi_{1})}|_{\substack{\xi_{1}=2x}}+2x\operatorname{ctan}{(2x)}-(\tan^{2}{(x)}+1)\sin{(2x)}-2\cos{(2x)}\tan{(x)},y ^ { prime } = 2 x ^ { 2 } frac { d } { d xi _ { 1 } } operatorname { ctan } { ( xi _ { 1 } ) } _ { substack { xi _ { 1 } = 2 x } } + 2 x operatorname { ctan } { ( 2 x ) } - ( tan ^ { 2 } { ( x ) } + 1 ) sin { ( 2 x ) } - 2 cos { ( 2 x ) } tan { ( x ) },101,1,train
-y^{\prime}=- \frac{2 \operatorname{atan}{\left(2 x \right)} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}} + \frac{2}{\left(4 x^{2} + 1\right) \operatorname{ctan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arctg(2 \cdot x) \cdot \frac{1}{\ctg(2 \cdot x)}+\arctg(x) \cdot x+C,,"[REASONING]
+y^{\prime}=- \frac{2 \operatorname{atan}{\left(2 x \right)} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}} + \frac{2}{\left(4 x^{2} + 1\right) \operatorname{ctan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{atan}{\left(2 x \right)}}{\cot{\left(2 x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The given differential equation is  
@@ -19889,7 +19889,7 @@ Insert \(I\) into the expression for \(y\):
 y &= x^{3}
    -\Bigl[\arctan x\,\tan x-\int\frac{\tan x}{1+x^{2}}dx\Bigr]
    -\int\frac{\tan x}{1",,y^{\prime}=3x^{2}-(\tan^{2}{(x)}+1)\arctan{(x)}-\frac{\tan{(x)}}{x^{2}+1},y ^ { prime } = 3 x ^ { 2 } - ( tan ^ { 2 } { ( x ) } + 1 ) arctan { ( x ) } - frac { tan { ( x ) } } { x ^ { 2 } + 1 },52,1,train
-y^{\prime}=- \frac{2 \operatorname{acos}{\left(2 x \right)} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}} - \frac{2}{\sqrt{1 - 4 x^{2}} \operatorname{ctan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arccos(2 \cdot x) \cdot \frac{1}{\ctg(2 \cdot x)}-\ctg(x) \cdot \arccos(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=- \frac{2 \operatorname{acos}{\left(2 x \right)} \left. \frac{d}{d \xi_{1}} \operatorname{ctan}{\left(\xi_{1} \right)} \right|_{\substack{ \xi_{1}=2 x }}}{\operatorname{ctan}^{2}{\left(2 x \right)}} - \frac{2}{\sqrt{1 - 4 x^{2}} \operatorname{ctan}{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acos}{\left(2 x \right)}}{\cot{\left(2 x \right)}}+C,,"[REASONING]
 **Step 1 – Rewrite the given equation**
 
 \[
@@ -20040,7 +20040,7 @@ y=\int y'\,dx=\frac12\int F'(x)\,dx
 
 [FINAL ANSWER]
 \boxed{\,y=\dfrac{\sin (2x)}",y^{\prime}=\frac{2\cos{(2x)}}{\operatorname{asin}{(2x)}}-\frac{2\sin{(2x)}}{\sqrt{1-4x^{2}}\operatorname{asin}^{2}{(2x)}},y ^ { prime } = frac { 2 cos { ( 2 x ) } } { operatorname { asin } { ( 2 x ) } } - frac { 2 sin { ( 2 x ) } } { sqrt { 1 - 4 x ^ { 2 } } operatorname { asin } ^ { 2 } { ( 2 x ) } },68,1,valid
-y^{\prime}=- \frac{1}{\sqrt{1 - x^{2}} \log{\left(x \right)}} - \frac{\operatorname{acos}{\left(x \right)}}{x \log{\left(x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\arccos(x) \cdot \frac{1}{\ln(x)}+\sin(2 \cdot x) \cdot x+C,,"[REASONING]
+y^{\prime}=- \frac{1}{\sqrt{1 - x^{2}} \log{\left(x \right)}} - \frac{\operatorname{acos}{\left(x \right)}}{x \log{\left(x \right)}^{2}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acos}{\left(x \right)}}{\log{\left(x \right)}}+C,,"[REASONING]
 **Reasoning**
 
 The differential equation is  
@@ -20125,7 +20125,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y = \frac{\arccos(x)}",y^{\prime}=-\frac{1}{\sqrt{1-x^{2}}\log{(x)}}-\frac{\operatorname{acos}{(x)}}{x\log{(x)}^{2}},y ^ { prime } = - frac { 1 } { sqrt { 1 - x ^ { 2 } } log { ( x ) } } - frac { operatorname { acos } { ( x ) } } { x log { ( x ) } ^ { 2 } },55,1,train
-y^{\prime}=\frac{2}{\left(4 x^{2} + 1\right) \operatorname{asin}{\left(x \right)}} - \frac{\operatorname{atan}{\left(2 x \right)}}{\sqrt{1 - x^{2}} \operatorname{asin}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arctg(2 \cdot x) \cdot \frac{1}{\arcsin(x)}+\ctg(2 \cdot x) \cdot \sin(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=\frac{2}{\left(4 x^{2} + 1\right) \operatorname{asin}{\left(x \right)}} - \frac{\operatorname{atan}{\left(2 x \right)}}{\sqrt{1 - x^{2}} \operatorname{asin}^{2}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{atan}{\left(2 x \right)}}{\operatorname{asin}{\left(x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 \[
@@ -20200,7 +20200,7 @@ where \(C\) is an arbitrary constant of integration.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\frac{\displaystyle\arctan(2x)}",y^{\prime}=\frac{2}{(4x^{2}+1)\operatorname{asin}{(x)}}-\frac{\operatorname{atan}{(2x)}}{\sqrt{1-x^{2}}\operatorname{asin}^{2}{(x)}},y ^ { prime } = frac { 2 } { ( 4 x ^ { 2 } + 1 ) operatorname { asin } { ( x ) } } - frac { operatorname { atan } { ( 2 x ) } } { sqrt { 1 - x ^ { 2 } } operatorname { asin } ^ { 2 } { ( x ) } },70,1,train
-y^{\prime}=- e^{- x} \operatorname{ctan}{\left(x \right)} \log{\left(e \right)} + e^{- x} \frac{d}{d x} \operatorname{ctan}{\left(x \right)},separable variables,,,separable,separable_train.xlsx,y=\ctg(x) \cdot \frac{1}{e^{x}}-\arcsin(2 \cdot x) \cdot \tg(2 \cdot x)+C,,"[REASONING]
+y^{\prime}=- e^{- x} \operatorname{ctan}{\left(x \right)} \log{\left(e \right)} + e^{- x} \frac{d}{d x} \operatorname{ctan}{\left(x \right)},separable variables,,,separable,separable_train.xlsx,y=e^{- x} \cot{\left(x \right)}+C,,"[REASONING]
 [REASONING]
 
 The given differential equation is  
@@ -20268,7 +20268,7 @@ y'=- e^{- x}\,\operatorname{ctan}(x)\,\log(e)+e^{- x}\,\frac{d}{dx}\operatorname
 
 [FINAL ANSWER]
 \boxed{\,y(x)=e^{-x}",y^{\prime}=-exp(-x)\operatorname{ctan}{(x)}\log{(e)}+exp(-x)(d)/(dx)\operatorname{ctan}{(x)},y ^ { prime } = - exp ( - x ) operatorname { ctan } { ( x ) } log { ( e ) } + exp ( - x ) ( d ) / ( dx ) operatorname { ctan } { ( x ) },49,1,train
-y^{\prime}=- \frac{\operatorname{acot}{\left(x \right)} \frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{ctan}^{2}{\left(x \right)}} - \frac{1}{\left(x^{2} + 1\right) \operatorname{ctan}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcctg(x) \cdot \frac{1}{\ctg(x)}+\arccos(2 \cdot x) \cdot \tg(x)+C,,"[REASONING]
+y^{\prime}=- \frac{\operatorname{acot}{\left(x \right)} \frac{d}{d x} \operatorname{ctan}{\left(x \right)}}{\operatorname{ctan}^{2}{\left(x \right)}} - \frac{1}{\left(x^{2} + 1\right) \operatorname{ctan}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acot}{\left(x \right)}}{\cot{\left(x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -20368,7 +20368,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y = \arccot(x)\,\tan(x) + C\,}",y^{\prime}=-\frac{\operatorname{acot}{(x)}(d)/(dx)\operatorname{ctan}{(x)}}{\operatorname{ctan}^{2}{(x)}}-\frac{1}{(x^{2}+1)\operatorname{ctan}{(x)}},y ^ { prime } = - frac { operatorname { acot } { ( x ) } ( d ) / ( dx ) operatorname { ctan } { ( x ) } } { operatorname { ctan } ^ { 2 } { ( x ) } } - frac { 1 } { ( x ^ { 2 } + 1 ) operatorname { ctan } { ( x ) } },75,1,train
-y^{\prime}=- \frac{\operatorname{acos}{\left(2 x \right)}}{\sqrt{1 - x^{2}} \operatorname{asin}^{2}{\left(x \right)}} - \frac{2}{\sqrt{1 - 4 x^{2}} \operatorname{asin}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arccos(2 \cdot x) \cdot \frac{1}{\arcsin(x)}+x^{2} \cdot \ln(x)+C,,"[REASONING]
+y^{\prime}=- \frac{\operatorname{acos}{\left(2 x \right)}}{\sqrt{1 - x^{2}} \operatorname{asin}^{2}{\left(x \right)}} - \frac{2}{\sqrt{1 - 4 x^{2}} \operatorname{asin}{\left(x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{acos}{\left(2 x \right)}}{\operatorname{asin}{\left(x \right)}}+C,,"[REASONING]
 **Solution**
 
 \[
@@ -20446,7 +20446,7 @@ The constant \(C\) is arbitrary, and the domain is the intersection of the domai
 
 [FINAL ANSWER]
 \boxed{\,y(x)=\frac{\arccos (2x)}",y^{\prime}=-\frac{\operatorname{acos}{(2x)}}{\sqrt{1-x^{2}}\operatorname{asin}^{2}{(x)}}-\frac{2}{\sqrt{1-4x^{2}}\operatorname{asin}{(x)}},y ^ { prime } = - frac { operatorname { acos } { ( 2 x ) } } { sqrt { 1 - x ^ { 2 } } operatorname { asin } ^ { 2 } { ( x ) } } - frac { 2 } { sqrt { 1 - 4 x ^ { 2 } } operatorname { asin } { ( x ) } },72,1,train
-y^{\prime}=\frac{2 \sin{\left(2 x \right)} \operatorname{asin}{\left(2 x \right)}}{\cos^{2}{\left(2 x \right)}} + \frac{2}{\sqrt{1 - 4 x^{2}} \cos{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\arcsin(2 \cdot x) \cdot \frac{1}{\cos(2 \cdot x)}+\ctg(2 \cdot x) \cdot x^{2}+C,,"[REASONING]
+y^{\prime}=\frac{2 \sin{\left(2 x \right)} \operatorname{asin}{\left(2 x \right)}}{\cos^{2}{\left(2 x \right)}} + \frac{2}{\sqrt{1 - 4 x^{2}} \cos{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\operatorname{asin}{\left(2 x \right)}}{\cos{\left(2 x \right)}}+C,,"[REASONING]
 [REASONING]
 
 The differential equation is  
@@ -20532,7 +20532,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y = \sec(2x)\,\arcsin(2x) + C\,}",y^{\prime}=\frac{2\sin{(2x)}\operatorname{asin}{(2x)}}{\cos^{2}{(2x)}}+\frac{2}{\sqrt{1-4x^{2}}\cos{(2x)}},y ^ { prime } = frac { 2 sin { ( 2 x ) } operatorname { asin } { ( 2 x ) } } { cos ^ { 2 } { ( 2 x ) } } + frac { 2 } { sqrt { 1 - 4 x ^ { 2 } } cos { ( 2 x ) } },65,1,train
-y^{\prime}=\frac{e^{x} \left(- 2 \tan^{2}{\left(2 x \right)} - 2\right)}{\tan^{2}{\left(2 x \right)}} + \frac{e^{x} \log{\left(e \right)}}{\tan{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=e^{x} \cdot \frac{1}{\tg(2 \cdot x)}+\arcsin(x) \cdot \ln(x)+C,,"[REASONING]
+y^{\prime}=\frac{e^{x} \left(- 2 \tan^{2}{\left(2 x \right)} - 2\right)}{\tan^{2}{\left(2 x \right)}} + \frac{e^{x} \log{\left(e \right)}}{\tan{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{e^{x}}{\tan{\left(2 x \right)}}+C,,"[REASONING]
 **Step 1 – Simplify the right‑hand side**
 
 \[
@@ -20631,7 +20631,7 @@ where \(C\) is an arbitrary constant.
 
 [FINAL ANSWER]
 \boxed{\,y(x)=e^{x}",y^{\prime}=\frac{exp(x)(-2\tan^{2}{(2x)}-2)}{\tan^{2}{(2x)}}+\frac{exp(x)\log{(e)}}{\tan{(2x)}},y ^ { prime } = frac { exp ( x ) ( - 2 tan ^ { 2 } { ( 2 x ) } - 2 ) } { tan ^ { 2 } { ( 2 x ) } } + frac { exp ( x ) log { ( e ) } } { tan { ( 2 x ) } },66,1,train
-y^{\prime}=\frac{2 \log{\left(x \right)} \sin{\left(2 x \right)}}{\cos^{2}{\left(2 x \right)}} + \frac{1}{x \cos{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\ln(x) \cdot \frac{1}{\cos(2 \cdot x)}-\tg(2 \cdot x) \cdot \ln(x)+C,,"[REASONING]
+y^{\prime}=\frac{2 \log{\left(x \right)} \sin{\left(2 x \right)}}{\cos^{2}{\left(2 x \right)}} + \frac{1}{x \cos{\left(2 x \right)}},separable variables,,,separable,separable_train.xlsx,y=\frac{\log{\left(x \right)}}{\cos{\left(2 x \right)}}+C,,"[REASONING]
 **Step‑by‑step solution**
 
 \[

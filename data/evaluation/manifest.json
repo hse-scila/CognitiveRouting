@@ -1,0 +1,21 @@
+{
+  "generator_seed": 42,
+  "splits": {
+    "validation": {
+      "sha256": "25731e4ad1ce142bc065461091013e76ef352a5c7341103b558d331155b8c692",
+      "class_counts": {
+        "separable": 30,
+        "unhomogenous": 30,
+        "polynomial": 30
+      }
+    },
+    "final_test": {
+      "sha256": "d1077cac48e83acb95971d6a8ac874e0cdf766330ef6ed7966fc4279b466a7b9",
+      "class_counts": {
+        "separable": 64,
+        "unhomogenous": 119,
+        "polynomial": 61
+      }
+    }
+  }
+}
