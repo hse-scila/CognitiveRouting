@@ -1,1 +1,8 @@
 RejectReview.docx
+
+.venv-inference/
+__pycache__/
+.ipynb_checkpoints/
+outputs/transfer/torch-v100-linux-py313.zip
+outputs/evaluation*/**/*.partial.json
+outputs/evaluation*/*.pid

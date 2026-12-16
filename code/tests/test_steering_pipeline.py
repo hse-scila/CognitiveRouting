@@ -6,7 +6,9 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from steering_io import encode_answer_supervision, read_generation, reasoning_column, sanitize_reasoning
+from steering_io import (
+    encode_answer_supervision, original_answer, read_generation, reasoning_column, sanitize_reasoning,
+)
 from symbolic_verification import SymbolicVerifier, verify_solution
 
 
@@ -16,7 +18,7 @@ class TestTokenizer:
     def encode(self, text, *, add_special_tokens):
         return list(text.encode())
 
-    def decode(self, ids, *, skip_special_tokens, clean_up_tokenization_spaces):
+    def decode(self, ids, *, skip_special_tokens, clean_up_tokenization_spaces=False):
         self.decoded_ids = ids
         return bytes(token for token in ids if token != self.eos_token_id).decode()
 
@@ -65,6 +67,24 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(result.answer_status, "missing_box")
         self.assertEqual(result.stop_reason, "eos")
         self.assertEqual(result.token_count, 10)
+
+    def test_original_full_sequence_and_audit_text(self):
+        result = read_generation(self.prompt + list(b"No answer\x00"), len(self.prompt),
+                                 self.tokenizer, 10, 0, original_io=True)
+        self.assertEqual((result.answer, result.answer_status), ("y=...+C", "prompt_box"))
+        self.assertEqual((result.text, result.token_count, result.stop_reason), ("No answer", 10, "eos"))
+
+    def test_original_literal_marker_and_brace_counting(self):
+        prompt = r"Write \boxed{y=...+C}"
+        for text, expected in (
+            (r"\boxed {x+C}", ("y=...+C", "prompt_box")),
+            (r"\boxed{\frac{x}{2}+C}", (r"\frac{x}{2}+C", "boxed")),
+            (r"\boxed{x+C} \boxed{y=", ("", "incomplete_box")),
+            (r"\boxed{}", ("", "empty_box")),
+            (r"\boxed{x\} more", ("x\\", "boxed")),
+        ):
+            with self.subTest(text=text):
+                self.assertEqual(original_answer(prompt + text, text), expected)
 
     def test_nested_and_truncated_boxes(self):
         completion = br"\boxed{y=\frac{x^{2}}{2}+K}"

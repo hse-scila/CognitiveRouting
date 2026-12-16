@@ -1,5 +1,6 @@
 """Shared routed generation used by the Jupyter inference notebooks."""
 
+import json
 import random
 import re
 from pathlib import Path
@@ -13,15 +14,15 @@ from nltk.translate.bleu_score import SmoothingFunction, sentence_bleu
 from tqdm.auto import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from evaluation_protocol import SEED
+from evaluation_protocol import SEED, USE_ORIGINAL_IO
 from steering_classificator.pytorch_model import encode, load_checkpoint
-from steering_io import extract_boxed, read_generation
+from steering_io import extract_boxed, original_boxed, read_generation
 from symbolic_verification import SymbolicVerifier
 
 
 def strip_boxed_if_present(text: str) -> str:
     text = "" if text is None else str(text)
-    boxed = extract_boxed(text)
+    boxed = original_boxed(text) if USE_ORIGINAL_IO else extract_boxed(text)
     return boxed if boxed else text
 
 
@@ -238,14 +239,35 @@ class RoutedInference:
             do_sample=False, use_cache=True, pad_token_id=self.tokenizer.eos_token_id,
         )
         return read_generation(seq[0], encoded["input_ids"].shape[-1], self.tokenizer,
-                               token_budget, self.eos_token_id)
+                               token_budget, self.eos_token_id, original_io=USE_ORIGINAL_IO)
 
 
-def evaluate(engine, equations, settings, token_budget, *, runs=1, protocol=None):
+def _checkpoint(path, signature, completed, outcomes):
+    """Replace the previous snapshot only after the new one is fully written."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(mode="w", dir=path.parent, encoding="utf-8", delete=False) as tmp:
+        json.dump(dict(signature=signature, completed=completed, outcomes=outcomes), tmp, allow_nan=False)
+    Path(tmp.name).replace(path)
+
+
+def evaluate(engine, equations, settings, token_budget, *, runs=1, protocol=None, checkpoint=None):
     """Generate one shared baseline per equation and evaluate each nonzero setting."""
     outcomes = []
+    completed = 0
+    if checkpoint is not None:
+        if not protocol or not protocol.get("input_fingerprint") or not protocol.get("dataset_sha256"):
+            raise ValueError("Checkpoints require the input and dataset fingerprints")
+        signature = dict(protocol=protocol, ids=equations.evaluation_id.tolist(), budget=token_budget,
+                         settings=[list(s) for s in settings], runs=runs, original_io=USE_ORIGINAL_IO)
+        if checkpoint.is_file():
+            saved = json.loads(checkpoint.read_text(encoding="utf-8"))
+            completed, outcomes = saved["completed"], saved["outcomes"]
+            if (saved["signature"] != signature or not 0 <= completed <= len(equations)
+                    or len(outcomes) != completed * len(settings) * runs):
+                raise ValueError(f"Incompatible inference checkpoint: {checkpoint}")
     with SymbolicVerifier() as verifier:
-        for i, row in enumerate(tqdm(equations.itertuples(index=False), total=len(equations))):
+        remaining = equations.iloc[completed:].itertuples(index=False)
+        for i, row in enumerate(tqdm(remaining, initial=completed, total=len(equations)), completed):
             equation, answer = str(row.equation), str(row.true_answer)
             raw_type = str(row.type_eq).strip()
             true_type = canonicalize_type_eq(raw_type)
@@ -285,6 +307,9 @@ def evaluate(engine, equations, settings, token_budget, *, runs=1, protocol=None
                             generation_seconds_on=on_seconds,
                         )
                     outcomes.append(outcome)
+            if checkpoint is not None:
+                _checkpoint(checkpoint, signature, i + 1, outcomes)
+                print(f"Completed {i + 1}/{len(equations)} equations", flush=True)
     return pd.DataFrame(outcomes)
 
 

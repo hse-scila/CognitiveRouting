@@ -1,0 +1,69 @@
+{
+  "model_tag": "qwen",
+  "selected": {
+    "regime": "full",
+    "alpha": 1.0
+  },
+  "validation_sha256": "98d50d954097a4d71b484dc0d355baeab6341dbd95613b0108ffe5353d6267de",
+  "validation_results_sha256": "c460c2c70caf7a64660d84a9960e7421357b2c6e95009276f802852820018cff",
+  "final_test_sha256": "e8d836ae20b0746cf837b8edbe96e18bfa629dc970e7eb3102eb1acae7f19d86",
+  "input_fingerprint": "beffa134aeae5ca95bf11166b751787726a5c420bea1671c833843d71060521b",
+  "validation_scores": [
+    {
+      "regime": "baseline",
+      "alpha": 0.0,
+      "macro_bleu": 0.6226636503115659
+    },
+    {
+      "regime": "full",
+      "alpha": -1.0,
+      "macro_bleu": 0.48629736262366835
+    },
+    {
+      "regime": "full",
+      "alpha": -0.5,
+      "macro_bleu": 0.3302025572708574
+    },
+    {
+      "regime": "full",
+      "alpha": 0.5,
+      "macro_bleu": 0.5950930388047571
+    },
+    {
+      "regime": "full",
+      "alpha": 1.0,
+      "macro_bleu": 0.7342864848747895
+    },
+    {
+      "regime": "full",
+      "alpha": 1.5,
+      "macro_bleu": 0.5642253672813651
+    },
+    {
+      "regime": "short",
+      "alpha": -1.0,
+      "macro_bleu": 0.4684643170334774
+    },
+    {
+      "regime": "short",
+      "alpha": -0.5,
+      "macro_bleu": 0.46062887924219914
+    },
+    {
+      "regime": "short",
+      "alpha": 0.5,
+      "macro_bleu": 0.5878899104694734
+    },
+    {
+      "regime": "short",
+      "alpha": 1.0,
+      "macro_bleu": 0.5697902310350214
+    },
+    {
+      "regime": "short",
+      "alpha": 1.5,
+      "macro_bleu": 0.5571513233658066
+    }
+  ],
+  "selection_metric": "macro_bleu"
+}

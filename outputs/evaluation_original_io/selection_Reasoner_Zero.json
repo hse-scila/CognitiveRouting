@@ -1,0 +1,68 @@
+{
+  "model_tag": "Reasoner_Zero",
+  "selected": {
+    "regime": "full",
+    "alpha": 1.0
+  },
+  "validation_sha256": "25731e4ad1ce142bc065461091013e76ef352a5c7341103b558d331155b8c692",
+  "validation_results_sha256": "373a41bb5dea39da785d5a7c04574d122015ccaad3c6a9c532374fb5aeadab45",
+  "final_test_sha256": "d1077cac48e83acb95971d6a8ac874e0cdf766330ef6ed7966fc4279b466a7b9",
+  "input_fingerprint": "dad0512fb2d685c8eb730087874babbeea17d666387cc12313759613b6c7d6fc",
+  "validation_scores": [
+    {
+      "regime": "baseline",
+      "alpha": 0.0,
+      "macro_accuracy": 0.16666666666666666
+    },
+    {
+      "regime": "full",
+      "alpha": -1.0,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "full",
+      "alpha": -0.5,
+      "macro_accuracy": 0.044444444444444446
+    },
+    {
+      "regime": "full",
+      "alpha": 0.5,
+      "macro_accuracy": 0.07777777777777778
+    },
+    {
+      "regime": "full",
+      "alpha": 1.0,
+      "macro_accuracy": 0.3111111111111111
+    },
+    {
+      "regime": "full",
+      "alpha": 1.5,
+      "macro_accuracy": 0.07777777777777778
+    },
+    {
+      "regime": "short",
+      "alpha": -1.0,
+      "macro_accuracy": 0.06666666666666667
+    },
+    {
+      "regime": "short",
+      "alpha": -0.5,
+      "macro_accuracy": 0.06666666666666667
+    },
+    {
+      "regime": "short",
+      "alpha": 0.5,
+      "macro_accuracy": 0.06666666666666667
+    },
+    {
+      "regime": "short",
+      "alpha": 1.0,
+      "macro_accuracy": 0.06666666666666667
+    },
+    {
+      "regime": "short",
+      "alpha": 1.5,
+      "macro_accuracy": 0.022222222222222223
+    }
+  ]
+}

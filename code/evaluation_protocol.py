@@ -4,6 +4,8 @@ import argparse
 import csv
 import hashlib
 import json
+import os
+from math import fsum
 from collections import Counter
 from pathlib import Path
 
@@ -19,6 +21,13 @@ CLASSES = ("polynomial", "separable", "unhomogenous")
 VALIDATION_TOKENS = 2000
 FINAL_BUDGETS = (2000, 500)
 SEED = 42
+PROFILE = os.environ.get("COGNITIVE_ROUTING_PROFILE", "matched")
+if PROFILE not in {"matched", "original_io", "continuation"}:
+    raise ValueError(f"Unknown evaluation profile: {PROFILE}")
+USE_ORIGINAL_IO = PROFILE != "continuation"
+DATA_FOLDER = "evaluation_matched" if PROFILE == "matched" else "evaluation"
+RESULTS_FOLDER = "evaluation_original_io" if PROFILE == "original_io" else DATA_FOLDER
+SELECTION_METRIC = "macro_bleu" if PROFILE == "matched" else "macro_accuracy"
 BASELINE = ("baseline", 0.0)
 VALIDATION_SETTINGS = (BASELINE,) + tuple(
     (regime, alpha)
@@ -42,8 +51,11 @@ def sha256(path):
 def input_file(root, stage):
     if stage not in SPLIT_COUNTS:
         raise ValueError(f"Unknown evaluation stage: {stage}")
-    folder = root / "data" / "evaluation"
+    folder = root / "data" / DATA_FOLDER
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    if PROFILE == "matched" and (manifest.get("profile") != PROFILE or
+                                 manifest.get("selection_metric") != SELECTION_METRIC):
+        raise ValueError("Unexpected evaluation profile or selection metric")
     path = folder / f"{stage}.csv"
     recorded = manifest["splits"][stage]
     if sha256(path) != recorded["sha256"] or recorded["class_counts"] != SPLIT_COUNTS[stage]:
@@ -52,11 +64,11 @@ def input_file(root, stage):
 
 
 def result_file(root, stage, tag, budget):
-    return root / "outputs" / "evaluation" / f"{stage}_{tag}_{budget}.xlsx"
+    return root / "outputs" / RESULTS_FOLDER / f"{stage}_{tag}_{budget}.xlsx"
 
 
 def selection_file(root, tag):
-    return root / "outputs" / "evaluation" / f"selection_{tag}.json"
+    return root / "outputs" / RESULTS_FOLDER / f"selection_{tag}.json"
 
 
 def steering_paths(root, model_tag, regime):
@@ -95,7 +107,7 @@ def read_validation(path, dataset, tag, dataset_hash):
 
     workbook = load_workbook(path, read_only=True, data_only=True)
     seen = set()
-    correct = Counter()
+    class_scores = {}
     fingerprints = set()
     try:
         rows = workbook.active.values
@@ -117,8 +129,11 @@ def read_validation(path, dataset, tag, dataset_hash):
                 raise ValueError(f"Duplicate validation result: {key}")
             seen.add(key)
             fingerprints.add(row["input_fingerprint"])
-            if row["symbolic_status_on"] == "correct":
-                correct[setting, example["type_eq"]] += 1
+            score = (float(row["bleu_on"]) if SELECTION_METRIC == "macro_bleu"
+                     else float(row["symbolic_status_on"] == "correct"))
+            if not 0 <= score <= 1:
+                raise ValueError(f"Invalid validation score for {key}")
+            class_scores.setdefault((setting, example["type_eq"]), []).append(score)
     finally:
         workbook.close()
 
@@ -128,10 +143,10 @@ def read_validation(path, dataset, tag, dataset_hash):
         raise ValueError("Inconsistent validation input fingerprint")
     scores = {}
     for setting in VALIDATION_SETTINGS:
-        scores[setting] = sum(correct[setting, label] / classes[label] for label in CLASSES) / len(CLASSES)
-    # The balanced split gives equal weights. Compare exact counts to break ties reliably.
+        scores[setting] = sum(fsum(class_scores[setting, label]) / classes[label] for label in CLASSES) / len(CLASSES)
+    # Equal class sizes let us compare the totals directly, including exact ties.
     selected = min(VALIDATION_SETTINGS, key=lambda pair: (
-        -sum(correct[pair, label] for label in CLASSES), pair != BASELINE,
+        -fsum(v for label in CLASSES for v in class_scores[pair, label]), pair != BASELINE,
         abs(pair[1]), pair[0] != "full", pair[1] < 0,
     ))
     return selected, scores, fingerprints.pop()
@@ -149,9 +164,11 @@ def select(root, tag):
         "validation_results_sha256": sha256(results),
         "final_test_sha256": sha256(input_file(root, "final_test")),
         "input_fingerprint": fingerprint,
-        "validation_scores": [{"regime": pair[0], "alpha": pair[1], "macro_accuracy": scores[pair]}
+        "validation_scores": [{"regime": pair[0], "alpha": pair[1], SELECTION_METRIC: scores[pair]}
                               for pair in VALIDATION_SETTINGS],
     }
+    if PROFILE == "matched":
+        document["selection_metric"] = SELECTION_METRIC
     path = selection_file(root, tag)
     if path.exists():
         if json.loads(path.read_text(encoding="utf-8")) != document:
@@ -176,7 +193,8 @@ def inference_settings(root, stage, tag, budget, fingerprint):
     document = json.loads(path.read_text(encoding="utf-8"))
     chosen = document["selected"]
     setting = chosen["regime"], float(chosen["alpha"])
-    if (setting not in VALIDATION_SETTINGS or document["model_tag"] != tag
+    if (document.get("selection_metric", "macro_accuracy") != SELECTION_METRIC
+            or setting not in VALIDATION_SETTINGS or document["model_tag"] != tag
             or document["final_test_sha256"] != sha256(input_file(root, stage))
             or document["validation_sha256"] != sha256(input_file(root, "validation"))
             or document["validation_results_sha256"] != sha256(result_file(root, "validation", tag, VALIDATION_TOKENS))

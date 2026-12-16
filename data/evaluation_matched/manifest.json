@@ -1,0 +1,24 @@
+{
+  "generator_seed": 42,
+  "splits": {
+    "validation": {
+      "sha256": "98d50d954097a4d71b484dc0d355baeab6341dbd95613b0108ffe5353d6267de",
+      "class_counts": {
+        "separable": 30,
+        "polynomial": 30,
+        "unhomogenous": 30
+      }
+    },
+    "final_test": {
+      "sha256": "e8d836ae20b0746cf837b8edbe96e18bfa629dc970e7eb3102eb1acae7f19d86",
+      "class_counts": {
+        "polynomial": 61,
+        "unhomogenous": 119,
+        "separable": 64
+      }
+    }
+  },
+  "profile": "matched",
+  "selection_metric": "macro_bleu",
+  "sympy_version": "1.14.0"
+}

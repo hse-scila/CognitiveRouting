@@ -1,0 +1,68 @@
+{
+  "model_tag": "gemma",
+  "selected": {
+    "regime": "baseline",
+    "alpha": 0.0
+  },
+  "validation_sha256": "25731e4ad1ce142bc065461091013e76ef352a5c7341103b558d331155b8c692",
+  "validation_results_sha256": "7b2cb6b12904914c1380f97a7bc4cd8cec133356bd9393da566feb8eb9b2e64b",
+  "final_test_sha256": "d1077cac48e83acb95971d6a8ac874e0cdf766330ef6ed7966fc4279b466a7b9",
+  "input_fingerprint": "a033a9fb036f89b013657aa0d18343bb4fccceb830c1668d74f76db606d376b0",
+  "validation_scores": [
+    {
+      "regime": "baseline",
+      "alpha": 0.0,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "full",
+      "alpha": -1.0,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "full",
+      "alpha": -0.5,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "full",
+      "alpha": 0.5,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "full",
+      "alpha": 1.0,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "full",
+      "alpha": 1.5,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "short",
+      "alpha": -1.0,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "short",
+      "alpha": -0.5,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "short",
+      "alpha": 0.5,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "short",
+      "alpha": 1.0,
+      "macro_accuracy": 0.0
+    },
+    {
+      "regime": "short",
+      "alpha": 1.5,
+      "macro_accuracy": 0.0
+    }
+  ]
+}

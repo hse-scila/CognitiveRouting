@@ -46,11 +46,19 @@ also available.
 
 ## Inference protocol for the revised evaluation
 
-The fixed splits in [data/evaluation](data/evaluation/) contain 90 validation
+The default splits in [data/evaluation_matched](data/evaluation_matched/) contain 90 validation
 equations (30 per class) and 244 final-test equations (61 polynomial,
 64 separable, and 119 inhomogeneous). Both splits use new synthetic equations
 with symbolically verified references. Their generator excludes equations from
-the existing training and test workbooks and enforces disjoint splits.
+the existing training and test workbooks and both archived CSV splits.
+To reproduce the generator in a new directory, run
+`python code/prepare_evaluation_data.py --matched --output-dir data/reproduction`.
+The generator keeps the polynomial algorithm, prints two products with explicit
+multiplication for the separable class, and independently samples an operator
+and a single forcing term from the second-order training sheet before solving
+the ODE with SymPy. The same seed, library versions and source files are needed.
+The CSV files and their checksums define the experiment. Keep these files frozen
+when comparing models. This protocol was designed after examining earlier runs.
 
 To run the entire evaluation unattended, run this from the project directory:
 
@@ -60,10 +68,13 @@ To run the entire evaluation unattended, run this from the project directory:
 
 The runner uses `nbclient` to execute notebooks 01–03 for each of the four
 models, then 04 once. It uses a fresh kernel per notebook and stops on the first
-error. It saves executed notebook copies under `outputs/evaluation/notebooks/`.
+error. It saves executed notebook copies under `notebooks/` in the active results directory.
 Use `--models qwen` for a single model or `--models-dir` for a different model
 directory. A subset produces a separate summary such as `final_summary_qwen.xlsx`.
-Restart the same command after an interruption to reuse completed results.
+For validation and configuration selection only, add `--models qwen --validation-only`.
+The first notebook saves a temporary JSON checkpoint after each complete equation
+under `outputs/evaluation_matched/`. Restart the same command after an interruption
+to resume. Avoid starting two runs for the same model at once.
 
 To run the notebooks manually, start local Jupyter from the project directory with
 `.\.venv-inference\Scripts\jupyter-notebook.exe`. Open the notebooks in `code/`
@@ -75,7 +86,8 @@ their settings cell.
 1. [Validation](code/01_Validation.ipynb) evaluates the unsteered baseline and
    ten steering settings at 2,000 tokens with the existing tensors.
 2. [Configuration selection](code/02_SelectConfiguration.ipynb) uses the
-   validation macro-average of symbolic correctness. Ties prefer the baseline,
+   unweighted mean of the three class means of sentence BLEU. SymPy scores are
+   reported separately. Ties prefer the baseline,
    smaller absolute steering strength, the full bank, and positive steering,
    in that order. The selected setting is saved as JSON.
 3. [Final test](code/03_FinalTest.ipynb) uses the saved setting and baseline at
@@ -86,11 +98,30 @@ their settings cell.
    bootstrap confidence intervals for the change in accuracy. The intervals
    measure variation across equations with fixed weights.
 
-Results go to `outputs/evaluation/`. Each inference uses deterministic greedy
+Each inference uses deterministic greedy
 decoding. Validation and final test reuse complete result files after checking
 them. The selection and summary notebooks run on CPU.
 [CognitiveRouting.ipynb](code/CognitiveRouting.ipynb) remains available for
 manual exploratory settings.
+
+### Reproducing the original answer extraction
+
+The default `matched` profile uses full-sequence decoding and literal boxed-answer
+extraction from the original routing notebook (c51c0ee). It writes to
+`outputs/evaluation_matched/`. To reproduce earlier runs set the environment
+variable `COGNITIVE_ROUTING_PROFILE` before starting Python or Jupyter.
+Both archived profiles use `data/evaluation/` and symbolic configuration selection.
+The `original_io` profile writes full-sequence results to `outputs/evaluation_original_io/`.
+The `continuation` profile uses continuation-only extraction and `outputs/evaluation/`.
+
+Run `python code/replay_original_io.py` from the project root to score the saved
+continuations from all four models and both test budgets, then run notebook 04
+with the `original_io` profile for that summary. The replay uses the original prompt concatenated with
+the saved decoded continuation. It recomputes BLEU for every answer and checks
+changed answers with SymPy. The comparison workbook reports class means and
+their unweighted macro average. A `prompt_box` status flags a box taken from
+the instruction, which the original rule can score even when the model omits
+an answer. The replay keeps the original scores for these rows.
 
 ## Models
 Following models were used in the project. To reproduce experiments, download this models from Hugging face website and put them inside [models/](models/) folder:

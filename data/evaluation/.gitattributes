@@ -1,0 +1,3 @@
+# The manifest records SHA-256 hashes of the CSV files with LF line endings.
+/validation.csv text eol=lf
+/final_test.csv text eol=lf

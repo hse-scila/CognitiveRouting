@@ -1,0 +1,68 @@
+{
+  "model_tag": "qwen",
+  "selected": {
+    "regime": "baseline",
+    "alpha": 0.0
+  },
+  "validation_sha256": "25731e4ad1ce142bc065461091013e76ef352a5c7341103b558d331155b8c692",
+  "validation_results_sha256": "84047158b1a6b38f658a395f914ac89ba8e615bf263a4edb9a705aab0f18c159",
+  "final_test_sha256": "d1077cac48e83acb95971d6a8ac874e0cdf766330ef6ed7966fc4279b466a7b9",
+  "input_fingerprint": "beffa134aeae5ca95bf11166b751787726a5c420bea1671c833843d71060521b",
+  "validation_scores": [
+    {
+      "regime": "baseline",
+      "alpha": 0.0,
+      "macro_accuracy": 0.5555555555555555
+    },
+    {
+      "regime": "full",
+      "alpha": -1.0,
+      "macro_accuracy": 0.5
+    },
+    {
+      "regime": "full",
+      "alpha": -0.5,
+      "macro_accuracy": 0.37777777777777777
+    },
+    {
+      "regime": "full",
+      "alpha": 0.5,
+      "macro_accuracy": 0.38888888888888884
+    },
+    {
+      "regime": "full",
+      "alpha": 1.0,
+      "macro_accuracy": 0.32222222222222224
+    },
+    {
+      "regime": "full",
+      "alpha": 1.5,
+      "macro_accuracy": 0.2333333333333333
+    },
+    {
+      "regime": "short",
+      "alpha": -1.0,
+      "macro_accuracy": 0.48888888888888893
+    },
+    {
+      "regime": "short",
+      "alpha": -0.5,
+      "macro_accuracy": 0.5111111111111112
+    },
+    {
+      "regime": "short",
+      "alpha": 0.5,
+      "macro_accuracy": 0.3444444444444444
+    },
+    {
+      "regime": "short",
+      "alpha": 1.0,
+      "macro_accuracy": 0.24444444444444446
+    },
+    {
+      "regime": "short",
+      "alpha": 1.5,
+      "macro_accuracy": 0.2333333333333333
+    }
+  ]
+}

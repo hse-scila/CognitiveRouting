@@ -52,6 +52,37 @@ def extract_boxed(text: str) -> str:
     return text[start:end].strip()
 
 
+def original_boxed(text: str) -> str:
+    """Reproduce the literal marker and brace counting from c51c0ee."""
+    marker = r"\boxed{"
+    text = "" if text is None else str(text)
+    last = text.rfind(marker)
+    if last < 0:
+        return ""
+    start = last + len(marker)
+    depth = 1
+    for i in range(start, len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:i].strip()
+    return ""
+
+
+def original_answer(full_text: str, continuation: str) -> tuple[str, str]:
+    """Keep the original score, labelling boxes inherited from the instruction."""
+    marker = r"\boxed{"
+    answer = original_boxed(full_text)
+    if answer:
+        return answer, "boxed" if marker in continuation else "prompt_box"
+    if marker not in full_text:
+        return "", "missing_box"
+    suffix = full_text.rsplit(marker, 1)[1]
+    return "", "empty_box" if suffix.lstrip().startswith("}") else "incomplete_box"
+
+
 def reasoning_column(columns) -> str:
     matches = [name for name in ("reasoning", "solution_latex", "llm_solution") if name in columns]
     if len(matches) != 1:
@@ -154,8 +185,9 @@ class Generation:
     answer_status: str
 
 
-def read_generation(sequence, prompt_length: int, tokenizer, max_new_tokens: int, eos_token_id) -> Generation:
-    """Decode just the continuation from a decoder-only model's output sequence."""
+def read_generation(sequence, prompt_length: int, tokenizer, max_new_tokens: int, eos_token_id,
+                    *, original_io=False) -> Generation:
+    """Keep the continuation for auditing regardless of the extraction mode."""
     continuation = sequence[prompt_length:]
     token_ids = continuation.tolist() if hasattr(continuation, "tolist") else list(continuation)
     eos_ids = set(eos_token_id) if isinstance(eos_token_id, (list, tuple)) else {eos_token_id}
@@ -166,6 +198,10 @@ def read_generation(sequence, prompt_length: int, tokenizer, max_new_tokens: int
             stop_reason = "eos"
             break
     text = tokenizer.decode(token_ids, skip_special_tokens=True, clean_up_tokenization_spaces=False)
+    if original_io:
+        full_text = tokenizer.decode(sequence, skip_special_tokens=True)
+        answer, status = original_answer(full_text, text)
+        return Generation(text, answer, len(token_ids), stop_reason, status)
     answer = extract_boxed(text)
     if answer:
         answer_status = "boxed"
