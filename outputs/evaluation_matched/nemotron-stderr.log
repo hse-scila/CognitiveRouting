@@ -1,0 +1,507 @@
+D:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\zmq\_future.py:718: RuntimeWarning: Proactor event loop does not implement add_reader family of methods required for zmq. Registering an additional selector thread for add_reader support via tornado. Use `asyncio.set_event_loop_policy(WindowsSelectorEventLoopPolicy())` to avoid this warning.
+  self._get_loop()
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Traceback (most recent call last):
+  File "D:\SCILa\CognitiveRouting\code\run_evaluation.py", line 89, in <module>
+    if args.final_only:
+    ^^^^^^
+  File "D:\SCILa\CognitiveRouting\code\run_evaluation.py", line 78, in main
+    notebooks = NOTEBOOKS[:2] if args.validation_only else NOTEBOOKS
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\SCILa\CognitiveRouting\code\run_evaluation.py", line 55, in run_notebook
+    ).execute(env=env)
+      ~~~~~~~^^^^^^^^^
+  File "D:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\jupyter_core\utils\__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\Users\nikit\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "D:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\nbclient\client.py", line 709, in async_execute
+    await self.async_execute_cell(
+        cell, index, execution_count=self.code_cells_executed + 1
+    )
+  File "D:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\nbclient\client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "D:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\nbclient\client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+# MODEL, CLASSIFIER, EXPERTS AND INFERENCE
+if OUT_PATH.exists():
+    results = pd.read_excel(OUT_PATH)
+else:
+    banks = {regime: steering_paths(ROOT_DIR, MODEL_TAG, regime)
+             for regime in ("full", "short")}
+    engine = RoutedInference(MODEL_DIR, CLASSIFIER_PATH, banks)
+    try:
+        results = evaluate(engine, df, SETTINGS, TOKEN_BUDGET, protocol=protocol,
+                           checkpoint=OUT_PATH.with_suffix('.partial.json'))
+    finally:
+        engine.close()
+
+    # SAVE EXCEL
+    save_results(results, OUT_PATH)
+    read_validation(OUT_PATH, DATA_PATH, MODEL_TAG, DATASET_SHA256)
+    OUT_PATH.with_suffix('.partial.json').unlink(missing_ok=True)
+    print(f"Saved {OUT_PATH}")
+------------------
+
+----- stderr -----
+`torch_dtype` is deprecated! Use `dtype` instead!
+----- stderr -----
+  8%|▊         | 7/90 [00:00<?, ?it/s]
+----- stdout -----
+Completed 8/90 equations
+----- stderr -----
+  9%|▉         | 8/90 [12:02<16:28:03, 722.97s/it]
+----- stdout -----
+Completed 9/90 equations
+----- stderr -----
+ 10%|█         | 9/90 [23:50<16:03:32, 713.73s/it]
+----- stdout -----
+Completed 10/90 equations
+----- stderr -----
+ 11%|█         | 10/90 [35:01<15:25:51, 694.39s/it]
+----- stdout -----
+Completed 11/90 equations
+----- stderr -----
+ 12%|█▏        | 11/90 [49:27<16:43:34, 762.21s/it]
+----- stdout -----
+Completed 12/90 equations
+----- stderr -----
+ 13%|█▎        | 12/90 [1:02:16<16:33:55, 764.55s/it]
+----- stdout -----
+Completed 13/90 equations
+----- stderr -----
+ 14%|█▍        | 13/90 [1:16:12<16:52:09, 788.69s/it]
+----- stdout -----
+Completed 14/90 equations
+----- stderr -----
+ 16%|█▌        | 14/90 [1:28:19<16:13:47, 768.78s/it]
+----- stdout -----
+Completed 15/90 equations
+----- stderr -----
+ 17%|█▋        | 15/90 [1:38:50<15:06:09, 724.92s/it]
+----- stdout -----
+Completed 16/90 equations
+----- stderr -----
+ 18%|█▊        | 16/90 [1:50:28<14:43:30, 716.35s/it]
+----- stdout -----
+Completed 17/90 equations
+----- stderr -----
+ 19%|█▉        | 17/90 [2:07:00<16:15:07, 801.48s/it]
+----- stdout -----
+Completed 18/90 equations
+----- stderr -----
+ 20%|██        | 18/90 [2:21:20<16:23:07, 819.26s/it]
+----- stdout -----
+Completed 19/90 equations
+----- stderr -----
+ 21%|██        | 19/90 [2:36:23<16:39:42, 844.82s/it]
+----- stdout -----
+Completed 20/90 equations
+----- stderr -----
+ 22%|██▏       | 20/90 [2:49:38<16:08:14, 829.92s/it]
+----- stdout -----
+Completed 21/90 equations
+----- stderr -----
+ 23%|██▎       | 21/90 [3:01:53<15:21:23, 801.22s/it]
+----- stdout -----
+Completed 22/90 equations
+----- stderr -----
+ 24%|██▍       | 22/90 [3:14:41<14:56:25, 790.97s/it]
+----- stdout -----
+Completed 23/90 equations
+----- stderr -----
+ 26%|██▌       | 23/90 [3:28:59<15:05:57, 811.31s/it]
+----- stdout -----
+Completed 24/90 equations
+----- stderr -----
+ 27%|██▋       | 24/90 [3:43:28<15:11:35, 828.72s/it]
+----- stdout -----
+Completed 25/90 equations
+----- stderr -----
+ 28%|██▊       | 25/90 [3:56:36<14:44:22, 816.35s/it]
+----- stdout -----
+Completed 26/90 equations
+----- stderr -----
+ 29%|██▉       | 26/90 [4:09:22<14:14:49, 801.39s/it]
+----- stdout -----
+Completed 27/90 equations
+----- stderr -----
+ 30%|███       | 27/90 [4:20:59<13:28:29, 769.99s/it]
+----- stdout -----
+Completed 28/90 equations
+----- stderr -----
+ 31%|███       | 28/90 [4:34:15<13:23:43, 777.80s/it]
+----- stdout -----
+Completed 29/90 equations
+----- stderr -----
+ 32%|███▏      | 29/90 [4:46:42<13:01:23, 768.58s/it]
+----- stdout -----
+Completed 30/90 equations
+----- stderr -----
+ 33%|███▎      | 30/90 [4:59:03<12:40:04, 760.07s/it]
+----- stdout -----
+Completed 31/90 equations
+----- stderr -----
+ 34%|███▍      | 31/90 [5:12:08<12:34:54, 767.70s/it]
+----- stdout -----
+Completed 32/90 equations
+----- stderr -----
+ 36%|███▌      | 32/90 [5:24:05<12:07:26, 752.52s/it]
+----- stdout -----
+Completed 33/90 equations
+----- stderr -----
+ 37%|███▋      | 33/90 [5:35:59<11:43:47, 740.84s/it]
+----- stdout -----
+Completed 34/90 equations
+----- stderr -----
+ 38%|███▊      | 34/90 [5:46:33<11:01:42, 708.96s/it]
+----- stdout -----
+Completed 35/90 equations
+----- stderr -----
+ 39%|███▉      | 35/90 [5:57:50<10:40:59, 699.26s/it]
+----- stdout -----
+Completed 36/90 equations
+----- stderr -----
+ 40%|████      | 36/90 [6:11:26<11:00:59, 734.43s/it]
+----- stdout -----
+Completed 37/90 equations
+----- stderr -----
+ 41%|████      | 37/90 [6:25:10<11:12:19, 761.12s/it]
+----- stdout -----
+Completed 38/90 equations
+----- stderr -----
+ 42%|████▏     | 38/90 [6:37:20<10:51:28, 751.70s/it]
+----- stdout -----
+Completed 39/90 equations
+----- stderr -----
+ 43%|████▎     | 39/90 [6:50:33<10:49:29, 764.10s/it]
+----- stdout -----
+Completed 40/90 equations
+----- stderr -----
+ 44%|████▍     | 40/90 [7:03:34<10:41:07, 769.35s/it]
+----- stdout -----
+Completed 41/90 equations
+----- stderr -----
+ 46%|████▌     | 41/90 [7:12:20<9:28:31, 696.16s/it]
+----- stdout -----
+Completed 42/90 equations
+----- stderr -----
+ 47%|████▋     | 42/90 [7:25:02<9:32:52, 716.09s/it]
+----- stdout -----
+Completed 43/90 equations
+----- stderr -----
+ 48%|████▊     | 43/90 [7:36:26<9:13:27, 706.55s/it]
+----- stdout -----
+Completed 44/90 equations
+----- stderr -----
+ 49%|████▉     | 44/90 [7:45:19<8:21:36, 654.27s/it]
+----- stdout -----
+Completed 45/90 equations
+----- stderr -----
+ 50%|█████     | 45/90 [7:55:39<8:03:01, 644.02s/it]
+----- stdout -----
+Completed 46/90 equations
+----- stderr -----
+ 51%|█████     | 46/90 [8:05:58<7:46:49, 636.58s/it]
+----- stdout -----
+Completed 47/90 equations
+----- stderr -----
+ 52%|█████▏    | 47/90 [8:16:50<7:39:28, 641.13s/it]
+----- stdout -----
+Completed 48/90 equations
+----- stderr -----
+ 53%|█████▎    | 48/90 [8:27:27<7:27:59, 639.98s/it]
+----- stdout -----
+Completed 49/90 equations
+----- stderr -----
+ 54%|█████▍    | 49/90 [8:36:57<7:02:56, 618.95s/it]
+----- stdout -----
+Completed 50/90 equations
+----- stderr -----
+ 56%|█████▌    | 50/90 [8:48:25<7:06:24, 639.60s/it]
+----- stdout -----
+Completed 51/90 equations
+----- stderr -----
+ 57%|█████▋    | 51/90 [9:01:06<7:19:21, 675.95s/it]
+----- stdout -----
+Completed 52/90 equations
+----- stderr -----
+ 58%|█████▊    | 52/90 [9:14:10<7:28:41, 708.46s/it]
+----- stdout -----
+Completed 53/90 equations
+----- stderr -----
+ 59%|█████▉    | 53/90 [9:25:44<7:14:19, 704.30s/it]
+----- stdout -----
+Completed 54/90 equations
+----- stderr -----
+ 60%|██████    | 54/90 [9:36:15<6:49:16, 682.13s/it]
+----- stdout -----
+Completed 55/90 equations
+----- stderr -----
+ 61%|██████    | 55/90 [9:46:30<6:26:07, 661.93s/it]
+----- stdout -----
+Completed 56/90 equations
+----- stderr -----
+ 62%|██████▏   | 56/90 [9:56:27<6:04:10, 642.66s/it]
+----- stdout -----
+Completed 57/90 equations
+----- stderr -----
+ 63%|██████▎   | 57/90 [10:08:26<6:05:57, 665.39s/it]
+----- stdout -----
+Completed 58/90 equations
+----- stderr -----
+ 64%|██████▍   | 58/90 [10:17:30<5:35:28, 629.01s/it]
+----- stdout -----
+Completed 59/90 equations
+----- stderr -----
+ 66%|██████▌   | 59/90 [10:28:31<5:29:58, 638.68s/it]
+----- stdout -----
+Completed 60/90 equations
+----- stderr -----
+ 67%|██████▋   | 60/90 [10:37:59<5:08:46, 617.56s/it]
+----- stdout -----
+Completed 61/90 equations
+----- stderr -----
+ 68%|██████▊   | 61/90 [10:49:53<5:12:25, 646.39s/it]
+----- stdout -----
+Completed 62/90 equations
+----- stderr -----
+ 69%|██████▉   | 62/90 [11:01:13<5:06:21, 656.49s/it]
+----- stdout -----
+Completed 63/90 equations
+----- stderr -----
+ 70%|███████   | 63/90 [11:12:59<5:02:09, 671.46s/it]
+----- stdout -----
+Completed 64/90 equations
+----- stderr -----
+ 71%|███████   | 64/90 [11:23:11<4:43:11, 653.50s/it]
+----- stdout -----
+Completed 65/90 equations
+----- stderr -----
+ 72%|███████▏  | 65/90 [11:32:58<4:24:01, 633.65s/it]
+----- stdout -----
+Completed 66/90 equations
+----- stderr -----
+ 73%|███████▎  | 66/90 [11:44:48<4:22:32, 656.36s/it]
+----- stdout -----
+Completed 67/90 equations
+----- stderr -----
+ 74%|███████▍  | 67/90 [12:00:51<4:46:54, 748.47s/it]
+----- stdout -----
+Completed 68/90 equations
+----- stderr -----
+ 76%|███████▌  | 68/90 [12:12:05<4:26:15, 726.17s/it]
+----- stdout -----
+Completed 69/90 equations
+----- stderr -----
+ 77%|███████▋  | 69/90 [12:23:13<4:07:59, 708.55s/it]
+----- stdout -----
+Completed 70/90 equations
+----- stderr -----
+ 78%|███████▊  | 70/90 [12:36:42<4:06:14, 738.72s/it]
+----- stdout -----
+Completed 71/90 equations
+----- stderr -----
+ 79%|███████▉  | 71/90 [12:48:26<3:50:37, 728.27s/it]
+----- stdout -----
+Completed 72/90 equations
+----- stderr -----
+ 80%|████████  | 72/90 [13:00:19<3:37:09, 723.85s/it]
+----- stdout -----
+Completed 73/90 equations
+----- stderr -----
+ 81%|████████  | 73/90 [13:13:54<3:32:49, 751.14s/it]
+----- stdout -----
+Completed 74/90 equations
+----- stderr -----
+ 82%|████████▏ | 74/90 [13:24:16<3:09:58, 712.43s/it]
+----- stdout -----
+Completed 75/90 equations
+----- stderr -----
+ 83%|████████▎ | 75/90 [13:37:36<3:04:39, 738.64s/it]
+----- stdout -----
+Completed 76/90 equations
+----- stderr -----
+ 84%|████████▍ | 76/90 [13:48:38<2:47:00, 715.79s/it]
+----- stdout -----
+Completed 77/90 equations
+----- stderr -----
+ 86%|████████▌ | 77/90 [13:59:55<2:32:32, 704.02s/it]
+----- stdout -----
+Completed 78/90 equations
+----- stderr -----
+ 87%|████████▋ | 78/90 [14:11:29<2:20:13, 701.15s/it]
+----- stdout -----
+Completed 79/90 equations
+----- stderr -----
+ 88%|████████▊ | 79/90 [14:21:48<2:04:00, 676.38s/it]
+----- stdout -----
+Completed 80/90 equations
+----- stderr -----
+ 89%|████████▉ | 80/90 [14:33:16<1:53:18, 679.87s/it]
+----- stdout -----
+Completed 81/90 equations
+----- stderr -----
+ 90%|█████████ | 81/90 [14:46:06<1:46:03, 707.02s/it]
+----- stdout -----
+Completed 82/90 equations
+----- stderr -----
+ 91%|█████████ | 82/90 [14:59:25<1:37:55, 734.45s/it]
+----- stdout -----
+Completed 83/90 equations
+----- stderr -----
+ 92%|█████████▏| 83/90 [15:09:37<1:21:23, 697.67s/it]
+----- stdout -----
+Completed 84/90 equations
+----- stderr -----
+ 93%|█████████▎| 84/90 [15:19:53<1:07:19, 673.29s/it]
+----- stdout -----
+Completed 85/90 equations
+----- stderr -----
+ 94%|█████████▍| 85/90 [15:31:41<56:58, 683.71s/it]
+----- stdout -----
+Completed 86/90 equations
+----- stderr -----
+ 96%|█████████▌| 86/90 [15:46:10<49:16, 739.14s/it]
+----- stdout -----
+Completed 87/90 equations
+----- stderr -----
+ 97%|█████████▋| 87/90 [15:58:07<36:37, 732.64s/it]
+----- stdout -----
+Completed 88/90 equations
+----- stderr -----
+ 98%|█████████▊| 88/90 [16:08:57<23:35, 707.72s/it]
+----- stdout -----
+Completed 89/90 equations
+----- stderr -----
+ 99%|█████████▉| 89/90 [16:20:50<11:49, 709.32s/it]
+----- stdout -----
+Completed 90/90 equations
+----- stderr -----
+100%|██████████| 90/90 [16:34:05<00:00, 735.22s/it]
+----- stderr -----
+100%|██████████| 90/90 [16:34:05<00:00, 718.62s/it]
+----- stderr -----
+
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mIllegalCharacterError[39m                     Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 15[39m
+[32m     11[39m     [38;5;28;01mfinally[39;00m:
+[32m     12[39m         engine.close()
+[32m     13[39m 
+[32m     14[39m     [38;5;66;03m# SAVE EXCEL[39;00m
+[32m---> [39m[32m15[39m     save_results(results, OUT_PATH)
+[32m     16[39m     read_validation(OUT_PATH, DATA_PATH, MODEL_TAG, DATASET_SHA256)
+[32m     17[39m     OUT_PATH.with_suffix([33m'.partial.json'[39m).unlink(missing_ok=[38;5;28;01mTrue[39;00m)
+[32m     18[39m     print(f"Saved {OUT_PATH}")
+
+[36mFile [39m[32mD:\SCILa\CognitiveRouting\code\routed_inference.py:323[39m, in [36msave_results[39m[34m(results, path)[39m
+[32m    321[39m [38;5;28;01mtry[39;00m:
+[32m    322[39m     [38;5;28;01mwith[39;00m pd.ExcelWriter(temporary, engine=[33m"[39m[33mopenpyxl[39m[33m"[39m) [38;5;28;01mas[39;00m writer:
+[32m--> [39m[32m323[39m         [30;43mresults[39;49m[30;43m.[39;49m[30;43mto_excel[39;49m[30;43m([39;49m[30;43mwriter[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mindex[39;49m[30;43m=[39;49m[30;43;01mFalse[39;49;00m[30;43m)[39;49m
+[32m    324[39m         [38;5;28;01mfor[39;00m row [38;5;129;01min[39;00m writer.sheets[[33m"[39m[33mSheet1[39m[33m"[39m].iter_rows():
+[32m    325[39m             [38;5;28;01mfor[39;00m cell [38;5;129;01min[39;00m row:
+
+[36mFile [39m[32mD:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\pandas\core\generic.py:2268[39m, in [36mNDFrame.to_excel[39m[34m(self, excel_writer, sheet_name, na_rep, float_format, columns, header, index, index_label, startrow, startcol, engine, merge_cells, inf_rep, freeze_panes, storage_options, engine_kwargs, autofilter)[39m
+[32m   2264[39m             merge_cells=merge_cells,
+[32m   2265[39m             inf_rep=inf_rep,
+[32m   2266[39m             autofilter=autofilter,
+[32m   2267[39m         )
+[32m-> [39m[32m2268[39m         formatter.write(
+[32m   2269[39m             excel_writer,
+[32m   2270[39m             sheet_name=sheet_name,
+[32m   2271[39m             startrow=startrow,
+
+[36mFile [39m[32mD:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\pandas\io\formats\excel.py:1012[39m, in [36mExcelFormatter.write[39m[34m(self, writer, sheet_name, startrow, startcol, freeze_panes, engine, storage_options, engine_kwargs)[39m
+[32m   1009[39m     need_save = [38;5;28;01mTrue[39;00m
+[32m   1011[39m [38;5;28;01mtry[39;00m:
+[32m-> [39m[32m1012[39m     [30;43mwriter[39;49m[30;43m.[39;49m[30;43m_write_cells[39;49m[30;43m([39;49m
+[32m   1013[39m [30;43m        [39;49m[30;43mformatted_cells[39;49m[30;43m,[39;49m
+[32m   1014[39m [30;43m        [39;49m[30;43msheet_name[39;49m[30;43m,[39;49m
+[32m   1015[39m [30;43m        [39;49m[30;43mstartrow[39;49m[30;43m=[39;49m[30;43mstartrow[39;49m[30;43m,[39;49m
+[32m   1016[39m [30;43m        [39;49m[30;43mstartcol[39;49m[30;43m=[39;49m[30;43mstartcol[39;49m[30;43m,[39;49m
+[32m   1017[39m [30;43m        [39;49m[30;43mfreeze_panes[39;49m[30;43m=[39;49m[30;43mfreeze_panes[39;49m[30;43m,[39;49m
+[32m   1018[39m [30;43m        [39;49m[30;43mautofilter_range[39;49m[30;43m=[39;49m[30;43mautofilter_range[39;49m[30;43m,[39;49m
+[32m   1019[39m [30;43m    [39;49m[30;43m)[39;49m
+[32m   1020[39m [38;5;28;01mfinally[39;00m:
+[32m   1021[39m     [38;5;66;03m# make sure to close opened file handles[39;00m
+[32m   1022[39m     [38;5;28;01mif[39;00m need_save:
+
+[36mFile [39m[32mD:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\pandas\io\excel\_openpyxl.py:493[39m, in [36mOpenpyxlWriter._write_cells[39m[34m(self, cells, sheet_name, startrow, startcol, freeze_panes, autofilter_range)[39m
+[32m    483[39m     [38;5;28mself[39m._write_cells_write_only(
+[32m    484[39m         cells,
+[32m    485[39m         wks,
+[32m   (...)[39m[32m    490[39m         _style_cache,
+[32m    491[39m     )
+[32m    492[39m [38;5;28;01melse[39;00m:
+[32m--> [39m[32m493[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_write_cells_normal[39;49m[30;43m([39;49m
+[32m    494[39m [30;43m        [39;49m[30;43mcells[39;49m[30;43m,[39;49m
+[32m    495[39m [30;43m        [39;49m[30;43mwks[39;49m[30;43m,[39;49m
+[32m    496[39m [30;43m        [39;49m[30;43mstartrow[39;49m[30;43m,[39;49m
+[32m    497[39m [30;43m        [39;49m[30;43mstartcol[39;49m[30;43m,[39;49m
+[32m    498[39m [30;43m        [39;49m[30;43mfreeze_panes[39;49m[30;43m,[39;49m
+[32m    499[39m [30;43m        [39;49m[30;43mautofilter_range[39;49m[30;43m,[39;49m
+[32m    500[39m [30;43m        [39;49m[30;43m_style_cache[39;49m[30;43m,[39;49m
+[32m    501[39m [30;43m    [39;49m[30;43m)[39;49m
+
+[36mFile [39m[32mD:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\pandas\io\excel\_openpyxl.py:604[39m, in [36mOpenpyxlWriter._write_cells_normal[39m[34m(self, cells, wks, startrow, startcol, freeze_panes, autofilter_range, _style_cache)[39m
+[32m    600[39m [38;5;28;01mfor[39;00m cell [38;5;129;01min[39;00m cells:
+[32m    601[39m     xcell = wks.cell(
+[32m    602[39m         row=startrow + cell.row + [32m1[39m, column=startcol + cell.col + [32m1[39m
+[32m    603[39m     )
+[32m--> [39m[32m604[39m     [30;43mxcell[39;49m[30;43m.[39;49m[30;43mvalue[39;49m, fmt = [38;5;28mself[39m._value_with_fmt(cell.val)
+[32m    605[39m     [38;5;28;01mif[39;00m fmt:
+[32m    606[39m         xcell.number_format = fmt
+
+[36mFile [39m[32mD:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\openpyxl\cell\cell.py:218[39m, in [36mCell.value[39m[34m(self, value)[39m
+[32m    215[39m [38;5;129m@value[39m.setter
+[32m    216[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34mvalue[39m([38;5;28mself[39m, value):
+[32m    217[39m [38;5;250m    [39m[33;03m"""Set the value and infer type and display options."""[39;00m
+[32m--> [39m[32m218[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43m_bind_value[39;49m[30;43m([39;49m[30;43mvalue[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32mD:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\openpyxl\cell\cell.py:197[39m, in [36mCell._bind_value[39m[34m(self, value)[39m
+[32m    194[39m         [38;5;28mself[39m.number_format = get_time_format(t)
+[32m    196[39m [38;5;28;01melif[39;00m dt == [33m"[39m[33ms[39m[33m"[39m [38;5;129;01mand[39;00m [38;5;129;01mnot[39;00m [38;5;28misinstance[39m(value, CellRichText):
+[32m--> [39m[32m197[39m     value = [30;43mself[39;49m[30;43m.[39;49m[30;43mcheck_string[39;49m[30;43m([39;49m[30;43mvalue[39;49m[30;43m)[39;49m
+[32m    198[39m     [38;5;28;01mif[39;00m [38;5;28mlen[39m(value) > [32m1[39m [38;5;129;01mand[39;00m value.startswith([33m"[39m[33m=[39m[33m"[39m):
+[32m    199[39m         [38;5;28mself[39m.data_type = [33m'[39m[33mf[39m[33m'[39m
+
+[36mFile [39m[32mD:\SCILa\CognitiveRouting\.venv-inference\Lib\site-packages\openpyxl\cell\cell.py:165[39m, in [36mCell.check_string[39m[34m(self, value)[39m
+[32m    163[39m value = value[:[32m32767[39m]
+[32m    164[39m [38;5;28;01mif[39;00m [38;5;28mnext[39m(ILLEGAL_CHARACTERS_RE.finditer(value), [38;5;28;01mNone[39;00m):
+[32m--> [39m[32m165[39m     [38;5;28;01mraise[39;00m IllegalCharacterError([33mf[39m[33m"[39m[38;5;132;01m{[39;00mvalue[38;5;132;01m}[39;00m[33m cannot be used in worksheets.[39m[33m"[39m)
+[32m    166[39m [38;5;28;01mreturn[39;00m value
+
+[31mIllegalCharacterError[39m: g(x)
+x=3
+</x
+g(x)=:
+x
+3..x
+-....tg(x)+
+3..tg(x>
+g(x>
+``(Inv(3,x))+x)---tg(2..x)
+ sg(x)-tg(2..x)
+1g
+-..(x..: 3..x>tg(2..x)|-3..x>g(3..x)
+3..g(3..x
+
+0
+</(3,.x)---(x)-tg(2..x)tg(3..xtg(2,..)
+3
+
+</tg(2..(x)-g(3..,tg(3,)+1
+vol(3,..,x,..,g(3,,g(x))
+``>tg(2..(x)>-g(3,..,g(x>)
+
+g(2,3,..,x>g(3,.,,x>!
+
+3..x>tg(2,..,x>g(1,..,g(x>)))<-tg(2,..,x>g(2,..,x>g(2,,x> cannot be used in worksheets.
+

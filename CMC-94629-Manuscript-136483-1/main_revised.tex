@@ -1,7 +1,7 @@
 % Computers, Materials & Continua submission version.
 % Based on the official Tech Science Press LaTeX template downloaded from:
 % https://www.techscience.com/files/template/TSP_template.zip
-% Earlier revisions are red. Changes for ADCAIJ are blue.
+% Blue marks changes for the final BLEU-selected evaluation.
 \PassOptionsToPackage{no-math}{fontspec}
 \documentclass[cmc,article,submit,moreauthors]{Definitions/tsp}
 \input{Definitions/package}
@@ -10,8 +10,8 @@
 \fi
 
 \definecolor{revisionred}{RGB}{165,24,32}
-\DeclareRobustCommand{\rev}[1]{{\color{revisionred}#1}}
-\newenvironment{revision}{\par\begingroup\color{revisionred}}{\par\endgroup}
+\DeclareRobustCommand{\rev}[1]{#1}
+\newenvironment{revision}{\par\begingroup}{\par\endgroup}
 \definecolor{revisionblue}{RGB}{0,67,190}
 \DeclareRobustCommand{\latestrev}[1]{{\color{revisionblue}#1}}
 \newenvironment{latestrevision}{\par\begingroup\color{revisionblue}}{\par\endgroup}
@@ -39,31 +39,31 @@
 \dateonlinefirst{}
 \datepublished{Day Month Year}
 
-\Title{\latestrev{Cognitive Routing of Steering Experts for Solving Differential Equations with Compact Language Models}}
-\Author{Sergei Koltcov\textsuperscript{1}, \latestrev{Nikita Osipov\textsuperscript{1,*} and Vera Ignatenko\textsuperscript{1}}}
+\Title{\rev{Cognitive Routing of Steering Experts for Solving Differential Equations with Compact Language Models}}
+\Author{Sergei Koltcov\textsuperscript{1}, \rev{Nikita Osipov\textsuperscript{1,*} and Vera Ignatenko\textsuperscript{1}}}
 \AuthorNames{Sergei Koltcov, Nikita Osipov and Vera Ignatenko}
 \address{\textsuperscript{1}Laboratory for Social and Cognitive Informatics, National Research University Higher School of Economics, 198095, 17 Promyshlennaya Ulitsa, St. Petersburg,  Russia}
-\corres{Corresponding Author: \latestrev{Nikita Osipov}. Email: \latestrev{ndosipov@hse.ru}}
+\corres{Corresponding Author: \rev{Nikita Osipov}. Email: \rev{ndosipov@hse.ru}}
 
 
-\keyword{\latestrev{Compact language model; Activation steering; Differential equation; BLEU; Symbolic verification}}
+\keyword{\rev{Compact language model; Activation steering; Differential equation; BLEU; Symbolic verification}}
 
-\abstract{\latestrev{We investigate whether class-specific activation steering can improve agreement with reference solutions in compact language models tasked with solving differential equations. In four frozen models with 1 to 1.5 billion parameters, the steering experts were trained solely to improve formula overlap as measured by the bilingual evaluation understudy (BLEU) metric, using cross-entropy on reference answer tokens as a surrogate loss. A convolutional classifier routed each equation to a class-specific prompt and, when enabled, a steering expert. On 244 held-out equations at a limit of 2,000 new tokens, the validation-selected interventions raised macro-averaged BLEU-2 from 0.463 to 0.549 for Open-Reasoner-Zero-1.5B and from 0.243 to 0.526 for OpenMath-Nemotron-1.5B. At 500 tokens, the same interventions increased BLEU-2 from 0.388 to 0.544 and from 0.218 to 0.479, respectively, with the largest gains on polynomial equations. Validation retained the unsteered baseline for the other two models. As a secondary outcome, SymPy verification showed increases in macro-averaged symbolic accuracy of 22.38 and 22.95 percentage points for the two steered models at 500 tokens.}}
+\abstract{\latestrev{We evaluated class-specific activation steering in four compact language models with 1 to 1.5 billion parameters. Keeping the models frozen, we trained steering experts to improve agreement with reference solutions of differential equations, using cross-entropy on answer tokens as a surrogate for bilingual evaluation understudy (BLEU) scores. A convolutional classifier routed each equation to its expert, and validation BLEU-2 determined the steering strength and expert bank for each model. On 244 held-out equations, steering increased macro-averaged BLEU-2 for all four models at both 2,000 and 500 tokens. Reasoner-Zero achieved the highest score at both limits (0.742), up from 0.394 and 0.308, respectively. Nemotron showed the largest gains, rising from 0.234 to 0.631 at 2,000 tokens and from 0.181 to 0.620 at 500 tokens. A secondary SymPy check found higher symbolic accuracy in five of the eight comparisons, including three of four at 500 tokens.}}
 
 \begin{document}
 \setlength{\emergencystretch}{2em}
 
 
 \section{Introduction}\label{sec1}
-\begin{latestrevision}
+\begin{revision}
 Compact language models can exhaust their generation budget while deriving a solution, leaving them unable to return a complete formula. We investigate whether class-specific interventions at inference can improve agreement with reference formulas under fixed token budgets, using four frozen models with 1 to 1.5 billion parameters. A shared convolutional neural network (CNN) infers the equation class from its LaTeX representation, which determines the prompt and the expert used when steering is enabled. For each 1.5-billion-parameter model in the study, the three experts together contain 129,024 learned steering coefficients.
 
 The routing scheme reflects the different procedures required by the equation classes in our benchmark. Polynomial right-hand sides admit termwise integration, the separable equations require integration of nonpolynomial functions, and solving second-order linear nonhomogeneous equations involves deriving both a homogeneous and a particular solution. Surkov et al.~\cite{Surkov:2026} trained class-specific experts with group relative policy optimization (GRPO), using rewards based on symbolic correctness, expression structure, or formula overlap and a supplied equation label for expert selection.
 
-The sole aim of training the steering experts is to improve BLEU, which measures token overlap between generated formulas and reference solutions \citep{Papineni:2002}. The optimization minimizes cross-entropy on reference answer tokens as a differentiable surrogate for this aim, with and without teacher-provided solution steps in the training prompt. We report BLEU as the principal measure of reference agreement and use SymPy \citep{meurer:2017sympy} after training as a separate check of mathematical correctness and as the criterion for choosing the inference configuration on validation.
+The sole aim of training the steering experts is to improve BLEU, which measures token overlap between generated formulas and reference solutions \citep{Papineni:2002}. The optimization minimizes cross-entropy on reference answer tokens as a differentiable surrogate for this aim, with and without teacher-provided solution steps in the training prompt. \latestrev{We selected the expert bank and steering strength by validation BLEU-2 and used SymPy \citep{meurer:2017sympy} as a secondary check of mathematical correctness.}
 
 The experimental design compares full and reduced expert training, with the reduced regime (\texttt{short}) using fewer examples and updates. We then assess the validation-selected configurations on held-out equations at limits of 500 and 2,000 new tokens. Within each budget, we hold the predicted class, prompt, and decoding procedure fixed across paired runs so that differences in the generated answers reflect activation of the selected expert.
-\end{latestrevision}
+\end{revision}
 
 \section{Related Work}
 Activation steering, also referred to as representation steering, has emerged as a lightweight approach for modifying language-model behavior through interventions in internal representations while leaving the underlying model weights unchanged. Early work \cite{turner:2024} introduced Activation Addition (ActAdd), showing that appropriately constructed steering vectors can influence high-level generation properties such as style, toxicity, and response characteristics. This idea was further developed in \cite{rimsky:2024}, where steering directions were constructed from the average difference between activations associated with positive and negative examples of a target behavior. This formulation provides a simple and modular way to derive distinct steering directions for different model properties.
@@ -367,7 +367,7 @@ followed by the end-of-sequence token. The equation, instruction and retained in
 
 \subsection{Loss Function and Optimization}
 
-\latestrev{The expert training loss uses token-level cross-entropy on the reference answer as a differentiable surrogate for improving BLEU, with symbolic verification performed after training.}
+\rev{The expert training loss uses token-level cross-entropy on the reference answer as a differentiable surrogate for improving BLEU, with symbolic verification performed after training.}
 
 During steering-expert training, the parameters $\theta$ of the underlying
 language model remain frozen, and optimization is restricted to the
@@ -436,7 +436,7 @@ to
 where $c=1.0$. Gradient clipping is used to limit excessively large updates
 during steering-expert optimization.
 
-The \latestrev{Kullback--Leibler (KL)} divergence between the base and steered output distributions is
+The \rev{Kullback--Leibler (KL)} divergence between the base and steered output distributions is
 computed only as a diagnostic quantity for the first answer token and is not
 included in the training objective. No explicit KL regularization term or
 additional steering-vector norm penalty is used. AdamW is instantiated without an explicitly specified weight-decay coefficient and therefore uses the optimizer's default weight-decay setting.
@@ -444,7 +444,7 @@ additional steering-vector norm penalty is used. AdamW is instantiated without a
 \subsection{Reduced and Full Training Regimes}
 
 \begin{revision}
-For each backbone, we evaluated two banks of three class-specific experts. In the reduced regime \latestrev{(denoted \texttt{short})}, the polynomial, separable and nonhomogeneous experts used 11, 12 and 12 training equations, respectively. In the full regime, they used 270, 271 and 177. Each update sampled one equation from the expert's class. Training used $\alpha=1$ throughout and a budget of 1,000 updates per reduced expert and 10,000 per full expert. The Qwen nonhomogeneous expert received 100 updates in the reduced regime and 1,500 in the full regime. The two regimes therefore vary in both training-set size and number of updates.
+For each backbone, we evaluated two banks of three class-specific experts. In the reduced regime \rev{(denoted \texttt{short})}, the polynomial, separable and nonhomogeneous experts used 11, 12 and 12 training equations, respectively. In the full regime, they used 270, 271 and 177. Each update sampled one equation from the expert's class. Training used $\alpha=1$ throughout and a budget of 1,000 updates per reduced expert and 10,000 per full expert. The Qwen nonhomogeneous expert received 100 updates in the reduced regime and 1,500 in the full regime. The two regimes therefore vary in both training-set size and number of updates.
 \end{revision}
 
 
@@ -470,7 +470,7 @@ The diversity of these models makes it possible to evaluate the proposed steerin
 \begin{revision}
 We used AGDES~\citep{Zakharov:2025} to construct the training collection. Each record pairs a class-labelled LaTeX equation with its reference solution. We prompted GPT-5.4~\citep{GPT54} to provide a worked solution with intermediate steps and a boxed final answer.
 
-For evaluation, we generated 90 validation equations (30 per class) and 244 test equations (61 polynomial, 64 separable and 119 second-order linear nonhomogeneous). With the random seed set to 42, the generator constructed equations with known general solutions and verified each reference solution symbolically. We used normalized symbolic equation keys to exclude duplicate evaluation equations and any overlap with the training data. The split manifest records the class counts and file checksums.
+\latestrev{For validation, we generated 30 equations per class. The independent test set comprised 61 polynomial, 64 separable and 119 second-order linear nonhomogeneous equations. We used the training notation for products and functions in separable solutions and sampled the differential operator and a single forcing term independently for nonhomogeneous equations. With seed 42, the generator verified each reference solution symbolically and excluded duplicates and training overlaps using normalized equation keys.}
 
 The class names identify three generator-defined groups. The polynomial group has $y'=p(x)$, and the group labelled separable consists of first-order equations $y'=f(x)$ with nonpolynomial $f$. This is a separable subclass with unit dependence on $y$. The nonhomogeneous group is restricted to second-order constant-coefficient linear equations with nonzero forcing. The resulting comparison covers these synthetic groups and this representation of each equation.
 \end{revision}
@@ -561,120 +561,124 @@ Yes &
 
 \begin{revision}
 \paragraph{Validation and configuration lock.}
-For each backbone, we compared 11 configurations on the validation split at a cap of 2,000 new tokens. These comprised the unsteered baseline ($\alpha=0$) and the two saved banks (full and reduced) crossed with $\alpha\in\{-1.0,-0.5,0.5,1.0,1.5\}$. The selection criterion was the mean of the three class-specific symbolic correctness rates. Ties favored the baseline, then smaller $|\alpha|$, then the full bank, and finally positive $\alpha$. Each backbone received one configuration for all three classes. The selected setting and checksums for the splits, validation results, model files, classifier and expert banks were recorded before the final test.
+\latestrev{For each model, we evaluated 11 configurations at 2,000 tokens on the 90 validation equations. We compared the unsteered baseline ($\alpha=0$) with the full and reduced banks at $\alpha\in\{-1,-0.5,0.5,1,1.5\}$. We selected the configuration with the highest unweighted mean of the three class BLEU-2 scores. Ties favored the baseline, then smaller $|\alpha|$, the full bank and positive $\alpha$, in that order.}
 
 \paragraph{Paired final inference.}
-The final test compared the locked configuration and the $\alpha=0$ baseline at 2,000 new tokens. A planned budget comparison repeated the same pair at 500 new tokens, with the configuration held fixed. The conditions use identical predicted-class prompts and greedy decoding at a given budget. Both conditions run with the shared classifier and the same frozen backbone in FP16. When validation selects $\alpha=0$, a single unsteered result supplies both columns. The implementation seeds Python, NumPy and PyTorch with 42 for these inference runs. Evaluation uses the saved weights once per setting and budget.
+\latestrev{We compared the selected configuration with the unsteered baseline on the same 244 test equations at 2,000 and 500 new tokens. Both conditions used identical class-specific prompts, frozen FP16 weights and greedy decoding with seed 42. We kept the validation choice fixed across both budgets.}
 
-\paragraph{\latestrev{Answer extraction and BLEU.}}\label{sec:normalization}
-\latestrev{We extract the contents of the last \texttt{\textbackslash boxed} command when its braces are balanced and the expression is nonempty, recording missing, empty, and incomplete boxes separately. Agreement with the reference is quantified using sentence-level BLEU-2 with equal unigram and bigram weights, smoothing, and mathematical tokenization after class-specific normalization \citep{Papineni:2002}. Normalization removes outer answer boxes, LaTeX sizing commands, and leading solution notation as appropriate to the class, and additionally standardizes common fractions, square roots, and exponential forms for nonhomogeneous equations. Each macro value is the unweighted mean of the three class means. We also report generation length, including any emitted end token, the fraction of continuations stopped by the token limit, and the fraction with an extractable boxed answer.}
+\paragraph{\rev{Answer extraction and BLEU.}}\label{sec:normalization}
+\latestrev{We scored the contents of the final \texttt{\textbackslash boxed} command in the full decoded sequence, including the prompt, when the box was balanced and nonempty. When extraction returned the example in the prompt, we retained it for scoring but excluded it from the rate of model-generated answer boxes.} \rev{Agreement with the reference is quantified using sentence-level BLEU-2 with equal unigram and bigram weights, smoothing, and mathematical tokenization after class-specific normalization \citep{Papineni:2002}. Normalization removes outer answer boxes, LaTeX sizing commands, and leading solution notation as appropriate to the class, and additionally standardizes common fractions, square roots, and exponential forms for nonhomogeneous equations. Each macro value is the unweighted mean of the three class means. We also report generation length, including any emitted end token, the fraction of continuations stopped by the token limit, and the fraction with an extractable boxed answer.}
 
-\paragraph{\latestrev{Secondary symbolic verification and uncertainty.}}
-\latestrev{For the secondary correctness assessment, we use SymPy \citep{meurer:2017sympy} to parse the extracted solution, substitute it and its derivatives into the equation, and test that the residual vanishes and the family contains the required number of independent arbitrary constants. For affine parameterizations, independence is assessed through a nonzero derivative with respect to the constant for first-order equations or a nonzero pairwise Wronskian for second-order equations. The verifier allows five seconds for each candidate and records missing, unsupported, unresolved, incorrect, or timed-out answers separately, counting them as unverified. For differences in symbolic accuracy, we report percentile intervals from 5,000 paired bootstrap resamples with seed 42, drawn within each equation class with fixed class sizes \citep{koehn:2004paired}. The intervals characterize variation across evaluation equations for the fixed checkpoints, prompts, configurations, and verifier.}
+\paragraph{\rev{Secondary symbolic verification and uncertainty.}}
+\rev{For the secondary correctness assessment, we use SymPy \citep{meurer:2017sympy} to parse the extracted solution, substitute it and its derivatives into the equation, and test that the residual vanishes and the family contains the required number of independent arbitrary constants. For affine parameterizations, independence is assessed through a nonzero derivative with respect to the constant for first-order equations or a nonzero pairwise Wronskian for second-order equations. The verifier allows five seconds for each candidate and records missing, unsupported, unresolved, incorrect, or timed-out answers separately, counting them as unverified. For differences in symbolic accuracy, we report percentile intervals from 5,000 paired bootstrap resamples with seed 42, drawn within each equation class with fixed class sizes \citep{koehn:2004paired}. The intervals characterize variation across evaluation equations for the fixed checkpoints, prompts, configurations, and verifier.}
 \end{revision}
 
 
 \section{Results}\label{sec2}
 
 \begin{revision}
-\latestrev{As shown in Table~\ref{tab:validation_selection}, validation selected the full expert bank at $\alpha=1.0$ for Open-Reasoner-Zero-1.5B and OpenMath-Nemotron-1.5B, and retained the unsteered baselines for Qwen2.5-Math-1.5B and Gemma 3 1B. With the reduced bank at $\alpha=1.0$, Nemotron's validation BLEU-2 rose from 0.236 to 0.438 and the number of verified solutions rose from 3 to 6 out of 90. Its highest validation accuracy among reduced-bank settings occurred at $\alpha=-0.5$, with 13 verified solutions.}
+\latestrev{The full expert bank achieved the highest validation BLEU-2 for every model (Table~\ref{tab:validation_selection}). The selected strength was $\alpha=1.0$ for Qwen2.5-Math, Reasoner-Zero and Nemotron, and $\alpha=0.5$ for Gemma 3.}
 \end{revision}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{\latestrev{Validation on 90 equations at 2,000 tokens. Scores are macro-averaged symbolic accuracy (\%). Short gives the best reduced-bank score across five strengths. Bank and $\alpha$ identify the setting selected across all 11 configurations.}}
+\caption{\latestrev{Validation BLEU-2 on 90 equations at 2,000 tokens. Short and Selected report the best reduced-bank score and the best score across all 11 configurations, respectively.}}
 \label{tab:validation_selection}
 \small
+\color{revisionblue}
 \begin{tabular}{lrrrrr}
 \toprule
-\textbf{Model} & \latestrev{\textbf{Baseline}} & \latestrev{\textbf{Short}} & \latestrev{\textbf{Selected}} & \latestrev{\textbf{Bank}} & \textbf{$\alpha$}\\
+\textbf{Model} & \rev{\textbf{Baseline}} & \rev{\textbf{Short}} & \rev{\textbf{Selected}} & \rev{\textbf{Bank}} & \textbf{$\alpha$}\\
 \midrule
-Qwen2.5-Math & 55.56 & \latestrev{51.11} & 55.56 & None & $0.0$ \\
-Reasoner-Zero & 16.67 & \latestrev{6.67} & 31.11 & Full & $1.0$ \\
-Gemma 3 & 0.00 & \latestrev{0.00} & 0.00 & None & $0.0$ \\
-Nemotron & 3.33 & \latestrev{14.44} & 30.00 & Full & $1.0$ \\
+Qwen2.5-Math & 0.623 & 0.588 & 0.734 & Full & 1.0 \\
+Reasoner-Zero & 0.400 & 0.516 & 0.705 & Full & 1.0 \\
+Gemma 3 & 0.044 & 0.185 & 0.234 & Full & 0.5 \\
+Nemotron & 0.262 & 0.466 & 0.628 & Full & 1.0 \\
 
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{revision}
-\latestrev{On the held-out test set (Table~\ref{tab:output_diagnostics}), steering improved macro-averaged BLEU-2 at both generation limits for Reasoner-Zero and Nemotron. The gains were 0.086 and 0.283, respectively, at 2,000 tokens and 0.156 and 0.261 at 500 tokens. Polynomial equations contributed the largest gains for both models. At 2,000 tokens, BLEU-2 increased from 0.670 to 0.993 for Reasoner-Zero and from 0.414 to 0.962 for Nemotron. Nemotron also improved on separable and nonhomogeneous equations at both budgets. Higher macro BLEU-2 accompanied shorter continuations, with mean lengths at 2,000 tokens decreasing from 821 to 107 tokens for Reasoner-Zero and from 1,994 to 524 for Nemotron.}
+\latestrev{Steering increased macro-averaged BLEU-2 in all eight test comparisons (Table~\ref{tab:output_diagnostics}). At 2,000 tokens, the gains ranged from 0.150 for Qwen2.5-Math to 0.397 for Nemotron. At 500 tokens, Reasoner-Zero and Nemotron gained 0.434 and 0.439, respectively. Reasoner-Zero produced identical steered answers at both limits because all 244 generations ended within 394 tokens.}
 \end{revision}
 
 \begin{table}[H]
 \centering
-\caption{\latestrev{Macro-averaged BLEU-2 and generation diagnostics on the 244 held-out equations. Entries give baseline $\to$ selected. Mean length is in generated tokens. Cap stop and box extraction are percentages.}}
+\caption{\latestrev{Test results on 244 equations, macro-averaged across classes. Each pair gives baseline $\to$ selected. Length is measured in tokens. Cap stops and box extraction are percentages.}}
 \label{tab:output_diagnostics}
 \small
 \setlength{\tabcolsep}{4pt}
+\color{revisionblue}
 \begin{tabular}{lrrrrr}
 \toprule
 \textbf{Model} & \textbf{Budget} & \textbf{BLEU} & \textbf{Mean length} & \textbf{Cap stop} & \textbf{Box extraction}\\
 \midrule
-Qwen2.5-Math & 2,000 & $0.684 \to 0.684$ & $1046.9 \to 1046.9$ & $6.0 \to 6.0$ & $95.3 \to 95.3$ \\
-Reasoner-Zero & 2,000 & $0.463 \to 0.549$ & $821.1 \to 106.7$ & $14.4 \to 1.0$ & $89.3 \to 90.5$ \\
-Gemma 3 & 2,000 & $0.054 \to 0.054$ & $1096.2 \to 1096.2$ & $51.1 \to 51.1$ & $37.4 \to 37.4$ \\
-Nemotron & 2,000 & $0.243 \to 0.526$ & $1994.4 \to 524.1$ & $98.6 \to 11.8$ & $71.2 \to 93.5$ \\
+Qwen2.5-Math & 2,000 & $0.576 \to 0.726$ & $1116.2 \to 154.5$ & $9.5 \to 0.0$ & $91.4 \to 94.8$ \\
+Reasoner-Zero & 2,000 & $0.394 \to 0.742$ & $727.5 \to 69.9$ & $8.8 \to 0.0$ & $94.9 \to 94.0$ \\
+Gemma 3 & 2,000 & $0.036 \to 0.189$ & $962.4 \to 950.4$ & $44.3 \to 22.0$ & $45.6 \to 75.1$ \\
+Nemotron & 2,000 & $0.234 \to 0.631$ & $1991.6 \to 531.7$ & $98.3 \to 11.7$ & $79.2 \to 92.5$ \\
 \midrule
-Qwen2.5-Math & 500 & $0.300 \to 0.300$ & $485.2 \to 485.2$ & $88.0 \to 88.0$ & $67.6 \to 67.6$ \\
-Reasoner-Zero & 500 & $0.388 \to 0.544$ & $348.8 \to 82.4$ & $56.1 \to 3.1$ & $80.2 \to 89.5$ \\
-Gemma 3 & 500 & $0.052 \to 0.052$ & $315.8 \to 315.8$ & $53.7 \to 53.7$ & $37.7 \to 37.7$ \\
-Nemotron & 500 & $0.218 \to 0.479$ & $500.0 \to 235.3$ & $100.0 \to 35.4$ & $71.5 \to 89.2$ \\
+Qwen2.5-Math & 500 & $0.290 \to 0.665$ & $485.2 \to 109.3$ & $90.2 \to 11.3$ & $66.6 \to 84.9$ \\
+Reasoner-Zero & 500 & $0.308 \to 0.742$ & $331.3 \to 69.9$ & $56.6 \to 0.0$ & $76.6 \to 94.0$ \\
+Gemma 3 & 500 & $0.033 \to 0.159$ & $284.3 \to 406.5$ & $49.0 \to 59.9$ & $45.8 \to 65.4$ \\
+Nemotron & 500 & $0.181 \to 0.620$ & $500.0 \to 238.9$ & $100.0 \to 33.7$ & $81.4 \to 89.9$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{revision}
-\latestrev{The secondary symbolic assessment (Table~\ref{tab:best_results}) showed gains for both steered models at both token limits, with positive paired bootstrap intervals. At 500 tokens, Reasoner-Zero and Nemotron gained 22.38 and 22.95 percentage points in macro-averaged symbolic accuracy, respectively.}
+\latestrev{SymPy verified a higher proportion of solutions in five of the eight comparisons (Table~\ref{tab:best_results}). At 500 tokens, macro-averaged symbolic accuracy increased by 15.66 percentage points for Qwen2.5-Math, 28.54 for Reasoner-Zero and 24.04 for Nemotron.}
 \end{revision}
 
 \begin{table}[H]
 \centering
-\caption{\rev{Final-test macro symbolic accuracy for the baseline and validation-selected configuration. Differences and 95\% paired bootstrap intervals are reported in percentage points (pp). The 2,000-token cap is primary. A dash denotes an identical baseline reused as the selected configuration.}}
+\caption{\latestrev{Macro-averaged symbolic accuracy on the test set. Differences and 95\% paired bootstrap confidence intervals are in percentage points (pp).}}
 \label{tab:best_results}
 \small
 \setlength{\tabcolsep}{5pt}
+\color{revisionblue}
 \begin{tabular}{lrrrrc}
 \toprule
 \textbf{Model} & \textbf{Budget} & \textbf{Baseline (\%)} & \textbf{Selected (\%)} & \textbf{$\Delta$ (pp)} & \textbf{95\% CI (pp)}\\
 \midrule
-Qwen2.5-Math & 2,000 & 55.35 & 55.35 & 0.00 & \textemdash \\
-Reasoner-Zero & 2,000 & 10.93 & 28.94 & $+18.01$ & $[13.61,\ 22.38]$ \\
-Gemma 3 & 2,000 & 0.00 & 0.00 & 0.00 & \textemdash \\
-Nemotron & 2,000 & 7.11 & 28.70 & $+21.59$ & $[16.70,\ 25.96]$ \\
+Qwen2.5-Math & 2,000 & 52.17 & 31.45 & $-20.72$ & $[-26.47,\ -15.07]$ \\
+Reasoner-Zero & 2,000 & 8.20 & 31.82 & $+23.62$ & $[18.53,\ 28.52]$ \\
+Gemma 3 & 2,000 & 0.00 & 0.00 & $0.00$ & $[0.00,\ 0.00]$ \\
+Nemotron & 2,000 & 8.63 & 26.23 & $+17.60$ & $[12.95,\ 22.00]$ \\
 \midrule
-Qwen2.5-Math & 500 & 15.30 & 15.30 & 0.00 & \textemdash \\
-Reasoner-Zero & 500 & 6.56 & 28.94 & $+22.38$ & $[18.03,\ 26.23]$ \\
-Gemma 3 & 500 & 0.00 & 0.00 & 0.00 & \textemdash \\
-Nemotron & 500 & 0.55 & 23.50 & $+22.95$ & $[19.13,\ 26.78]$ \\
+Qwen2.5-Math & 500 & 14.75 & 30.41 & $+15.66$ & $[9.70,\ 21.63]$ \\
+Reasoner-Zero & 500 & 3.28 & 31.82 & $+28.54$ & $[24.22,\ 32.88]$ \\
+Gemma 3 & 500 & 0.00 & 0.00 & $0.00$ & $[0.00,\ 0.00]$ \\
+Nemotron & 500 & 0.00 & 24.04 & $+24.04$ & $[20.22,\ 27.87]$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{revision}
-\latestrev{The gains in symbolic accuracy were concentrated in the polynomial class (Table~\ref{tab:class_accuracy}), in which each steered model solved 52 of 61 equations at 2,000 tokens, compared with 20 for the Reasoner-Zero baseline and 10 for the Nemotron baseline. Symbolic accuracy in the other two classes remained low for both steered models.}
+\latestrev{The largest gains in symbolic accuracy occurred on polynomial equations (Table~\ref{tab:class_accuracy}). At 2,000 tokens, Reasoner-Zero improved from 15 to 52 verified solutions out of 61 and Nemotron from 4 to 48. For Qwen2.5-Math, macro accuracy fell by 20.72 percentage points as the number of verified nonhomogeneous solutions dropped from 77 to 2 out of 119. SymPy verified no Gemma 3 solutions in either condition.}
 \end{revision}
 
 \begin{table}[H]
 \centering
-\caption{\rev{Symbolic correctness by equation class on the final test. Each cell gives baseline $\to$ selected accuracy in percent. The class sizes are 61, 64 and 119, respectively.}}
+\caption{\latestrev{Symbolic accuracy by class on the test set. Each pair gives baseline $\to$ selected accuracy (\%) for polynomial (61), separable (64) and nonhomogeneous (119) equations.}}
 \label{tab:class_accuracy}
 \small
 \setlength{\tabcolsep}{5pt}
+\color{revisionblue}
 \begin{tabular}{lrrrr}
 \toprule
 \textbf{Model} & \textbf{Budget} & \textbf{Polynomial} & \textbf{Separable} & \textbf{Nonhomogeneous}\\
 \midrule
-Qwen2.5-Math & 2,000 & $95.08 \to 95.08$ & $6.25 \to 6.25$ & $64.71 \to 64.71$ \\
-Reasoner-Zero & 2,000 & $32.79 \to 85.25$ & $0.00 \to 1.56$ & $0.00 \to 0.00$ \\
+Qwen2.5-Math & 2,000 & $91.80 \to 77.05$ & $0.00 \to 15.62$ & $64.71 \to 1.68$ \\
+Reasoner-Zero & 2,000 & $24.59 \to 85.25$ & $0.00 \to 9.38$ & $0.00 \to 0.84$ \\
 Gemma 3 & 2,000 & $0.00 \to 0.00$ & $0.00 \to 0.00$ & $0.00 \to 0.00$ \\
-Nemotron & 2,000 & $16.39 \to 85.25$ & $1.56 \to 0.00$ & $3.36 \to 0.84$ \\
+Nemotron & 2,000 & $6.56 \to 78.69$ & $0.00 \to 0.00$ & $19.33 \to 0.00$ \\
 \midrule
-Qwen2.5-Math & 500 & $45.90 \to 45.90$ & $0.00 \to 0.00$ & $0.00 \to 0.00$ \\
-Reasoner-Zero & 500 & $19.67 \to 85.25$ & $0.00 \to 1.56$ & $0.00 \to 0.00$ \\
+Qwen2.5-Math & 500 & $44.26 \to 77.05$ & $0.00 \to 12.50$ & $0.00 \to 1.68$ \\
+Reasoner-Zero & 500 & $9.84 \to 85.25$ & $0.00 \to 9.38$ & $0.00 \to 0.84$ \\
 Gemma 3 & 500 & $0.00 \to 0.00$ & $0.00 \to 0.00$ & $0.00 \to 0.00$ \\
-Nemotron & 500 & $1.64 \to 70.49$ & $0.00 \to 0.00$ & $0.00 \to 0.00$ \\
+Nemotron & 500 & $0.00 \to 72.13$ & $0.00 \to 0.00$ & $0.00 \to 0.00$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -796,11 +800,11 @@ of a shared frozen language model, supporting their interpretation as compact ac
 \section{Discussion}
 
 \begin{revision}
-\paragraph{\latestrev{Agreement with reference solutions.}}
-\latestrev{The consistent BLEU-2 gains across generation budgets for Reasoner-Zero and Nemotron indicate that a small set of activation offsets can bring the outputs of compact models closer to reference formulas, particularly in the polynomial class. Nemotron also achieved higher BLEU-2 on the separable equations, although symbolic accuracy remained low in that class. This difference is consistent with the distinction between reproducing the form of a reference expression and satisfying the equation and its solution-family requirements. Validation selected an active intervention for two of the four backbones, underscoring the dependence of the observed gains on the backbone and expert configuration.}
+\paragraph{\rev{Agreement with reference solutions.}}
+\latestrev{BLEU-2 increased in all three equation classes for every model at both budgets. For example, at 2,000 tokens, Qwen2.5-Math improved from 0.192 to 0.571 on separable equations. For Nemotron, the corresponding increase from 0.002 to 0.401 yielded no symbolically verified solutions in this class. Formula overlap alone therefore cannot establish mathematical correctness.}
 
 \paragraph{Generation budget and output format.}
-\latestrev{At both generation limits, the higher BLEU-2 scores for the two steered models accompanied shorter continuations and fewer stops at the token cap. The increase in extractable answers for Nemotron suggests that completion accounts for part of its advantage, since the evaluation is based on the content of the answer box. The paired comparisons estimate the overall effect of steering at a fixed budget. Quantifying the contributions of answer completion, expression formatting, and solution derivation would require an experiment that controls generation length or stopping behavior.}
+\latestrev{At 500 tokens, steering reduced the fraction of generations reaching the cap from 90.2\% to 11.3\% for Qwen2.5-Math and from 56.6\% to zero for Reasoner-Zero. Gemma 3 showed a different pattern, with BLEU-2 increasing from 0.033 to 0.159 as mean generation length rose from 284 to 407 tokens.}
 
 \paragraph{What the comparison identifies.}
 Both conditions use the same predicted class and prompt, so their difference measures the effect of activating the selected expert. Because the router classified every test equation correctly, this benchmark provides no estimate of the cost of a routing error. Applying an expert from a different class or evaluating the router on alternative LaTeX renderings of the same equation would help quantify sensitivity to expert choice and input format.
@@ -816,19 +820,19 @@ The intervals quantify sampling uncertainty across synthetic equations for fixed
 \section{Conclusion}
 
 \begin{revision}
-\latestrev{Class-specific activation steering improved agreement with reference formulas for two of the four compact backbones under the validation-selected configurations. For Reasoner-Zero and Nemotron, the interventions increased macro-averaged BLEU-2 at both limits while reducing mean generation length, with the largest gains occurring on synthetic polynomial equations. The improvements persisted at 500 new tokens, where secondary symbolic verification also indicated higher correctness for both steered models.}
+\latestrev{Selecting class-specific steering experts by validation BLEU-2 improved agreement with reference solutions across all four compact models at both token budgets. Reasoner-Zero retained a BLEU-2 score of 0.742 at 500 tokens while generating 70 tokens on average. At this budget, the secondary symbolic check also showed gains for three of the four models, concentrated in polynomial equations.}
 
 These gains apply to the evaluated expert banks and synthetic equation families. A direct test of the training objective would compare answer supervision with the published GRPO method~\citep{Surkov:2026} using the same expert architecture, training examples and routing rule. Independent training runs and tests on equations from other sources would establish how consistently the gains carry over.
 \end{revision}
 
 \acknowledgement{This research was supported in part through computational resources of HPC facilities at HSE University.
 
-\latestrev{The authors used ChatGPT for language editing and OpenAI Codex for assistance with evaluation code, analysis of experimental outputs, drafting, and manuscript formatting \citep{OpenAIChatGPT,OpenAICodex}. The use of GPT-5.4 to generate worked solutions is described in the Methods section.}}
+\rev{The authors used ChatGPT for language editing and OpenAI Codex for assistance with evaluation code, analysis of experimental outputs, drafting, and manuscript formatting \citep{OpenAIChatGPT,OpenAICodex}. The use of GPT-5.4 to generate worked solutions is described in the Methods section.}}
 
 
  \funding{The study was implemented in the framework of the Basic Research Program at HSE University (HSE-BR-2025-68).}
 \authorcontributions{The authors confirm contribution to the paper as follows: Conceptualization, Sergei Koltcov; methodology, Sergei Koltcov and Nikita Osipov; software, Nikita Osipov and Sergei Koltcov; validation, Vera Ignatenko and Nikita Osipov; formal analysis, Vera Ignatenko and Sergei Koltcov; investigation, Sergei Koltcov and Vera Ignatenko; resources, Sergei Koltcov; data curation, Nikita Osipov; writing---original draft preparation, Sergei Koltcov and Vera Ignatenko; writing---review and editing, Vera Ignatenko and Nikita Osipov; visualization, Vera Ignatenko and Sergei Koltcov; supervision, Sergei Koltcov; project administration, Vera Ignatenko; funding acquisition, Sergei Koltcov. All authors reviewed and approved the final version of the manuscript.}
-\availabilityofdataandmaterials{\rev{The project repository for this study is available at \url{https://github.com/hse-scila/CognitiveRouting}.}}
+\availabilityofdataandmaterials{\latestrev{The project repository for this study is available at \url{https://github.com/hse-scila/CognitiveRouting/tree/exp}.}}
  \ethicsapproval{Not applicable}
  \conflictsofinterest{The authors declare no conflicts of interest. The funders had no role in the design of the study; in the collection, analyses, or interpretation of data; in the writing of the manuscript; or in the decision to publish the results.}
 

@@ -313,6 +313,16 @@ def evaluate(engine, equations, settings, token_budget, *, runs=1, protocol=None
     return pd.DataFrame(outcomes)
 
 
+_INVALID_XML = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")
+
+
+def _excel_text(value):
+    """Render XML-forbidden characters as visible escapes only in the export."""
+    if not isinstance(value, str):
+        return value
+    return _INVALID_XML.sub(lambda match: ascii(match[0])[1:-1], value)
+
+
 def save_results(results, path):
     """Save complete runs atomically and keep model text literal in Excel."""
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -320,7 +330,10 @@ def save_results(results, path):
         temporary = Path(file.name)
     try:
         with pd.ExcelWriter(temporary, engine="openpyxl") as writer:
-            results.to_excel(writer, index=False)
+            export = results.copy()
+            for column in export.select_dtypes(include=["object", "string"]):
+                export[column] = export[column].map(_excel_text)
+            export.to_excel(writer, index=False)
             for row in writer.sheets["Sheet1"].iter_rows():
                 for cell in row:
                     if cell.data_type == "f":
