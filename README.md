@@ -1,5 +1,5 @@
 # Cognitive Routing
-This is a repository of a "Cognitive Routing of Steering-Vector Experts for Mathematical Reasoning in Language Models" paper.
+This is the repository of the paper "Cognitive Routing of Steering Experts for Solving Differential Equations with Compact Language Models".
 ## Datasets
 Every dataset used or obtained in the work can be found in the [data](data/) folder. Every dataset is a set of differential equations with solution and additional marks.
 
