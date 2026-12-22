@@ -7,11 +7,15 @@ Datasets, that were used to train steering vectors are in [datasets](data/datase
 
 In the same [datasets](data/datasets/) folder you can find the [test dataset](data/datasets/test_all.xlsx) used to obtain main results of the work. It currently contains 244 equations: 119 inhomogeneous, 64 separable, and 61 polynomial.
 
-Main results of the work can be found in [results](data/results). They are divided by number of permitted output tokens - 500 or 2000.
+The main and additional results of the work can be found in [results](data/results). They are divided by number of permitted output tokens - 500 or 2000.
 
 ## Code
-[Here](code/) you can find all code as jupyter notebooks that were used in the work. 
+All Jupyter notebooks and supporting Python scripts are available in the [code](code/) folder.
 - Main [nootebok](code/CognitiveRouting.ipynb) - it classifies the equation into 1 of 3 classes, then tries to give a solution by using AI model with our trained steering vectors.
+- [Validation](code/01_Validation.ipynb) — evaluates steering configurations on the validation dataset.
+- [SelectConfiguration](code/02_SelectConfiguration.ipynb) — selects the best configuration for each model using macro-averaged BLEU-2.
+- [FinalTest](code/03_FinalTest.ipynb) — evaluates the selected configurations and unsteered baselines on the test dataset.
+- [FinalResults](code/04_FinalResults.ipynb) — summarizes BLEU-2 scores, symbolic accuracy, generation length, truncation rates and confidence intervals for changes in symbolic accuracy.
 - Notebooks used to [tune](code/inhomogeneous_steering_tune.ipynb) and [infer](code/inhomogeneous_steering_tune.ipynb) steering vectors for inhomogeneous equations.
 - Notebooks used to [tune](code/polynomial_steering_tune.ipynb) and [infer](code/polynomial_steering_tune.ipynb) steering vectors for polynomial equations.
 - Notebooks used to [tune](code/separable_steering_tune.ipynb) and [infer](code/separable_steering_tune.ipynb) steering vectors for separable equations.
@@ -21,8 +25,15 @@ In the folder [steering](steering/) you can find trained steering vectors for 3 
 
 ```bash
 git clone https://github.com/hse-scila/CognitiveRouting
+cd CognitiveRouting
 ```
-No additional dependencies needed. Everything will be automatically installed in jupyter notebook or jupyter notebook will guide you to install any needed libraries via pip.  
+Install PyTorch with CUDA support and the required Python libraries. 
+
+```bash
+pip install jupyter pandas numpy openpyxl transformers accelerate nltk tqdm
+pip install -r code/requirements-symbolic.txt
+```
+
 ## Guide
 In the folder [code](code/) you can find the main [jupyter notebook](code/CognitiveRouting.ipynb) of the project. Run to reproduce the main results. Run other notebooks to reproduce training and inferring of steering vectors.
 
